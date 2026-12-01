@@ -414,12 +414,16 @@ arb.advance_clock(sys, game_time, arb.num_ratio(1, 60))
 | Proc | |
 |---|---|
 | `emit_event(sys, event, args: ..Arg)` | Turns, rounds, phases: ordinary content events (*Effects and events*). Durations counting them count down; listeners on them run. |
-| `roll_check(sys, check, actor, opponent: Entity, args: ..Arg) -> (Check_Result, Error)` | Runs a content check from Odin, listeners included (before, decided, after), with the system's RNG. `opponent` may be zero; `args` are its parameters in order. `Check_Result`: `outcome` (1..n, see `check_outcome_name`), `results` and `n_results` (its `-> (...)` values). One action. `.Invalid_Argument` for an unknown check or mismatched parameters. |
+| `roll_check(sys, check, actor, opponent: Entity, args: ..Arg) -> (Check_Result, Error)` | Runs a content check from Odin, listeners included (before, decided, after), with the system's RNG. `opponent` may be zero; `args` are its parameters in order. One action. |
 | `set_order(sys, e, key: i32) -> Error` | `e`'s order key: listeners of one event and one priority run in ascending key order, then in the order their statuses were applied. Kept until changed, saved and serialized with the entity. Refused during an action or a preview (`.Invalid_State`). |
 | `order_of(sys, e) -> i32` | Its key; 0 when never set. |
 | `advance_clock(sys, clock, dt: Number) -> Error` | Moves the clock forward by `dt` (≥ 0, in the game's unit): timed statuses whose time is up expire, and `every` blocks due run, in time order, each at its own time. One action. `.Invalid_Argument` for an unknown clock or a negative step. Works in previews (undone). |
 | `clock_now(sys, clock) -> Number` | The clock's time: 0 until advanced. |
 | `lookup_clock(sys, name) -> (Clock_Id, bool)`, `clock_name(sys, clock) -> string` | `"testbed_d20::Game_Time"`. |
+
+`roll_check` returns a `Check_Result`: `outcome` (1..n, see `check_outcome_name`), and `results`
+and `n_results` (the check's `-> (...)` values). An unknown check or mismatched parameters give
+`.Invalid_Argument`.
 
 - **Without order keys the order can surprise.** Keys left unset are all 0, and listeners of
   equal priority then run in the order their statuses were applied. That is deterministic, but
@@ -676,12 +680,16 @@ for u in usable[:n] {
 | Proc | |
 |---|---|
 | `query_abilities(sys, e, out: []Usable_Ability)` | The abilities `e` has, each with `can_use`'s answer without targets (`fail`): the caster, `requires` and costs with no target, or the full check for `self`. `partial`: targets (or the ability's arguments) are still to check. |
-| `query_targets(sys, caster, ability, out: []Target_Option, args: ..Arg) -> (written, total, truncated)` | Candidates, each with `can_use`'s answer as the only target (`entity` or `place`, and `fail`). `single`, `multi`: what `candidate_entities` proposes. `place` and areas: what `candidate_places` proposes. `self`: none. `truncated`: the game proposed more than `ARBITER_MAX_CANDIDATES` (256), or `out` was too small. |
+| `query_targets(sys, caster, ability, out: []Target_Option, args: ..Arg) -> (written, total, truncated)` | Candidates, each with `can_use`'s answer as the only target (`entity` or `place`, and `fail`). |
 | `query_statuses(sys, e, out: []Status_Entry)` | Instances in order of application: status, instance, stacks, remaining, permanent, source. |
 | `query_resources(sys, e, out: []Resource_Entry)` | Every resource in declaration order: value, min, max, bounded. |
 | `query_ai_hints(sys, kind, id, out: []AI_Hint)` | The `ai { }` hints of an ability (`kind = .Ability`) or a status (`.Status`): key, type (`.Number` or `.Tag`), value. |
 | `ai_hint(sys, kind, id, key) -> (AI_Hint, bool)` | One hint by key. |
 | `lookup_hint_key(sys, name) -> Hint_Key`, `hint_key_name(sys, key) -> string` | Hint keys are plain names shared by every module (`threat`). |
+
+`query_targets` asks the game for candidates: `candidate_entities` for `single` and `multi`,
+`candidate_places` for `place` and areas, none for `self`. `truncated` is set when the game
+proposed more than `ARBITER_MAX_CANDIDATES` (256), or when `out` was too small.
 
 ## Previews
 
@@ -878,10 +886,13 @@ arb.register_native(sys, "is_flanked", is_flanked, {.Pure})
 
 | Proc | |
 |---|---|
-| `register_native(sys, name, fn, flags = {}) -> Error` | `flags` is a `Native_Flags`: `{.Pure}` (a `Native_Flag`) for a native that only reads (no changes, no draws), which formulas and filters may then call. `.Invalid_Argument`: the name is taken or not an identifier. `.Budget_Exceeded` past `ARBITER_MAX_NATIVES` (64). `.Invalid_State` inside an action. |
+| `register_native(sys, name, fn, flags = {}) -> Error` | `flags` is a `Native_Flags`: `{.Pure}` (a `Native_Flag`) for a native that only reads (no changes, no draws), which formulas and filters may then call. |
 | `lookup_native(sys, name) -> (Native_Id, bool)`, `native_count(sys)` | |
 | `roll(sys, dice) -> Number`, `draw_range(sys, lo, hi) -> Number`, `draw_chance(sys, p) -> bool`, `draw_pick(sys, weights: []Number) -> int` | Draws for natives: the same as the DSL's `roll`, `range`, `chance`, `pick`. |
 | `in_preview(sys) -> bool` | A preview is running: skip work the player would see (VFX, sounds). |
+
+`register_native` fails with `.Invalid_Argument` when the name is taken or not an identifier,
+`.Budget_Exceeded` past `ARBITER_MAX_NATIVES` (64), and `.Invalid_State` inside an action.
 
 - **Signature:** an optional first parameter `sys: ^arb.System`, then up to 8 parameters, and
   at most one result, of the types below. The signature is read at compile time: any other type,

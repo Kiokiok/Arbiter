@@ -299,9 +299,14 @@ tags, abilities, checks) are listed with it.
 | `roll(d)` | rolls Dice `d` → Number |
 | `dice(count, sides)` | Dice built from Numbers |
 | `range(lo, hi)` | random whole Number in `[lo, hi]`, **both ends inclusive**, uniform. Fractional bounds are rounded down; bounds in either order work (`range(6, 1)` is `range(1, 6)`). Random: not allowed in a `const`. |
-| `distance(a, b [, measure])` | Number: the distance the game reports between two entities or places (`distance(caster, place)`), by `measure`, a tag the game understands (`measure.walk`; omitted: the game's default). A game that reports none gives 0 (everyone is next to everyone); a destroyed entity gives 0. Not in attribute, resource or pipeline expressions (they would not be recomputed when positions change). |
-| `sees(a, b [, kind])` | Bool: whether the game reports a line of sight between two entities or places, of `kind` (a tag: `vision.effect`; omitted: the default). A game that reports none gives true; a destroyed entity gives false. Same restriction as `distance`. |
+| `distance(a, b [, measure])` | Number: the distance the game reports between two entities or places (`distance(caster, place)`), by `measure`, a tag the game understands (`measure.walk`; omitted: the game's default). |
+| `sees(a, b [, kind])` | Bool: whether the game reports a line of sight between two entities or places, of `kind` (a tag: `vision.effect`; omitted: the default). |
 | `place_of(e)` | Place: where the game says `e` is (0 if the game says nothing). Same restriction as `distance`. |
+
+A game that reports no distance gives 0 (everyone is next to everyone), and a destroyed entity
+gives 0. A game that reports no line of sight makes `sees` true, and a destroyed entity makes it
+false. Neither is allowed in attribute, resource or pipeline expressions: those would not be
+recomputed when positions change.
 
 ## Constants and formulas
 
@@ -2226,5 +2231,8 @@ Warnings do not stop content from loading. They print as
 
 | Code | Meaning |
 |---|---|
-| W0501 | A formula returns a dice pool without rolling it. Example: `D20 :: formula d20` returns the pool `1d20`, not a number. Write `roll(d20)` (or `d20 + 0`) to roll, or use `const` to name a pool (`Hit_Die :: const 1d8`). Only a bare dice literal or a name of a dice value warns. Building a pool with `dice(n, s)`, or choosing one with `?:`, is taken as intentional. |
+| W0501 | A formula returns a dice pool without rolling it. Example: `D20 :: formula d20` returns the pool `1d20`, not a number. Write `roll(d20)` (or `d20 + 0`) to roll, or use `const` to name a pool (`Hit_Die :: const 1d8`). |
 | W0502 | Two modules override the same declaration. The one loaded later wins; the warning names both. |
+
+W0501 warns only on a bare dice literal or a name of a dice value. Building a pool with
+`dice(n, s)`, or choosing one with `?:`, is taken as intentional.
