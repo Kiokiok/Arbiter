@@ -248,9 +248,10 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
 /* Under the title: the repository directory this page documents */
 .page-source { margin: -0.4em 0 0; font-size: 1rem; }
-.page-source a { color: inherit; opacity: 0.85; }
-.page-source a:hover, .page-source a:focus-visible { opacity: 1; }
-.page-source code { background: color-mix(in srgb, var(--panel) 15%, transparent); color: inherit; }
+.page-source a { color: var(--panel); font-weight: 700; text-underline-offset: 3px; }
+.page-source .nav-icon { width: 1.1em; height: 1.1em; margin-right: 0.4em; vertical-align: -0.18em; fill: currentColor; }
+.page-source a:hover, .page-source a:focus-visible { text-decoration-thickness: 2px; }
+.page-source code { background: color-mix(in srgb, var(--panel) 15%, transparent); color: inherit; font-weight: 700; }
 
 /* "Arbiter" rubber stamp (fx-stamp from the reference), lime ink on the forest background */
 .fx-stamp {
