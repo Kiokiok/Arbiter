@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}{{ title }} · {{ site_name }}{% endblock %}</title>
+<title>{% block title %}{% if title == site_name %}{{ site_name }}{% else %}{{ title }} · {{ site_name }}{% endif %}{% endblock %}</title>
 <meta name="description" content="{{ site_name }} ({{ site_tagline }}) documentation: {{ label }}.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
