@@ -1,4 +1,4 @@
-# Arbiter entity serialization format
+# Entity serialization format
 
 The byte layout written by `serialize_entity` and read by `deserialize_entity`
 (`arbiter/serialize.odin`), and of saves, written by `save_world` and read by `load_world`

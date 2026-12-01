@@ -1,4 +1,4 @@
-# Arbiter designer guide
+# Designer guide
 
 This guide teaches Writ, the declarative language Arbiter reads its rules from, by building a
 small game, one step at a time.

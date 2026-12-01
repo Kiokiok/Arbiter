@@ -1,4 +1,4 @@
-# Arbiter Odin API reference
+# Odin API reference
 
 Everything a game calls to drive, change and read the simulation. Everything lives in one
 package, `arbiter` (`import arb "arbiter"`). The rules themselves (attributes, statuses, abilities...)

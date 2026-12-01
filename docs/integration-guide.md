@@ -1,4 +1,4 @@
-# Arbiter integration guide
+# Integration guide
 
 Arbiter is a rules solver: the rules come from content written in Writ, a declarative language,
 and the game asks the library what is allowed, what happens and what would happen. This guide
