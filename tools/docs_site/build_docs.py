@@ -38,6 +38,24 @@ PAGES = [
 ]
 
 SITE_NAME = "Arbiter"
+
+# The public repository. Each page links the directory of the code or content it documents;
+# the header links the repository's README.
+REPO_URL = "https://github.com/Kiokiok/Arbiter"
+REPO_BRANCH = "main"
+PAGE_DIRS = {
+    "index.html": "",
+    "designer-guide.html": "content",
+    "dsl.html": "content",
+    "integration-guide.html": "arbiter",
+    "api.html": "arbiter",
+    "serialization-format.html": "arbiter",
+}
+
+
+def repo_url(path: str, kind: str = "tree") -> str:
+    """A file or directory of the repository on GitHub; "" is the repository itself."""
+    return f"{REPO_URL}/{kind}/{REPO_BRANCH}/{path}" if path else REPO_URL
 SITE_TAGLINE = "A rules solver for games"
 
 warnings: list[str] = []
@@ -506,6 +524,8 @@ def build(docs: Path, out: Path) -> None:
         if dst == "index.html" and (bench := benchmarks_html()):
             content += bench[0]
             toc = toc + [bench[1]]
+        source = (docs / src).resolve().relative_to(ROOT).as_posix()
+        page_dir = PAGE_DIRS.get(dst, "")
         page = template.render(
             site_name=SITE_NAME,
             site_tagline=SITE_TAGLINE,
@@ -515,7 +535,12 @@ def build(docs: Path, out: Path) -> None:
             current=dst,
             toc=toc,
             content=content,
-            source=f"docs/{src}",
+            source=source,
+            source_url=repo_url(source, "blob"),
+            repo_readme=f"{REPO_URL}#readme",
+            repo_icon=icon_svg("github-brands-solid-full"),
+            page_dir=page_dir,
+            page_dir_url=repo_url(page_dir),
         )
         (out / dst).write_text(page, encoding="utf-8", newline="\n")
         print(f"{src} -> {out / dst}")

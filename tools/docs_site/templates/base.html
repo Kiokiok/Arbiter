@@ -22,17 +22,19 @@
 	<header class="hero" id="top">
 		<p class="kicker"><span class="fx-stamp">{{ site_name }}</span> <span class="tagline">{{ site_tagline }}</span></p>
 		<h1>{{ title }}</h1>
+		<p class="page-source"><a href="{{ page_dir_url }}">{% if page_dir %}<code>{{ page_dir }}/</code> on GitHub{% else %}The repository on GitHub{% endif %}</a></p>
 	</header>
 	<nav class="site-nav card" aria-label="Documentation pages">
 		<ul>
 		{% for item in nav %}
 			<li><a class="nav-link{% if item.href == current %} is-current{% endif %}" draggable="false" href="{{ item.href }}"{% if item.href == current %} aria-current="page"{% endif %}>{{ item.icon | safe }}<span>{{ item.label }}</span></a></li>
 		{% endfor %}
+			<li><a class="nav-link nav-repo" draggable="false" href="{{ repo_readme }}">{{ repo_icon | safe }}<span>GitHub</span></a></li>
 		</ul>
 	</nav>
 {% block body %}{% endblock %}
 	<footer class="site-footer">
-		<p>{{ site_name }} documentation · generated from <code>{{ source }}</code></p>
+		<p>{{ site_name }} documentation · generated from <a href="{{ source_url }}"><code>{{ source }}</code></a></p>
 	</footer>
 </div>
 </body>

@@ -246,6 +246,12 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 }
 .kicker .tagline { margin-left: 0.6em; opacity: 0.85; }
 
+/* Under the title: the repository directory this page documents */
+.page-source { margin: -0.4em 0 0; font-size: 1rem; }
+.page-source a { color: inherit; opacity: 0.85; }
+.page-source a:hover, .page-source a:focus-visible { opacity: 1; }
+.page-source code { background: color-mix(in srgb, var(--panel) 15%, transparent); color: inherit; }
+
 /* "Arbiter" rubber stamp (fx-stamp from the reference), lime ink on the forest background */
 .fx-stamp {
 	--ink-2: var(--panel);
