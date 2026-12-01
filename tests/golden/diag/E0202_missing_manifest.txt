@@ -1,0 +1,1 @@
+nomanifest: error E0202: module 'nomanifest' has no module.writ manifest

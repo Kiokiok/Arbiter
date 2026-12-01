@@ -1,0 +1,6 @@
+test/main.writ:2:1: error E0302: attribute 'a' depends on itself: a -> b -> c -> a
+    a :: attribute { pipeline = Stat, derived = self.b + 1 }
+    ^
+test/main.writ:5:1: error E0302: attribute 's' depends on itself: s -> s
+    s :: attribute { pipeline = Stat, base = 1, min = self.s }
+    ^

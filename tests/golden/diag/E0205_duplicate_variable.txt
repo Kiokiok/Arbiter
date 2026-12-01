@@ -1,0 +1,12 @@
+test/main.writ:1:24: error E0205: parameter 't' is declared twice
+    A :: effect(t: Entity, t: Number) { }
+                           ^
+test/main.writ:3:5: error E0205: 'n' is already declared here (at test/main.writ:2:13)
+        n := 2
+        ^
+test/main.writ:8:9: error E0205: 'x' is already declared here (at test/main.writ:6:5)
+            x := 2
+            ^
+test/main.writ:13:9: error E0205: 'i' is already declared here (at test/main.writ:12:9)
+            i := 3
+            ^

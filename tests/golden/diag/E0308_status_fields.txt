@@ -1,0 +1,18 @@
+test/main.writ:2:15: error E0308: 'linked_to' is now 'ends_with', naming whose status it depends on: 'ends_with = source.Concentrating'
+    L :: status { linked_to = S }
+                  ^~~~~~~~~
+test/main.writ:3:15: error E0308: unknown status field 'length' (fields: duration, stacking, instances, max_stacks, power, ends_with, cue)
+    A :: status { length = 1 }
+                  ^~~~~~
+test/main.writ:4:15: error E0308: unknown status section 'effects' (sections: tags, abilities, modifiers, live_modifiers, ai)
+    B :: status { effects { } }
+                  ^~~~~~~
+test/main.writ:6:5: error E0308: unknown hook 'on turn_begin' (hooks: on source_lost; or 'on [before|after] Event')
+        on turn_begin {
+        ^~~~~~~~~~~~~
+test/main.writ:9:15: error E0308: 'tick_on' is gone: a counted duration names its event, e.g. 'duration = 2 per Turn_Started(owner)'
+    T :: status { tick_on = .Turn_Start }
+                  ^~~~~~~
+test/main.writ:11:5: error E0308: 'on turn_start' is gone: the game declares its turn events, e.g. 'Turn_Started :: event(entity: Entity)', and a status listens with 'on after Turn_Started when [ev.entity == owner]'
+        on turn_start {
+        ^~~~~~~~~~~~~

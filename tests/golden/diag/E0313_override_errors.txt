@@ -1,0 +1,15 @@
+mod/main.writ:1:10: error E0313: 'base::Bonus' is a const: an override is the same kind of declaration
+    override base::Bonus :: formula 3
+             ^~~~~~~~~~~
+mod/main.writ:2:10: error E0307: an override of 'base::Hurt' keeps its parameters (the content that uses it is unchanged)
+    override base::Hurt :: effect(t: Entity, n: Number) { }
+             ^~~~~~~~~~
+mod/main.writ:3:10: error E0301: module 'base' declares no 'Nope' to override
+    override base::Nope :: const 1
+             ^~~~~~~~~~
+mod/main.writ:4:10: error E0301: 'other' is not a dependency of module 'mod' (add 'depends other' to its module.writ)
+    override other::X :: const 1
+             ^~~~~~~~
+mod/main.writ:5:8: error E0313: 'base::Bonus' is a const: only statuses, passives, templates, abilities, tags and cues can be extended (override it instead)
+    extend base::Bonus { }
+           ^~~~~~~~~~~

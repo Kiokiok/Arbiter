@@ -1,0 +1,59 @@
+// The mod's own tags.
+mod_state :: tag { scorched }
+
+// A new damage type and its cue, added to the base game's trees (named `testbed_d20::damage.radiant`
+// and `testbed_d20::fx.radiant`, like the base game's own).
+extend testbed_d20::damage { radiant }
+extend testbed_d20::fx { radiant }
+
+// A radiant smite: the mod's ability, granted to no one by default.
+Smite :: ability {
+    cost    { action = 1 }
+    target  = single(range = 2)
+    filter  = target != caster && target.hp > 0
+    resolve {
+        testbed_d20::deal_typed_damage(target, caster, roll(1d8), testbed_d20::damage.radiant)
+        cue(target, testbed_d20::fx.radiant)
+    }
+}
+
+// Fire Bolt hits harder (d12s instead of d10s) and a hit also sets the target on fire. Same
+// kind, same parameters (none), same stable id: saves and the game's lookups still find it.
+override testbed_d20::Fire_Bolt :: ability {
+    cost    { action = 1 }
+    tags    { testbed_d20::spell.evocation }
+    ai      { role = testbed_d20::ai_role.damage, threat = 3 }
+    target  = single(range = 18)
+    filter  = target != caster && target.hp > 0
+    resolve {
+        tier := floor($level / 5)
+        testbed_d20::Attack_Roll<caster, target>(testbed_d20::Proficiency + tier) {
+        #Crit:
+            testbed_d20::deal_typed_damage(target, caster, roll(2d12) + tier, testbed_d20::damage.fire)
+            apply_status(target, testbed_d20::Burning, caster)
+            cue(target, testbed_d20::fx.fire.hit)
+        #Hit:
+            testbed_d20::deal_typed_damage(target, caster, roll(1d12) + tier, testbed_d20::damage.fire)
+            apply_status(target, testbed_d20::Burning, caster)
+            cue(target, testbed_d20::fx.fire.hit)
+        }
+    }
+}
+
+// Burning lasts a turn longer and scorches: -1 armor while it lasts.
+extend testbed_d20::Burning {
+    duration = 4 per testbed_d20::Turn_Ended(owner)
+    tags      { mod_state.scorched }
+    modifiers { armor.penalty = -1 }
+}
+
+// Goblins are tougher and cunning.
+extend testbed_d20::goblin {
+    attributes { max_hp = 9 }
+    statuses   { Goblin_Cunning }
+}
+
+// +1 armor (the best bonus counts) and +2 initiative-relevant dexterity.
+Goblin_Cunning :: passive {
+    modifiers { armor.bonus = 1, dexterity.flat = 2 }
+}

@@ -1,0 +1,5 @@
+﻿build
+code_references
+site
+docs_check_program_*.odin
+__pycache__

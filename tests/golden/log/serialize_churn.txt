@@ -1,0 +1,58 @@
+#0 spawn e1.1 test::knight
+#1 status+ e1.1 test::Concentrating stacks 1
+#2 spawn e2.1 test::knight
+#3 status+ e2.1 test::Concentrating stacks 1
+#4 status+ e2.1 test::Burning stacks 1 left 4
+#5 modifier+ e2.1 test::armor.flat 2 (test::Burning)
+#6 modifier+ e2.1 test::strength.flat live (test::Burning)
+#7 status+ e2.1 test::Hexed stacks 1
+#8 unload e2.1
+#9 deserialize e2.2 test::knight
+#10 destroy e1.1
+#11 event arbiter::Source_Lost (After)
+#12   resource e2.2 test::lost 0 -> 1
+#13 end
+#14 event arbiter::Source_Lost (After)
+#15   resource e2.2 test::lost 1 -> 11
+#16 end
+#17 spawn e1.2 test::knight
+#18 status+ e1.2 test::Concentrating stacks 1
+#19 status+ e1.2 test::Burning stacks 1 left 4
+#20 modifier+ e1.2 test::armor.flat 4 (test::Burning)
+#21 modifier+ e1.2 test::strength.flat live (test::Burning)
+#22 status+ e1.2 test::Hexed stacks 1
+#23 destroy e2.2
+#24 event arbiter::Source_Lost (After)
+#25   resource e1.2 test::lost 0 -> 1
+#26 end
+#27 event arbiter::Source_Lost (After)
+#28   resource e1.2 test::lost 1 -> 11
+#29 end
+#30 spawn e2.3 test::knight
+#31 status+ e2.3 test::Concentrating stacks 1
+#32 status+ e2.3 test::Burning stacks 1 left 4
+#33 modifier+ e2.3 test::armor.flat 4 (test::Burning)
+#34 modifier+ e2.3 test::strength.flat live (test::Burning)
+#35 status+ e2.3 test::Hexed stacks 1
+#36 unload e2.3
+#37 deserialize e2.4 test::knight
+#38 destroy e1.2
+#39 event arbiter::Source_Lost (After)
+#40   resource e2.4 test::lost 0 -> 1
+#41 end
+#42 event arbiter::Source_Lost (After)
+#43   resource e2.4 test::lost 1 -> 11
+#44 end
+#45 spawn e1.3 test::knight
+#46 status+ e1.3 test::Concentrating stacks 1
+#47 status+ e1.3 test::Burning stacks 1 left 4
+#48 modifier+ e1.3 test::armor.flat 5 (test::Burning)
+#49 modifier+ e1.3 test::strength.flat live (test::Burning)
+#50 status+ e1.3 test::Hexed stacks 1
+#51 destroy e2.4
+#52 event arbiter::Source_Lost (After)
+#53   resource e1.3 test::lost 0 -> 1
+#54 end
+#55 event arbiter::Source_Lost (After)
+#56   resource e1.3 test::lost 1 -> 11
+#57 end

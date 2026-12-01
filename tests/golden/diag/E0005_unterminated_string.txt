@@ -1,0 +1,6 @@
+test/main.writ:1:12: error E0005: unterminated string: it ends on the same line, with '"'
+    A :: const "no end
+               ^
+test/main.writ:3:12: error E0005: unterminated string: it ends on the same line, with '"'
+    C :: const "ends with the file
+               ^

@@ -1,0 +1,12 @@
+test/main.writ:2:12: error E0301: unknown name 'Armr'; did you mean 'Armor'?
+    A :: const Armr + 1
+               ^~~~
+test/main.writ:3:12: error E0301: unknown name 'Zzz'
+    B :: const Zzz
+               ^~~
+test/main.writ:4:14: error E0301: unknown procedure 'mx'; did you mean 'max'?
+    C :: formula mx(1, 2)
+                 ^~~~~~~~
+test/main.writ:5:14: error E0301: unknown procedure 'rolll'; did you mean 'roll'?
+    D :: formula rolll(2d6)
+                 ^~~~~~~~~~

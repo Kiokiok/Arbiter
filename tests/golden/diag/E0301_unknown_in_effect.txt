@@ -1,0 +1,12 @@
+test/main.writ:5:5: error E0301: unknown variable 'count' (declare it first with 'count := ...')
+        count = 1
+        ^~~~~
+test/main.writ:8:10: error E0301: unknown attribute or resource 'armr'; did you mean 'armor'?
+        x := t.armr
+             ^~~~~~
+test/main.writ:11:16: error E0301: unknown tag 'state.stunned'
+        add_tag(t, state.stunned)
+                   ^~~~~~~~~~~~~
+test/main.writ:14:5: error E0301: unknown procedure 'nothing'
+        nothing(t)
+        ^~~~~~~~~~

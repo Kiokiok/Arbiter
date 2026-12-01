@@ -1,0 +1,4 @@
+// writ_check test: one error, one warning.
+Bonus :: const 2
+A :: const Bonsu + 1
+D20 :: formula d20

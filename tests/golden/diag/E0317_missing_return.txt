@@ -1,0 +1,9 @@
+test/main.writ:1:1: error E0317: formula 'A' does not return a value on every path: end each path with 'return value'
+    A :: formula {
+    ^
+test/main.writ:6:5: error E0317: a formula must return a value: 'return value'
+        return
+        ^~~~~~
+test/main.writ:8:1: error E0317: formula 'C' does not return a value on every path: end each path with 'return value'
+    C :: formula {
+    ^

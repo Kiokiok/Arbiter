@@ -1,0 +1,6 @@
+test/main.writ:1:1: error E0310: check 'A' needs its outcomes: '#Hit [total >= vs]', ..., then '#Miss'
+    A :: check<x> {
+    ^
+test/main.writ:4:19: error E0301: result 'missing' is not a local of the check: compute it first ('missing := ...')
+    B :: check<x> -> (missing) {
+                      ^~~~~~~

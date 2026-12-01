@@ -1,0 +1,3 @@
+test/main.writ:1:17: error E0006: unknown escape in a string (escapes: \", \\, \n, \t)
+    A :: const "bad \q escape"
+                    ^~

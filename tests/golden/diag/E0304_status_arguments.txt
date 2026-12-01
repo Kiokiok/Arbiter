@@ -1,0 +1,9 @@
+test/main.writ:3:5: error E0304: 'apply_status' takes (target, Status) or (target, Status, source), found 1 argument
+        apply_status(t)
+        ^~~~~~~~~~~~~~~
+test/main.writ:6:5: error E0304: 'apply_status' takes (target, Status) or (target, Status, source), found 4 arguments
+        apply_status(t, S, t, t)
+        ^~~~~~~~~~~~~~~~~~~~~~~~
+test/main.writ:9:5: error E0304: 'remove_status' takes (target, Status) or (target, Status, source), found 1 argument
+        remove_status(t)
+        ^~~~~~~~~~~~~~~~

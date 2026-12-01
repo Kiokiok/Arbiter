@@ -1,0 +1,301 @@
+test/main.writ:129:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R128 :: formula R127 + 1
+    ^~~~
+test/main.writ:130:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R129 :: formula R128 + 1
+    ^~~~
+test/main.writ:131:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R130 :: formula R129 + 1
+    ^~~~
+test/main.writ:132:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R131 :: formula R130 + 1
+    ^~~~
+test/main.writ:133:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R132 :: formula R131 + 1
+    ^~~~
+test/main.writ:134:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R133 :: formula R132 + 1
+    ^~~~
+test/main.writ:135:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R134 :: formula R133 + 1
+    ^~~~
+test/main.writ:136:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R135 :: formula R134 + 1
+    ^~~~
+test/main.writ:137:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R136 :: formula R135 + 1
+    ^~~~
+test/main.writ:138:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R137 :: formula R136 + 1
+    ^~~~
+test/main.writ:139:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R138 :: formula R137 + 1
+    ^~~~
+test/main.writ:140:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R139 :: formula R138 + 1
+    ^~~~
+test/main.writ:141:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R140 :: formula R139 + 1
+    ^~~~
+test/main.writ:142:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R141 :: formula R140 + 1
+    ^~~~
+test/main.writ:143:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R142 :: formula R141 + 1
+    ^~~~
+test/main.writ:144:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R143 :: formula R142 + 1
+    ^~~~
+test/main.writ:145:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R144 :: formula R143 + 1
+    ^~~~
+test/main.writ:146:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R145 :: formula R144 + 1
+    ^~~~
+test/main.writ:147:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R146 :: formula R145 + 1
+    ^~~~
+test/main.writ:148:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R147 :: formula R146 + 1
+    ^~~~
+test/main.writ:149:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R148 :: formula R147 + 1
+    ^~~~
+test/main.writ:150:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R149 :: formula R148 + 1
+    ^~~~
+test/main.writ:151:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R150 :: formula R149 + 1
+    ^~~~
+test/main.writ:152:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R151 :: formula R150 + 1
+    ^~~~
+test/main.writ:153:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R152 :: formula R151 + 1
+    ^~~~
+test/main.writ:154:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R153 :: formula R152 + 1
+    ^~~~
+test/main.writ:155:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R154 :: formula R153 + 1
+    ^~~~
+test/main.writ:156:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R155 :: formula R154 + 1
+    ^~~~
+test/main.writ:157:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R156 :: formula R155 + 1
+    ^~~~
+test/main.writ:158:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R157 :: formula R156 + 1
+    ^~~~
+test/main.writ:159:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R158 :: formula R157 + 1
+    ^~~~
+test/main.writ:160:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R159 :: formula R158 + 1
+    ^~~~
+test/main.writ:161:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R160 :: formula R159 + 1
+    ^~~~
+test/main.writ:162:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R161 :: formula R160 + 1
+    ^~~~
+test/main.writ:163:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R162 :: formula R161 + 1
+    ^~~~
+test/main.writ:164:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R163 :: formula R162 + 1
+    ^~~~
+test/main.writ:165:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R164 :: formula R163 + 1
+    ^~~~
+test/main.writ:166:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R165 :: formula R164 + 1
+    ^~~~
+test/main.writ:167:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R166 :: formula R165 + 1
+    ^~~~
+test/main.writ:168:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R167 :: formula R166 + 1
+    ^~~~
+test/main.writ:169:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R168 :: formula R167 + 1
+    ^~~~
+test/main.writ:170:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R169 :: formula R168 + 1
+    ^~~~
+test/main.writ:171:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R170 :: formula R169 + 1
+    ^~~~
+test/main.writ:172:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R171 :: formula R170 + 1
+    ^~~~
+test/main.writ:173:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R172 :: formula R171 + 1
+    ^~~~
+test/main.writ:174:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R173 :: formula R172 + 1
+    ^~~~
+test/main.writ:175:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R174 :: formula R173 + 1
+    ^~~~
+test/main.writ:176:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R175 :: formula R174 + 1
+    ^~~~
+test/main.writ:177:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R176 :: formula R175 + 1
+    ^~~~
+test/main.writ:178:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R177 :: formula R176 + 1
+    ^~~~
+test/main.writ:179:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R178 :: formula R177 + 1
+    ^~~~
+test/main.writ:180:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R179 :: formula R178 + 1
+    ^~~~
+test/main.writ:181:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R180 :: formula R179 + 1
+    ^~~~
+test/main.writ:182:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R181 :: formula R180 + 1
+    ^~~~
+test/main.writ:183:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R182 :: formula R181 + 1
+    ^~~~
+test/main.writ:184:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R183 :: formula R182 + 1
+    ^~~~
+test/main.writ:185:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R184 :: formula R183 + 1
+    ^~~~
+test/main.writ:186:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R185 :: formula R184 + 1
+    ^~~~
+test/main.writ:187:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R186 :: formula R185 + 1
+    ^~~~
+test/main.writ:188:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R187 :: formula R186 + 1
+    ^~~~
+test/main.writ:189:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R188 :: formula R187 + 1
+    ^~~~
+test/main.writ:190:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R189 :: formula R188 + 1
+    ^~~~
+test/main.writ:191:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R190 :: formula R189 + 1
+    ^~~~
+test/main.writ:192:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R191 :: formula R190 + 1
+    ^~~~
+test/main.writ:193:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R192 :: formula R191 + 1
+    ^~~~
+test/main.writ:194:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R193 :: formula R192 + 1
+    ^~~~
+test/main.writ:195:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R194 :: formula R193 + 1
+    ^~~~
+test/main.writ:196:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R195 :: formula R194 + 1
+    ^~~~
+test/main.writ:197:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R196 :: formula R195 + 1
+    ^~~~
+test/main.writ:198:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R197 :: formula R196 + 1
+    ^~~~
+test/main.writ:199:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R198 :: formula R197 + 1
+    ^~~~
+test/main.writ:200:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R199 :: formula R198 + 1
+    ^~~~
+test/main.writ:201:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R200 :: formula R199 + 1
+    ^~~~
+test/main.writ:202:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R201 :: formula R200 + 1
+    ^~~~
+test/main.writ:203:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R202 :: formula R201 + 1
+    ^~~~
+test/main.writ:204:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R203 :: formula R202 + 1
+    ^~~~
+test/main.writ:205:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R204 :: formula R203 + 1
+    ^~~~
+test/main.writ:206:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R205 :: formula R204 + 1
+    ^~~~
+test/main.writ:207:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R206 :: formula R205 + 1
+    ^~~~
+test/main.writ:208:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R207 :: formula R206 + 1
+    ^~~~
+test/main.writ:209:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R208 :: formula R207 + 1
+    ^~~~
+test/main.writ:210:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R209 :: formula R208 + 1
+    ^~~~
+test/main.writ:211:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R210 :: formula R209 + 1
+    ^~~~
+test/main.writ:212:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R211 :: formula R210 + 1
+    ^~~~
+test/main.writ:213:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R212 :: formula R211 + 1
+    ^~~~
+test/main.writ:214:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R213 :: formula R212 + 1
+    ^~~~
+test/main.writ:215:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R214 :: formula R213 + 1
+    ^~~~
+test/main.writ:216:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R215 :: formula R214 + 1
+    ^~~~
+test/main.writ:217:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R216 :: formula R215 + 1
+    ^~~~
+test/main.writ:218:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R217 :: formula R216 + 1
+    ^~~~
+test/main.writ:219:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R218 :: formula R217 + 1
+    ^~~~
+test/main.writ:220:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R219 :: formula R218 + 1
+    ^~~~
+test/main.writ:221:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R220 :: formula R219 + 1
+    ^~~~
+test/main.writ:222:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R221 :: formula R220 + 1
+    ^~~~
+test/main.writ:223:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R222 :: formula R221 + 1
+    ^~~~
+test/main.writ:224:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R223 :: formula R222 + 1
+    ^~~~
+test/main.writ:225:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R224 :: formula R223 + 1
+    ^~~~
+test/main.writ:226:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R225 :: formula R224 + 1
+    ^~~~
+test/main.writ:227:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R226 :: formula R225 + 1
+    ^~~~
+test/main.writ:228:1: error E0401: formulas are inlined too deeply (more than 256 levels)
+    R227 :: formula R226 + 1
+    ^~~~
+error E0401: too many diagnostics (more than 100); fix these first

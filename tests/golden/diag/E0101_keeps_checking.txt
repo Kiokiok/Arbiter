@@ -1,0 +1,12 @@
+mod/main.writ:1:37: error E0101: expected '}' to close the block
+    Broken :: status { stacking = .Stack 
+                                        ^
+mod/main.writ:2:10: error E0313: 'base::Bonus' is a const: an override is the same kind of declaration
+    override base::Bonus :: formula 3
+             ^~~~~~~~~~~
+mod/main.writ:3:20: error E0303: expected a number, found a bool
+    Wrong :: const 1 + true
+                       ^~~~
+mod/main.writ:5:45: error E0301: unknown name 'Brokn'
+    Typo :: effect(t: Entity) { apply_status(t, Brokn, t) }
+                                                ^~~~~

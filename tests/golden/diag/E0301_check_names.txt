@@ -1,0 +1,21 @@
+test/main.writ:11:10: error E0301: unknown check 'Rol'; did you mean 'Roll'?
+        c := Rol<a>(10)
+             ^~~~~~~~~~
+test/main.writ:13:31: error E0301: 'Roll' has no adjustable value 'bonsu' (bonus)
+        b := Roll<a>(10) [bonsu = 1]
+                                  ^
+test/main.writ:14:13: error E0301: 'Roll' has no outcome '#Critt' (outcomes: #Hit, #Miss)
+        if d == #Critt {
+                ^~~~~~
+test/main.writ:16:8: error E0303: these are outcomes of different checks
+        if d == Other<a>() {
+           ^~~~~~~~~~~~~~~
+test/main.writ:18:10: error E0307: '#Hit' needs a check to belong to: compare it with an outcome or use an outcome block
+        x := #Hit
+             ^~~~
+test/main.writ:20:5: error E0301: 'Roll' has no outcome '#Plain' (outcomes: #Hit, #Miss)
+        #Plain:
+        ^~~~~~
+test/main.writ:22:13: error E0307: outcomes are written with '#': '#Hit'
+        if d == .Hit {
+                ^~~~

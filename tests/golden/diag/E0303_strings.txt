@@ -1,0 +1,15 @@
+test/main.writ:2:12: error E0303: expected a number, found a string
+    A :: const "abc" + 1
+               ^~~~~
+test/main.writ:3:12: error E0303: strings cannot be compared: they only go to native procedures
+    B :: const "x" == "y"
+               ^~~~~~~~~~
+test/main.writ:6:9: error E0303: expected a number, found a string
+        y = "s"
+            ^~~
+test/main.writ:7:18: error E0303: expected a number, found a string
+        modify(x.hp, "s")
+                     ^~~
+test/main.writ:8:12: error E0303: a switch needs a number, bool, tag or a check's outcome, found a string
+        switch "a" {
+               ^~~

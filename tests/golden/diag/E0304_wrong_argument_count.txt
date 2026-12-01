@@ -1,0 +1,18 @@
+test/main.writ:1:12: error E0304: 'abs' takes 1 argument, found 2
+    A :: const abs(1, 2)
+               ^~~~~~~~~
+test/main.writ:2:12: error E0304: 'max' takes at least 2 arguments, found 1
+    B :: const max(1)
+               ^~~~~~
+test/main.writ:3:12: error E0304: 'clamp' takes 3 arguments, found 2
+    C :: const clamp(1, 2)
+               ^~~~~~~~~~~
+test/main.writ:4:12: error E0304: 'dice' takes 2 arguments, found 1
+    D :: const dice(1)
+               ^~~~~~~
+test/main.writ:5:14: error E0304: 'range' takes 2 arguments, found 1
+    E :: formula range(1)
+                 ^~~~~~~~
+test/main.writ:6:14: error E0304: 'range' takes 2 arguments, found 3
+    F :: formula range(1, 2, 3)
+                 ^~~~~~~~~~~~~~

@@ -1,0 +1,86 @@
+#0 spawn e1.1 testbed_d20::fighter
+#1 status+ e1.1 testbed_d20::Action_Economy stacks 1
+#2 status+ e1.1 testbed_d20::Parry stacks 1
+#3 spawn e2.1 testbed_d20::goblin
+#4 status+ e2.1 testbed_d20::Action_Economy stacks 1
+#5 spawn e3.1 testbed_d20::goblin
+#6 status+ e3.1 testbed_d20::Action_Economy stacks 1
+#7 spawn e4.1 testbed_d20::goblin
+#8 status+ e4.1 testbed_d20::Action_Economy stacks 1
+#9 status+ e4.1 testbed_d20::Counterspell stacks 1
+#10 base e4.1 testbed_d20::level 1 -> 5
+#11 resource e4.1 testbed_d20::spell_slot[3] 0 -> 1
+#12 check testbed_d20::Initiative e1.1
+#13   d20 7
+#14   result total = 8
+#15   outcome Rolled
+#16 end
+#17 check testbed_d20::Initiative e2.1
+#18   d20 12
+#19   result total = 14
+#20   outcome Rolled
+#21 end
+#22 check testbed_d20::Initiative e3.1
+#23   d20 8
+#24   result total = 10
+#25   outcome Rolled
+#26 end
+#27 check testbed_d20::Initiative e4.1
+#28   d20 18
+#29   result total = 20
+#30   outcome Rolled
+#31 end
+#32 resource e1.1 testbed_d20::action 1 -> 0
+#33 ability e1.1 testbed_d20::Fire_Bolt -> e4.1
+#34   event arbiter::Ability_Used (Before)
+#35     reaction accepted e4.1 testbed_d20::Counterspell
+#36     resource e4.1 testbed_d20::reaction 1 -> 0
+#37     resource e4.1 testbed_d20::spell_slot[3] 1 -> 0
+#38     arbiter::Ability_Used cancelled (testbed_d20::Counterspell)
+#39   end
+#40   ability cancelled e1.1 testbed_d20::Fire_Bolt
+#41 end
+#42 event testbed_d20::Turn_Started (After)
+#43   resource e4.1 testbed_d20::reaction 0 -> 1
+#44 end
+#45 event testbed_d20::Turn_Started (After)
+#46   resource e1.1 testbed_d20::action 0 -> 1
+#47 end
+#48 resource e1.1 testbed_d20::action 1 -> 0
+#49 resource e1.1 testbed_d20::spell_slot[1] 2 -> 1
+#50 ability e1.1 testbed_d20::Magic_Missile -> e2.1 (+2 more)
+#51   resource e2.1 testbed_d20::hp 7 -> 4
+#52   resource e3.1 testbed_d20::hp 7 -> 6
+#53   resource e4.1 testbed_d20::hp 7 -> 6
+#54 end
+#55 event testbed_d20::Turn_Started (After)
+#56   resource e1.1 testbed_d20::action 0 -> 1
+#57 end
+#58 resource e1.1 testbed_d20::action 1 -> 0
+#59 resource e1.1 testbed_d20::spell_slot[1] 1 -> 0
+#60 ability e1.1 testbed_d20::Burning_Hands -> e2.1 (+2 more)
+#61   resource e2.1 testbed_d20::hp 4 -> 0
+#62   tag+ e2.1 testbed_d20::state.prone
+#63   resource e3.1 testbed_d20::hp 6 -> 0
+#64   tag+ e3.1 testbed_d20::state.prone
+#65   resource e4.1 testbed_d20::hp 6 -> 0
+#66   tag+ e4.1 testbed_d20::state.prone
+#67 end
+#68 spawn e5.1 testbed_bands::scout
+#69 status+ e5.1 testbed_bands::Steady stacks 1
+#70 spawn e6.1 testbed_bands::warden
+#71 resource e5.1 testbed_bands::momentum 2 -> 4
+#72 resource e5.1 testbed_bands::momentum 4 -> 3
+#73 ability e5.1 testbed_bands::Strike -> e6.1
+#74   check testbed_bands::Move e5.1 vs e6.1
+#75     d6 2
+#76     d6 6
+#77     result r = 10
+#78     outcome Strong
+#79   end
+#80   resource e6.1 testbed_bands::stress 0 -> 1
+#81 end
+#82 resource e5.1 testbed_bands::momentum 3 -> 1
+#83 ability e5.1 testbed_bands::Rally -> e5.1 (+1 more)
+#84   resource e6.1 testbed_bands::stress 1 -> 0
+#85 end

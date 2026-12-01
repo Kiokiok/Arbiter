@@ -1,0 +1,21 @@
+test/main.writ:3:45: error E0311: 'has_status' cannot be used in attribute, resource or pipeline expressions: they would not be recomputed when tags or statuses change
+    armor :: attribute { pipeline = Stat, max = has_status(self, S) ? 1 : 2 }
+                                                ^~~~~~~~~~~~~~~~~~~
+test/main.writ:5:5: error E0311: 'apply_status' changes the world: only effects can use it
+        apply_status(self, S)
+        ^~~~~~~~~~~~~~~~~~~~~
+test/main.writ:8:45: error E0311: 'source' is not available here: a live modifier reads only its owner's attributes, e.g. 'owner.armor'
+    L :: status { live_modifiers { armor.flat = source.armor } }
+                                                ^~~~~~
+test/main.writ:9:45: error E0307: 'self' only reads attributes here, e.g. 'self.armor'
+    x :: attribute { pipeline = Stat, derived = self == self ? 1 : 0 }
+                                                ^~~~
+test/main.writ:9:53: error E0307: 'self' only reads attributes here, e.g. 'self.armor'
+    x :: attribute { pipeline = Stat, derived = self == self ? 1 : 0 }
+                                                        ^~~~
+test/main.writ:10:45: error E0307: 'owner' only reads attributes here, e.g. 'owner.armor'
+    M :: status { live_modifiers { armor.flat = owner == owner ? 1 : 0 } }
+                                                ^~~~~
+test/main.writ:10:54: error E0307: 'owner' only reads attributes here, e.g. 'owner.armor'
+    M :: status { live_modifiers { armor.flat = owner == owner ? 1 : 0 } }
+                                                         ^~~~~

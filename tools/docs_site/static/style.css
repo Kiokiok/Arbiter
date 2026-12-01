@@ -1,0 +1,629 @@
+/* ==========================================================
+   Arbiter docs. Tokens, background and panels follow
+   code_references/index.html (WoodSpark palette, Lospec).
+   ========================================================== */
+/* Text on a colored highlight is cream, selections included. */
+::selection { background: var(--accent); color: var(--panel); }
+
+:root {
+	--bg:           #2b93af; /* blue       */
+	--panel:        #f4e9d4; /* cream      */
+	--panel-pattern:#EDDAC7; /* cream, a touch darker: dot pattern on the panels */
+	--panel-alt:    #E3D1BF; /* beige      */
+	--accent-2:     #6dafdb; /* light blue */
+	--accent:       #1f6f86; /* dark blue  */
+	--highlight:    #1f6f86; /* dark blue  */
+	--bg-highlight: #d0baa9; /* beige      */
+	--text:         #452b3f; /* dark plum  */
+
+	--text-dim:  color-mix(in srgb, var(--text) 70%, transparent);
+	--line:      color-mix(in srgb, var(--highlight) 18%, transparent);
+
+	--gap: 16px;
+	--radius: 6px;
+	--max-w: 1360px;
+	--pad: clamp(18px, 3vw, 32px);
+	--sidebar-w: 280px;
+
+	--font-head: 'Bona Nova', Georgia, serif;
+	--font-body: 'Crimson Pro', Georgia, serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font-body);
+	font-size: 18px;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+	position: relative;
+	overflow-y: scroll;
+}
+
+/* Rotated grid of dotted squares, fixed behind the page */
+body::before {
+	content: "";
+	position: fixed;
+	top: -25%;
+	left: -25%;
+	width: 150%;
+	height: 150%;
+	background-image:
+		radial-gradient(circle, color-mix(in srgb, var(--highlight) 7%, transparent) 1.6px, transparent 1.6px),
+		radial-gradient(circle, color-mix(in srgb, var(--highlight) 7%, transparent) 1.6px, transparent 1.6px);
+	background-size: 10px 40px, 40px 10px;
+	background-position: -5px -20px, -20px -5px;
+	transform: rotate(13deg);
+	z-index: -1;
+	pointer-events: none;
+}
+
+h1, h2, h3, h4 {
+	font-family: var(--font-head);
+	font-weight: 700;
+	line-height: 1.2;
+	margin: 0 0 0.5em;
+}
+
+p { margin: 0 0 0.9em; }
+
+a {
+	color: var(--text);
+	text-decoration: underline;
+	text-decoration-color: var(--accent);
+	text-underline-offset: 3px;
+}
+a:hover { color: var(--highlight); text-decoration-color: var(--highlight); }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.skip-link {
+	position: absolute;
+	left: 8px;
+	top: -40px;
+	padding: 4px 12px;
+	background: var(--panel);
+	border-radius: var(--radius);
+	z-index: 10;
+}
+.skip-link:focus { top: 8px; }
+
+/* Scrollbars of the contents, code blocks and tables: thin, rounded, in the accent color.
+   Chromium ignores ::-webkit-scrollbar once scrollbar-color is set, so the standard properties
+   are only for browsers without it (Firefox, whose thin thumbs are already rounded). */
+.toc::-webkit-scrollbar,
+.codeblock pre::-webkit-scrollbar,
+.table-wrap::-webkit-scrollbar { width: 12px; height: 12px; }
+
+.toc::-webkit-scrollbar-track,
+.codeblock pre::-webkit-scrollbar-track,
+.table-wrap::-webkit-scrollbar-track { background: transparent; margin: 6px; }
+
+.toc::-webkit-scrollbar-thumb,
+.codeblock pre::-webkit-scrollbar-thumb,
+.table-wrap::-webkit-scrollbar-thumb {
+	background: color-mix(in srgb, var(--accent) 55%, transparent) padding-box;
+	border: 3px solid transparent; /* inset: the thumb floats off the edge */
+	border-radius: 999px;
+}
+
+.toc::-webkit-scrollbar-thumb:hover,
+.codeblock pre::-webkit-scrollbar-thumb:hover,
+.table-wrap::-webkit-scrollbar-thumb:hover { background-color: var(--accent); }
+
+.toc::-webkit-scrollbar-corner,
+.codeblock pre::-webkit-scrollbar-corner,
+.table-wrap::-webkit-scrollbar-corner { background: transparent; }
+
+@supports not selector(::-webkit-scrollbar) {
+	.toc, .codeblock pre, .table-wrap {
+		scrollbar-width: thin;
+		scrollbar-color: var(--accent) transparent;
+	}
+}
+
+/* ==========================================================
+   Page layout: header, sidebar + content
+   ========================================================== */
+.page {
+	max-width: var(--max-w);
+	margin: 0 auto;
+	padding: 36px clamp(12px, 3vw, 32px) 48px;
+}
+
+.layout {
+	display: grid;
+	grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+	gap: var(--gap);
+	align-items: start;
+}
+
+.content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gap);
+	min-width: 0;
+}
+
+/* ==========================================================
+   Card (panels)
+   ========================================================== */
+.card {
+	position: relative;
+	isolation: isolate;
+	overflow: clip;
+	background: var(--panel);
+	border-radius: var(--radius);
+	padding: var(--pad);
+	min-width: 0;
+}
+
+/* Dot pattern tilted 13deg like the page background. Doc sections can be very tall,
+   so the rotated layer is oversized horizontally by a fixed amount: a tilt of 13deg
+   needs about a quarter of the panel's height on each side. */
+.card::before {
+	content: "";
+	position: absolute;
+	top: -10%;
+	bottom: -10%;
+	left: -2400px;
+	right: -2400px;
+	background: radial-gradient(var(--panel-pattern) 2px, transparent 2px) 0 0 / 32px 32px;
+	transform: rotate(13deg);
+	z-index: -1;
+	pointer-events: none;
+}
+
+.doc-intro {
+	background:
+		radial-gradient(circle at 64% 36%,
+			color-mix(in srgb, var(--bg-highlight) 22%, transparent) 0%,
+			color-mix(in srgb, var(--bg-highlight) 10%, transparent) 35%,
+			transparent 70%),
+		var(--panel);
+}
+
+.card-title {
+	font-size: 1.7rem;
+	padding-bottom: 0.3em;
+	margin-bottom: 0.8em;
+	border-bottom: 3px solid var(--highlight);
+	display: inline-block;
+}
+
+/* Entrance: header, sidebar and the first sections fade in from below, one after the other */
+.hero                         { --i: 0; }
+.sidebar                      { --i: 1; }
+.content > .card:nth-child(1) { --i: 1; }
+.content > .card:nth-child(2) { --i: 2; }
+.content > .card:nth-child(3) { --i: 3; }
+.content > .card:nth-child(n+4) { --i: 4; }
+
+.hero,
+.sidebar,
+.content > .card {
+	animation: fadeInBottom 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+	animation-delay: calc(var(--i) * 120ms);
+}
+
+@keyframes fadeInBottom {
+	from { opacity: 0; transform: translateY(40px); }
+	to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero, .sidebar, .content > .card { animation: none; }
+}
+
+/* ==========================================================
+   Header
+   ========================================================== */
+.hero {
+	max-width: 820px;
+	margin: 0 auto calc(var(--gap) * 2);
+	text-align: center;
+	color: var(--panel);
+}
+
+.hero h1 {
+	font-size: clamp(2rem, 5vw, 2.8rem);
+	margin: 0.2em 0 0.6em;
+}
+
+.kicker {
+	margin: 0;
+	font-family: var(--font-head);
+	font-size: 1.1rem;
+}
+.kicker .tagline { margin-left: 0.6em; opacity: 0.85; }
+
+/* "Arbiter" rubber stamp (fx-stamp from the reference), lime ink on the forest background */
+.fx-stamp {
+	--ink-2: var(--panel);
+	display: inline-block;
+	line-height: 1;
+	font-weight: 700;
+	color: var(--ink-2);
+	padding: .3em .45em;
+	border: 3px solid var(--ink-2);
+	border-radius: 8px;
+	box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink-2) 55%, transparent);
+	transform: rotate(-6deg);
+	animation: fx-stamp 0.6s cubic-bezier(.22, 1.4, .36, 1) 0.3s 1 both;
+}
+
+@keyframes fx-stamp {
+	0%   { transform: rotate(-6deg) scale(2.4); opacity: 0; filter: blur(4px); }
+	50%  { transform: rotate(-6deg) scale(.96); opacity: 1; filter: blur(0); }
+	75%  { transform: rotate(-6deg) scale(1.04); }
+	100% { transform: rotate(-6deg) scale(1); opacity: 1; filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fx-stamp { animation: none; }
+}
+
+/* The page buttons: their own block, a cream panel under the title. */
+.site-nav.card {
+	display: block;
+	margin: 0 0 var(--gap);
+	padding: 12px;
+	border-top: 4px solid var(--accent);
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.site-nav ul {
+	display: flex;
+	flex-wrap: nowrap;
+	overflow-x: auto; /* one line: the row scrolls on narrow screens (the card itself clips) */
+	justify-content: center;
+	gap: 8px;
+	list-style: none;
+	margin: 0;
+	padding: 2px 0; /* room for the hover lift, so it never scrolls vertically */
+}
+
+.site-nav li { flex: 1 0 auto; }
+.nav-link .nav-icon {
+	width: 1.1em;
+	height: 1.1em;
+	margin-right: 0.45em;
+	vertical-align: -0.18em;
+	fill: currentColor;
+}
+.nav-link {
+	display: block;
+	text-align: center;
+	white-space: nowrap;
+	padding: 6px 16px;
+	border-radius: 4px;
+	background: var(--panel-alt);
+	border: 1px solid transparent;
+	color: var(--text);
+	font-family: var(--font-head);
+	font-size: 0.95rem;
+	text-decoration: none;
+	transition: border-color 0.15s, color 0.15s, transform 0.15s, background-color 0.15s;
+}
+.nav-link:hover,
+.nav-link:focus-visible {
+	color: var(--highlight);
+	border-color: var(--highlight);
+	transform: translateY(-1px);
+}
+.nav-link.is-current {
+	background: var(--accent);
+	color: var(--panel);
+	font-weight: 700;
+}
+.nav-link.is-current:hover,
+.nav-link.is-current:focus-visible { color: var(--panel); }
+
+/* ==========================================================
+   Back-to-top button (bottom right, shown once scrolled down)
+   ========================================================== */
+.to-top {
+	position: fixed;
+	right: clamp(14px, 3vw, 28px);
+	bottom: clamp(14px, 3vw, 28px);
+	z-index: 50;
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background: var(--accent);
+	color: var(--panel);
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+	text-decoration: none;
+
+	/* hidden until the page is scrolled (docs.js toggles .is-visible) */
+	opacity: 0;
+	transform: translateY(12px);
+	pointer-events: none;
+	transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.15s;
+}
+
+.to-top.is-visible {
+	opacity: 1;
+	transform: none;
+	pointer-events: auto;
+}
+
+.to-top:hover,
+.to-top:focus-visible { background: var(--bg); color: var(--panel); }
+
+.to-top:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+.to-top svg {
+	width: 22px;
+	height: 22px;
+	fill: currentColor;
+	margin-top: -2px; /* optical centering: the chevron sits low in its viewBox */
+}
+
+/* ==========================================================
+   Sidebar: table of contents
+   ========================================================== */
+/* The sidebar is the panel; only the contents inside it scroll. (A scrolling panel would
+   count its tilted dot layer as scrollable content: blank space below the list.) */
+.sidebar {
+	position: sticky;
+	top: var(--gap);
+	max-height: calc(100vh - 2 * var(--gap));
+	display: flex;
+	flex-direction: column;
+	padding: 0;
+}
+
+.toc {
+	flex: 1 1 auto;
+	min-height: 0;
+	padding: 14px 8px 14px 14px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.toc summary {
+	font-family: var(--font-head);
+	font-weight: 700;
+	font-size: 1.05rem;
+	cursor: pointer;
+	list-style: none;
+	padding-bottom: 0.3em;
+	margin-bottom: 0.6em;
+	border-bottom: 3px solid var(--highlight);
+	display: inline-block;
+}
+.toc summary::-webkit-details-marker { display: none; }
+
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0; }
+.toc a {
+	display: block;
+	padding: 1px 6px;
+	border-radius: 4px;
+	text-decoration: none;
+	line-height: 1.25;
+	font-weight: 700;
+	transition: background-color 0.15s;
+}
+.toc-level-1 > li > a { font-family: var(--font-head); font-size: 0.88rem; margin-top: 4px; }
+.toc-level-2 { margin-left: 8px !important; border-left: 2px solid var(--line); padding-left: 3px !important; }
+.toc-level-2 a { font-size: 0.85rem; color: var(--text-dim); }
+.toc a:hover { background: var(--panel-alt); color: var(--text); }
+.toc a.is-active { background: var(--accent); color: var(--panel); }
+
+/* ==========================================================
+   Prose
+   ========================================================== */
+.doc-section h2 { scroll-margin-top: var(--gap); }
+.doc-section h3 {
+	font-size: 1.35rem;
+	margin-top: 1.6em;
+	scroll-margin-top: var(--gap);
+}
+.doc-section h4 { font-size: 1.1rem; margin-top: 1.2em; }
+.doc-section > :last-child { margin-bottom: 0; }
+/* The markdown's "---" between parts: the cards already separate them */
+.doc-section > hr:last-child { display: none; }
+hr { border: 0; border-top: 3px solid var(--line); margin: 1.4em 0; }
+
+.headerlink {
+	margin-left: 0.3em;
+	font-size: 0.8em;
+	color: var(--accent);
+	text-decoration: none;
+	opacity: 0;
+	transition: opacity 0.15s;
+}
+h2:hover .headerlink, h3:hover .headerlink, h4:hover .headerlink, .headerlink:focus-visible { opacity: 1; }
+
+.doc-section ul, .doc-section ol { margin: 0 0 0.9em; padding-left: 1.4em; }
+.doc-section li + li { margin-top: 4px; }
+.doc-section li > ul, .doc-section li > ol { margin: 4px 0 0; }
+.doc-section li > p { margin: 0 0 0.4em; }
+.doc-section li > p:last-child { margin-bottom: 0; }
+.doc-section li::marker { color: var(--accent); }
+.doc-section ol > li::marker { font-family: var(--font-head); font-weight: 700; }
+
+strong { font-weight: 700; }
+
+/* Inline code: a small beige chip */
+code {
+	font-family: var(--font-mono);
+	font-size: 0.8em;
+	font-variant-ligatures: none;
+}
+:not(pre) > code {
+	background: var(--panel-alt);
+	padding: 0.05em 0.35em;
+	border-radius: 4px;
+	overflow-wrap: anywhere;
+}
+a > code { text-decoration: underline; text-decoration-color: var(--accent); }
+/* Inline code on a dark highlight: a faint cream box, cream text. */
+thead th code,
+.toc a.is-active code,
+.nav-link.is-current code {
+	background: color-mix(in srgb, var(--panel) 18%, transparent);
+	color: var(--panel);
+	text-decoration-color: var(--panel);
+}
+
+/* ==========================================================
+   Code blocks
+   ========================================================== */
+.codeblock {
+	position: relative;
+	margin: 0 0 1em;
+}
+
+.codeblock pre {
+	margin: 0;
+	padding: 14px 18px;
+	overflow-x: auto;
+	background: var(--panel-alt);
+	border-left: 3px solid var(--accent);
+	border-radius: var(--radius);
+	font-size: 1rem;
+	line-height: 1.45;
+	tab-size: 4;
+}
+.codeblock pre code {
+	font-family: var(--font-mono);
+	font-size: 0.8em;
+	font-variant-ligatures: none; /* show `::`, `:=`, `->` as typed */
+}
+
+/* Language badge and copy button: the reference's .tag pill */
+.code-lang,
+.code-copy {
+	position: absolute;
+	top: 8px;
+	right: 10px;
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	padding: 1px 9px;
+	border-radius: 999px;
+	background: var(--accent);
+	color: var(--panel);
+	border: 0;
+	line-height: 1.5;
+	transition: opacity 0.15s, background-color 0.2s, color 0.2s;
+}
+.codeblock[data-lang="text"] .code-lang { display: none; }
+.code-copy {
+	cursor: pointer;
+	opacity: 0;
+}
+.codeblock:hover .code-copy,
+.code-copy:focus-visible { opacity: 1; }
+.codeblock:hover .code-lang { opacity: 0; }
+.code-copy:hover, .code-copy.is-done { background: var(--text); color: var(--panel); }
+
+/* ==========================================================
+   Tables (the reference's skills table)
+   ========================================================== */
+.table-wrap {
+	overflow-x: auto;
+	margin: 0 0 1em;
+	border-radius: var(--radius);
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.92rem;
+	line-height: 1.3;
+}
+
+/* baseline: plain text and code chips of neighbouring cells sit on the same line */
+th, td {
+	text-align: left;
+	vertical-align: baseline;
+	padding: 4px 10px;
+}
+td code { padding-block: 0; }
+th.num, td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr[data-tip] { cursor: help; }
+tr[data-tip]:hover, tr[data-tip]:focus { background: color-mix(in srgb, var(--accent-2) 25%, transparent); outline: none; }
+.bench-tip {
+	position: fixed;
+	z-index: 50;
+	max-width: min(420px, calc(100vw - 16px));
+	padding: 8px 12px;
+	border-radius: var(--radius);
+	background: var(--accent);
+	color: var(--panel);
+	font-size: 0.9rem;
+	line-height: 1.35;
+	box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.12s;
+}
+.bench-tip.is-shown { opacity: 1; }
+
+thead th {
+	font-family: var(--font-head);
+	background: var(--accent);
+	color: var(--panel);
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+tbody tr { border-bottom: 1px solid var(--line); }
+tbody tr:last-child { border-bottom: 0; }
+tbody tr:nth-child(even) { background: color-mix(in srgb, var(--panel-alt) 55%, transparent); }td:first-child { font-weight: 600; }
+td:first-child code { white-space: nowrap; }
+
+/* ==========================================================
+   Footer
+   ========================================================== */
+.site-footer {
+	margin-top: calc(var(--gap) * 2);
+	text-align: center;
+	color: color-mix(in srgb, var(--panel) 80%, transparent);
+	font-size: 0.95rem;
+}
+.site-footer code { background: color-mix(in srgb, var(--panel) 15%, transparent); }
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+@media (max-width: 1000px) {
+	:root { --sidebar-w: 240px; }
+}
+
+@media (max-width: 900px) {
+	.layout { grid-template-columns: minmax(0, 1fr); }
+	.sidebar { position: static; max-height: none; }
+	.toc { max-height: 60vh; }
+	.toc:not([open]) summary { margin-bottom: 0; }
+}
+
+@media (max-width: 640px) {
+	body { font-size: 17px; }
+	.card-title { font-size: 1.45rem; }
+	.codeblock pre { font-size: 0.92rem; padding: 12px 14px; }
+}
+
+@media print {
+	body { background: #fff; }
+	body::before, .card::before, .sidebar, .site-nav, .code-copy, .headerlink, .to-top { display: none; }
+	.layout { display: block; }
+	.hero { color: var(--text); }
+	.card { padding: 0; break-inside: auto; }
+	.hero, .content > .card { animation: none; }
+}

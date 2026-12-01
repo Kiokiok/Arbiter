@@ -1,0 +1,27 @@
+test/main.writ:1:12: error E0303: expected a number, found a bool
+    A :: const true + 1
+               ^~~~
+test/main.writ:2:12: error E0303: expected a bool, found a number
+    B :: const 1 ? 2 : 3
+               ^
+test/main.writ:3:19: error E0303: 'roll' expects dice (e.g. 'roll(2d6)'), found a number
+    C :: formula roll(5)
+                      ^
+test/main.writ:4:12: error E0303: both branches must have the same type, found a number and a bool
+    D :: const true ? 1 : false
+               ^~~~~~~~~~~~~~~~
+test/main.writ:5:12: error E0303: cannot compare a number with a bool
+    E :: const 1 == true
+               ^~~~~~~~~
+test/main.writ:6:13: error E0303: expected a bool, found a number
+    F :: const !1
+                ^
+test/main.writ:7:12: error E0303: expected a bool, found a number
+    G :: const 1 && true
+               ^
+test/main.writ:8:23: error E0303: expected a number, found a bool
+    H :: formula range(1, true)
+                          ^~~~
+test/main.writ:9:12: error E0303: comparisons cannot be chained: write 'a < b && b < c'
+    I :: const 1 < 2 < 3
+               ^~~~~~~~~

@@ -1,0 +1,12 @@
+test/main.writ:4:21: error E0304: 'Hit' has 1 adjustable field (amount)
+        emit Hit(t) [1, 2]
+                        ^
+test/main.writ:7:17: error E0304: 'Hit' has 1 given field (target): adjustable ones go in brackets, '[amount]'
+        emit Hit(t, 1)
+                    ^
+test/main.writ:10:17: error E0309: field 'target' is given twice
+        emit Hit(t, target = t) [amount = 1]
+                    ^~~~~~
+test/main.writ:13:12: error E0311: '$name' reads the owner of a status ('$hp' is 'owner.hp') or the caster of an ability: it is not available here
+        modify($hp, 1)
+               ^

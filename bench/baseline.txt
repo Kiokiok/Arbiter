@@ -1,0 +1,64 @@
+# name ns_per_op (machine-specific; regenerate with `build bench --save`)
+# machine cpu: Intel(R) Core(TM) i7-9700K CPU @ 3.60GHz
+# machine cores: 8 cores, 8 threads
+# machine ram: 32 GiB
+# machine build: Odin dev-2026-11, -o:speed
+vm_const_load 10.716
+vm_arith_chain 10.723
+vm_branchy 10.731
+vm_builtins 10.809
+vm_d20 21.758
+vm_advantage 34.334
+vm_range 20.821
+vm_dice_pool_100 470.473
+vm_attack 54.857
+vm_arith_runtime 72.978
+vm_branchy_runtime 33.245
+vm_builtins_runtime 47.480
+attr_get_clean 3.274
+attr_get_4 12.739
+attr_get_many_4 11.193
+attr_recompute_30mods 123.043
+attr_chain_3_dirty 181.376
+attr_set_base 17.263
+attr_recompute_0mods 49.638
+attr_chain_3_0mods 106.981
+effect_empty 18.711
+vm_call_8 73.326
+effect_deal_damage 76.123
+spawn_destroy 191.737
+round_64 24410.645
+status_apply_remove 195.020
+clock_step_1k 6.586
+clock_step_1k_10 1570.874
+every_dot_1k 132611.719
+damage_event_2k 230.135
+emit_no_listeners 73.242
+dispatch_64_listeners 1336.481
+can_use_single 86.446
+use_ability_single 283.666
+use_ability_area_8 891.980
+check_attack_roll 348.552
+check_shot 132.475
+reaction_window 140.652
+use_ability_interactive 811.615
+preview_mean 866.080
+query_abilities_8 237.741
+preview_tooltip_50 66091.016
+preview_50 4938262.500
+preview_probabilities_bolt 520575.000
+native_loop_x100 630.563
+native_nop_x100 1266.418
+effect_nop_x100 972.467
+native_add4_x100 1882.568
+dsl_add4_x100 1269.794
+native_touch 93.425
+dsl_touch 101.797
+native_pure_filter 68.971
+dsl_filter 65.034
+spawn_churn 300441.406
+serialize_round_trip 1296.973
+save_world_2k 559059.375
+load_world_2k 3136000.000
+compile_5k_formulas 22958100.000
+compile_5k_mixed 50203800.000

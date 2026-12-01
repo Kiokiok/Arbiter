@@ -1,0 +1,12 @@
+test/main.writ:8:40: error E0308: 'Cone' has no 'radius' (it takes range, measure, sight, cover, length, angle)
+        target = Cone(length = 5, radius = 2, angle = 90)
+                                           ^
+test/main.writ:14:5: error E0308: unknown ability field 'range' (fields: target, filter, requires, level; sections: cost, tags, ai; body: resolve { })
+        range = 3
+        ^~~~~
+test/main.writ:19:29: error E0308: 'single' has no 'cover' (it takes range, measure, sight)
+        target = single(cover = true)
+                                ^~~~
+test/main.writ:24:28: error E0308: 'place' has no 'count' (it takes range, measure, sight)
+        target = place(count = 2)
+                               ^

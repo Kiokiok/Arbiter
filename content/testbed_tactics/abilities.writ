@@ -1,0 +1,48 @@
+// Fire at an enemy in sight. The game passes the cover it reads between the two (0 if flanked).
+Fire :: ability(cover: Number) {
+    cost    { ap = 1 }
+    target  = single(range = 20)
+    filter  = target != caster
+    resolve {
+        shoot(caster, target, cover)
+        set($ap, 0)                 // firing ends the soldier's turn
+    }
+}
+
+// A shot that strips a point of armor if it hits, at -10 aim.
+Shred_Shot :: ability(cover: Number) {
+    cost    { ap = 1 }
+    target  = single(range = 20)
+    filter  = target != caster
+    resolve {
+        Shot<caster, target>(cover) [aim_bonus = -10] {
+        #Crit, #Hit:
+            apply_status(target, Shredded, caster)
+            cue(target, fx.shred)
+            wound(target, caster, range(2, 4))
+        #Miss:
+            cue(target, fx.miss)
+        }
+        set($ap, 0)
+    }
+}
+
+// Watch instead of shooting now: the first enemy to move in sight draws a shot.
+Overwatch :: ability {
+    cost    { ap = 1 }
+    target  = self
+    resolve {
+        apply_status(caster, Overwatching, caster)
+        set($ap, 0)
+    }
+}
+
+// Mark a target for the squad: +15 aim on every shot at it. Costs one action point only.
+Mark :: ability {
+    cost    { ap = 1 }
+    target  = single(range = 20)
+    filter  = target != caster
+    resolve {
+        apply_status(target, Marked, caster)
+    }
+}

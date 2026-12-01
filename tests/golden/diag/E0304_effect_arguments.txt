@@ -1,0 +1,6 @@
+test/main.writ:3:5: error E0304: 'Hit' takes 2 arguments, found 1
+        Hit(t)
+        ^~~~~~
+test/main.writ:6:5: error E0304: 'add_tag' takes 2 arguments, found 1
+        add_tag(t)
+        ^~~~~~~~~~

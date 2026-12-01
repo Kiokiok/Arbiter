@@ -1,0 +1,71 @@
+// A shot: the chance is aim, minus the target's defense and cover, clamped to 0..100. One d100:
+// at or under the chance hits; the lowest part of the hits, set by `crit`, are critical.
+Shot :: check<shooter, target>(cover) [aim_bonus] -> (chance, roll) {
+    chance := clamp(shooter.aim + aim_bonus - target.defense - cover, 0, 100)
+    roll   := d100
+    #Crit [roll <= chance * shooter.crit / 100]
+    #Hit  [roll <= chance]
+    #Miss
+}
+
+// Damage about to land: armor stops some of it, at least 1 gets through.
+Wounded :: event(target: Entity, attacker: Entity) [amount]
+
+wound :: effect(target: Entity, attacker: Entity, amount: Number) {
+    emit Wounded(target, attacker) [amount = max(amount - target.armor, 1)] {
+        modify(target.health, -ev.amount)
+        cue(target, fx.shot, ev.amount)
+    }
+}
+
+// A shot with a weapon dealing 3 to 5 (critical: +3).
+shoot :: effect(shooter: Entity, target: Entity, cover: Number) {
+    Shot<shooter, target>(cover) {
+    #Crit:
+        cue(target, fx.crit)
+        wound(target, shooter, range(3, 5) + 3)
+    #Hit:
+        wound(target, shooter, range(3, 5))
+    #Miss:
+        cue(target, fx.miss)
+    }
+}
+
+// Two action points each team turn.
+Action_Points :: passive {
+    on after Team_Turn when [has_tag(owner, ev.team)] {
+        set($ap, 2)
+    }
+}
+
+// Watching: the first enemy that moves in sight draws a shot (at -15 aim, a snap shot). It lasts
+// until the soldier's team's next turn: the enemy's turn, then its own, are two team turns.
+Overwatching :: status {
+    duration = 2 per Team_Turn
+    tags { state.overwatching }
+    on after Moved when [has_tag(ev.unit, team.squad) != has_tag(owner, team.squad) && sees(owner, ev.unit)] {
+        Shot<owner, ev.unit>(No_Cover) [aim_bonus = -15] {
+        #Crit, #Hit:
+            wound(ev.unit, owner, range(3, 5))
+        #Miss:
+            cue(ev.unit, fx.miss)
+        }
+        end_self()
+    }
+}
+
+// Marked: every shot at it gets +15 aim, until the end of the marking team's next turn.
+Marked :: status {
+    duration = 2 per Team_Turn
+    tags { state.marked }
+    on before Shot when [ev.target == owner] {
+        ev.aim_bonus += 15
+    }
+}
+
+// Shredded armor: one point less per stack, for good.
+Shredded :: status {
+    stacking   = .Stack
+    max_stacks = 3
+    modifiers  { armor.flat = -1 * stacks }
+}

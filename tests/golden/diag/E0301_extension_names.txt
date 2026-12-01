@@ -1,0 +1,6 @@
+mod/main.writ:2:78: error E0301: unknown tag 'mood.calm'; did you mean 'base::mood.calm'?
+    ...on = 2 per Status_Applied(target = owner), tags { mood.calm, own.bright, base::mood.angry } }
+                                                         ^~~~~~~~~
+mod/main.writ:3:56: error E0301: unknown status 'Hexed'; did you mean 'base::Hexed'?
+    extend base::grunt { attributes { hp = 7 }, statuses { Hexed } }
+                                                           ^~~~~

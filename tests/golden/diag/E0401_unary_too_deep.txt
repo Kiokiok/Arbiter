@@ -1,0 +1,3 @@
+test/main.writ:1:143: error E0401: expression is nested too deeply (more than 128 levels): split it into several formulas
+    ...----------------------------------------------------------------------------------------------------...
+                                                         ^

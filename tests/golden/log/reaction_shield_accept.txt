@@ -1,0 +1,14 @@
+#6 resource e1.1 testbed_d20::action 1 -> 0
+#7 ability e1.1 testbed_d20::Attack -> e2.1
+#8   check testbed_d20::Attack_Roll e1.1 vs e2.1
+#9     d20 7
+#10     reaction accepted e2.1 testbed_d20::Shield
+#11     resource e2.1 testbed_d20::reaction 1 -> 0
+#12     resource e2.1 testbed_d20::spell_slot[1] 2 -> 1
+#13     testbed_d20::Attack_Roll.armor_bonus 0 -> 5 (testbed_d20::Shield)
+#14     result natural = 7
+#15     result total = 12
+#16     result margin = -5
+#17     outcome Miss
+#18   end
+#19 end

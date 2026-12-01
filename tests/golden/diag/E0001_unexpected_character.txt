@@ -1,0 +1,6 @@
+test/main.writ:1:14: error E0001: unexpected character '~'
+    X :: const 1 ~ 2
+                 ^
+test/main.writ:2:16: error E0001: unexpected character '`'
+    Y :: formula 3 ` 4
+                   ^

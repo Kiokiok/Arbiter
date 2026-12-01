@@ -1,0 +1,3 @@
+test/main.writ:1:1: error E0302: status 'Ping' depends on itself through 'ends_with': Ping -> Pong -> Ping
+    Ping :: status { ends_with = source.Pong }
+    ^~~~

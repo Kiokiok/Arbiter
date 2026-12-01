@@ -1,0 +1,54 @@
+test/main.writ:3:26: error E0307: a duration is 'N per Event' (counted) or 'N of Clock' (timed); leave it out for a status that lasts until removed
+    A :: status { duration = 3 }
+                             ^
+test/main.writ:4:26: error E0307: a duration is 'N per Event' (counted) or 'N of Clock' (timed); leave it out for a status that lasts until removed
+    B :: status { duration = minutes(3) }
+                             ^~~~~~~~~~
+test/main.writ:5:16: error E0307: a passive lasts until removed: it has no duration
+    C :: passive { duration = 1 per Status_Applied }
+                   ^~~~~~~~
+test/main.writ:6:26: error E0307: 'stacking' must be one of .Refresh, .Extend, .Stack, .Replace, .Replace_If_Stronger, .Ignore
+    D :: status { stacking = .Merge }
+                             ^~~~~~
+test/main.writ:7:28: error E0307: max_stacks must be a whole number from 1 to 65535
+    E :: status { max_stacks = 0 }
+                               ^
+test/main.writ:8:1: error E0307: 'power' is only used with 'stacking = .Replace_If_Stronger'
+    F :: status { power = 2 }
+    ^
+test/main.writ:9:27: error E0307: 'ends_with' names whose status it depends on: 'source.Concentrating' (whoever applies it) or 'owner.Concentrating' ($Concentrating)
+    G :: status { ends_with = source.armor }
+                              ^~~~~~~~~~~~
+test/main.writ:10:28: error E0307: 'ends_with' names whose status it depends on: 'source.Concentrating' (whoever applies it) or 'owner.Concentrating' ($Concentrating)
+    G2 :: status { ends_with = target.A }
+                               ^~~~~~~~
+test/main.writ:11:28: error E0307: 'ends_with' names whose status it depends on: 'source.Concentrating' (whoever applies it) or 'owner.Concentrating' ($Concentrating)
+    G3 :: status { ends_with = A }
+                               ^
+test/main.writ:12:26: error E0307: 'turns(n)' is gone: the game declares its turn events; count one with 'n per Event', e.g. 'duration = 2 per Turn_Started(owner)'
+    H :: status { duration = turns(1) }
+                             ^~~~~~~~
+test/main.writ:13:27: error E0307: 'rounds(n)' is gone: the game declares its turn events; count one with 'n per Event', e.g. 'duration = 2 per Turn_Started(owner)'
+    H2 :: status { duration = rounds(2) }
+                              ^~~~~~~~~
+test/main.writ:14:33: error E0307: 'armor' is not an event (it is an attribute)
+    H3 :: status { duration = 2 per armor }
+                                    ^~~~~
+test/main.writ:15:33: error E0308: 'Status_Applied' has no Entity field 'nobody'
+    H4 :: status { duration = 2 per Status_Applied(nobody = owner) }
+                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+test/main.writ:16:32: error E0301: 'of' needs a clock: declare one with 'Game_Time :: clock', then 'N of Game_Time'
+    H5 :: status { duration = 2 of armor }
+                                   ^~~~~
+test/main.writ:18:5: error E0307: a periodic effect is 'every N of Clock { ... }'
+        every 2 {
+        ^~~~~~~~~
+test/main.writ:21:27: error E0307: a modifier is 'attribute.bucket = value', e.g. 'armor.flat = 2'
+    I :: status { modifiers { armor = 1 } }
+                              ^~~~~
+test/main.writ:22:15: error E0307: expected 'field = value', a section (tags, abilities, modifiers, live_modifiers, ai) or a listener (on Event { ... }) or a periodic effect (every N of Clock { ... })
+    J :: status { flat: sum }
+                  ^~~~
+test/main.writ:23:21: error E0307: 'cue' names what the game plays while the status lasts, e.g. 'cue = fx.burning' (see 'fx :: cue { ... }')
+    K :: status { cue = 3 }
+                        ^

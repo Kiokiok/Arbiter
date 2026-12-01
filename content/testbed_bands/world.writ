@@ -1,0 +1,52 @@
+// Ratings: bonuses add, harm subtracts.
+Rating :: pipeline {
+    bonus: sum
+    harm:  sum
+    result = base + bonus - harm
+}
+
+// Protection multiplies: two halving effects quarter the stress taken.
+Protection :: pipeline {
+    factor: product
+    result = base * factor
+}
+
+edge          :: attribute { pipeline = Rating, base = 1, min = -1, max = 3 }
+heart         :: attribute { pipeline = Rating, base = 0, min = -1, max = 3 }
+iron          :: attribute { pipeline = Rating, base = 0, min = -1, max = 3 }
+stress_factor :: attribute { pipeline = Protection, base = 1, precision = .Fractional }
+
+// No hit points: stress fills up instead, and iron gives extra boxes.
+stress   :: resource { max = Stress_Max + max(self.iron, 0) }
+momentum :: resource { min = -6, max = 10 }
+
+role      :: tag { scout, warden, mystic }
+band      :: tag { ours, theirs }   // sides: content tags, as anything else
+condition :: tag { shaken, wounded { badly }, exhausted }
+fx        :: cue { rally }
+
+// Who is around a place (the game answers).
+Sphere    :: area(radius)
+
+scout :: template {
+    tags       { role.scout }
+    attributes { edge = 2, heart = 1, iron = -1 }
+    resources  { stress = 0, momentum = 2 }
+    statuses   { Steady }
+    abilities  { Strike, Rally }
+}
+
+veteran :: template {
+    tags       { role.warden }
+    attributes { iron = 1 }
+    resources  { stress = 0, momentum = 0 }
+    statuses   { Iron_Will, Vengeful }
+    abilities  { Strike }
+}
+
+warden :: template {
+    tags       { role.warden, condition.wounded.badly }
+    attributes { iron = 2, stress_factor = 0.5 }
+    resources  { stress = 0, momentum = 0 }
+    abilities  { Strike, Rally }
+}

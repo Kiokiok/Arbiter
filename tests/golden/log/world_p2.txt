@@ -1,0 +1,17 @@
+#0 spawn e1.1 testbed_d20::fighter
+#1 status+ e1.1 testbed_d20::Action_Economy stacks 1
+#2 status+ e1.1 testbed_d20::Parry stacks 1
+#3 spawn e2.1 testbed_d20::goblin
+#4 status+ e2.1 testbed_d20::Action_Economy stacks 1
+#5 base e1.1 testbed_d20::dexterity 12 -> 14
+#6 modifier+ e1.1 testbed_d20::max_hp.percent 50
+#7 resource e1.1 testbed_d20::hp 28 -> 19
+#8 modifier+ e2.1 testbed_d20::dexterity.flat 1.5
+#9 tag+ e2.1 testbed_d20::state.prone
+#10 resource e2.1 testbed_d20::hp 7 -> 0
+#11 modifier- e2.1 testbed_d20::dexterity.flat 1.5
+#12 tag- e2.1 testbed_d20::state.prone
+#13 destroy e2.1
+#14 spawn e2.2 testbed_bands::scout
+#15 status+ e2.2 testbed_bands::Steady stacks 1
+#16 resource e2.2 testbed_bands::momentum 2 -> -1

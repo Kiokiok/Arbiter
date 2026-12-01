@@ -1,0 +1,3 @@
+m2/main.writ:1:1: warning W0502: 'base::Bonus' is overridden by module 'm1' and again here, by 'm2': the later one wins
+    override base::Bonus :: const 4
+    ^~~~~~~~

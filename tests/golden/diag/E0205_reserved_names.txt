@@ -1,0 +1,6 @@
+test/main.writ:1:1: error E0205: 'Status_Applied' is declared by the library (module arbiter): choose another name
+    Status_Applied :: event(who: Entity)
+    ^~~~~~~~~~~~~~
+test/main.writ:2:1: error E0205: 'Resource_Changed' is declared by the library (module arbiter): choose another name
+    Resource_Changed :: const 1
+    ^~~~~~~~~~~~~~~~

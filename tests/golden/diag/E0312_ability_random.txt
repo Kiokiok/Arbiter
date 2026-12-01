@@ -1,0 +1,6 @@
+test/main.writ:6:17: error E0312: a cost must not be random: can_use must give the same answer every time
+        cost { hp = roll(1d4) }
+                    ^~~~~~~~~
+test/main.writ:8:14: error E0312: 'filter' must not be random: can_use is asked often (UI, AI) and must give the same answer
+        filter = range(0, 1) == 1
+                 ^~~~~~~~~~~~~~~~

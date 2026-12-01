@@ -1,0 +1,3 @@
+test/main.writ:4:21: error E0312: a cost must not be random: the decision shows it before anything happens
+            cost { hp = roll(1d4) }
+                        ^~~~~~~~~

@@ -1,0 +1,12 @@
+test/main.writ:9:46: error E0303: expected an entity or an ability, found a number
+        react after Status_Applied when [has_tag(3, damage.fire)] {
+                                                 ^
+test/main.writ:14:21: error E0303: expected a number, found a bool
+            cost { hp = true }
+                        ^~~~
+test/main.writ:15:21: error E0303: expected an entity or a list of entities, found a number
+            Many<owner, owner.hp>()
+                        ^~~~~~~~
+test/main.writ:16:26: error E0303: expected an entity or a place, found a number
+            x := sees(owner, 1)
+                             ^

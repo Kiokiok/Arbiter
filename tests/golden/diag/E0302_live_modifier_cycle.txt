@@ -1,0 +1,3 @@
+test/main.writ:2:1: error E0302: attribute 'x' depends on itself: x -> y -> x
+    x :: attribute { pipeline = Stat }
+    ^

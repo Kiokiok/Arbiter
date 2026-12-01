@@ -1,0 +1,12 @@
+test/main.writ:5:46: error E0311: 'distance' cannot be used in attribute, resource or pipeline expressions: they would not be recomputed when positions change
+    reach :: attribute { pipeline = P, derived = distance(self, self) }
+                                                 ^~~~~~~~~~~~~~~~~~~~
+test/main.writ:14:29: error E0311: 'range' cannot read 'target': it is known before the targets are (it can read the caster and the ability's parameters)
+        target = single(range = target.reach + n)
+                                ^~~~~~~~~~~~~~~~
+test/main.writ:20:22: error E0303: expected a place, found an entity
+            Blast<owner, owner>()
+                         ^~~~~
+test/main.writ:24:5: error E0311: abilities are used in effects, abilities' resolve and listeners (they change the world and run listeners)
+        Blast<self>()
+        ^~~~~~~~~~~~~

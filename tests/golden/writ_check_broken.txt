@@ -1,0 +1,6 @@
+broken/main.writ:3:12: error E0301: unknown name 'Bonsu'
+    A :: const Bonsu + 1
+               ^~~~~
+broken/main.writ:4:16: warning W0501: formula 'D20' returns the dice 'd20' without rolling them; write 'roll(d20)' to roll, or use 'const' to name a dice pool
+    D20 :: formula d20
+                   ^~~

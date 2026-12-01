@@ -1,0 +1,6 @@
+test/main.writ:3:12: error E0302: 'A' depends on itself: A -> B -> C -> A
+    C :: const A
+               ^
+test/main.writ:4:17: error E0302: 'Self' depends on itself: Self -> Self
+    Self :: formula Self + 1
+                    ^~~~

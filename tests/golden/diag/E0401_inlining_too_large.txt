@@ -1,0 +1,81 @@
+test/main.writ:1:15: warning W0501: formula 'X0' returns the dice 'd6' without rolling them; write 'roll(d6)' to roll, or use 'const' to name a dice pool
+    X0 :: formula d6
+                  ^~
+test/main.writ:15:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X14 :: formula X13 + X13
+    ^~~
+test/main.writ:16:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X15 :: formula X14 + X14
+    ^~~
+test/main.writ:17:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X16 :: formula X15 + X15
+    ^~~
+test/main.writ:18:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X17 :: formula X16 + X16
+    ^~~
+test/main.writ:19:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X18 :: formula X17 + X17
+    ^~~
+test/main.writ:20:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X19 :: formula X18 + X18
+    ^~~
+test/main.writ:21:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X20 :: formula X19 + X19
+    ^~~
+test/main.writ:22:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X21 :: formula X20 + X20
+    ^~~
+test/main.writ:23:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X22 :: formula X21 + X21
+    ^~~
+test/main.writ:24:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X23 :: formula X22 + X22
+    ^~~
+test/main.writ:25:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X24 :: formula X23 + X23
+    ^~~
+test/main.writ:26:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X25 :: formula X24 + X24
+    ^~~
+test/main.writ:27:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X26 :: formula X25 + X25
+    ^~~
+test/main.writ:28:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X27 :: formula X26 + X26
+    ^~~
+test/main.writ:29:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X28 :: formula X27 + X27
+    ^~~
+test/main.writ:30:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X29 :: formula X28 + X28
+    ^~~
+test/main.writ:31:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X30 :: formula X29 + X29
+    ^~~
+test/main.writ:32:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X31 :: formula X30 + X30
+    ^~~
+test/main.writ:33:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X32 :: formula X31 + X31
+    ^~~
+test/main.writ:34:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X33 :: formula X32 + X32
+    ^~~
+test/main.writ:35:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X34 :: formula X33 + X33
+    ^~~
+test/main.writ:36:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X35 :: formula X34 + X34
+    ^~~
+test/main.writ:37:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X36 :: formula X35 + X35
+    ^~~
+test/main.writ:38:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X37 :: formula X36 + X36
+    ^~~
+test/main.writ:39:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X38 :: formula X37 + X37
+    ^~~
+test/main.writ:40:1: error E0401: expression is too large once formulas are inlined (more than 32767 instructions)
+    X39 :: formula X38 + X38
+    ^~~

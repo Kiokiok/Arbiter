@@ -1,0 +1,50 @@
+// A melee blow: an action, one adjacent target that is still standing.
+Strike :: ability {
+    cost    { action = 1 }
+    target  = single(range = 1)
+    filter  = target != caster && !has_tag(target, state.down)
+    resolve {
+        Attack<caster, target>(Hit_Bonus + floor($might / 5)) {
+        #Critical:
+            deal_damage(target, caster, roll(2d6) + 2, damage.blunt)
+        #Hit:
+            deal_damage(target, caster, roll(1d6) + 2, damage.blunt)
+        }
+    }
+}
+
+// A bolt of fire on a target in sight, up to 6 away. A critical sets it burning.
+Firebolt :: ability {
+    cost    { action = 1 }
+    target  = single(range = 6)
+    filter  = target != caster && !has_tag(target, state.down)
+    resolve {
+        Attack<caster, target>(Hit_Bonus) {
+        #Critical:
+            deal_damage(target, caster, roll(2d6), damage.fire)
+            apply_status(target, Burning, caster)
+        #Hit:
+            deal_damage(target, caster, roll(1d6), damage.fire)
+        }
+    }
+}
+
+// Raise your guard: harder to hit for a while.
+Guard :: ability {
+    cost    { action = 1 }
+    target  = self
+    resolve {
+        apply_status(caster, Guarded, caster)
+    }
+}
+
+// A burst of fire up to 6 away: everyone within 1 of that place, friend or foe.
+Fire_Burst :: ability {
+    cost    { action = 1 }
+    target  = Blast(radius = 1, range = 6)
+    resolve {
+        for t in targets {
+            deal_damage(t, caster, roll(1d6), damage.fire)
+        }
+    }
+}

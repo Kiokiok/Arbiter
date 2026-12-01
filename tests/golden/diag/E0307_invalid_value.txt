@@ -1,0 +1,33 @@
+test/main.writ:2:47: error E0307: 'precision' must be one of .Integral, .Fractional
+    a :: attribute { pipeline = Stat, precision = .Huge }
+                                                  ^~~~~
+test/main.writ:3:29: error E0307: 'pipeline' expects the name of a pipeline
+    b :: attribute { pipeline = 42 }
+                                ^~
+test/main.writ:4:45: error E0307: attribute 'c' sets both 'base' and 'derived': a derived attribute has no stored base
+    c :: attribute { pipeline = Stat, base = 1, derived = 2 }
+                                                ^~~~~~~
+test/main.writ:5:25: error E0307: unknown bucket kind 'sumx' (expected sum, product, max, min or last)
+    Bad :: pipeline { flat: sumx, result = base }
+                            ^~~~
+test/main.writ:6:20: error E0307: 'base' is reserved in a pipeline and cannot name a bucket
+    Bad2 :: pipeline { base: sum, result = base }
+                       ^~~~
+test/main.writ:9:29: error E0307: resource 'r' is not a family: it takes no '[index]'
+    t :: template { resources { r[1] = 1, slot = 1, slot[4] = 1 }, attributes { a } }
+                                ^
+test/main.writ:9:39: error E0307: resource 'slot' is a family: pick a member, e.g. 'slot[1]'
+    t :: template { resources { r[1] = 1, slot = 1, slot[4] = 1 }, attributes { a } }
+                                          ^~~~
+test/main.writ:9:54: error E0307: 'slot' has members 1 to 3
+    t :: template { resources { r[1] = 1, slot = 1, slot[4] = 1 }, attributes { a } }
+                                                         ^
+test/main.writ:9:77: error E0307: expected 'attribute = value'
+    t :: template { resources { r[1] = 1, slot = 1, slot[4] = 1 }, attributes { a } }
+                                                                                ^
+test/main.writ:10:12: error E0307: a tag lists child tag names, e.g. 'damage :: tag { fire, cold }'
+    e :: tag { a = 1 }
+               ^
+test/main.writ:11:14: error E0307: '.Floor' is an enum value: it goes in a field that expects one, e.g. 'precision = .Fractional'
+    F :: formula .Floor
+                 ^~~~~~

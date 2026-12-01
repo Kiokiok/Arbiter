@@ -1,0 +1,18 @@
+test/main.writ:4:9: error E0315: 'ev.target' cannot be assigned: it is not adjustable: list it in the event's brackets, '(...) [amount]'
+            ev.target = owner
+            ^~~~~~~~~
+test/main.writ:9:9: error E0315: 'ev.amount' cannot be assigned: only before-listeners change the event
+            ev.amount = 1
+            ^~~~~~~~~
+test/main.writ:10:9: error E0315: 'ev.cancelled' cannot be assigned: only before-listeners change the event
+            ev.cancelled = true
+            ^~~~~~~~~~~~
+test/main.writ:15:9: error E0315: 'ev.cancelled' cannot be assigned: lifecycle events cannot be cancelled
+            ev.cancelled = true
+            ^~~~~~~~~~~~
+test/main.writ:20:9: error E0315: 'ev.amount' cannot be assigned: only before-listeners change the event, and they have run
+            ev.amount = 2
+            ^~~~~~~~~
+test/main.writ:24:5: error E0315: 't.hp' cannot be assigned: change attributes and resources with set_base, modify or set
+        t.hp = 2
+        ^~~~

@@ -1,0 +1,18 @@
+test/main.writ:4:5: error E0301: unknown event 'Hti'
+        on after Hti {
+        ^~~~~~~~~~~~
+test/main.writ:8:5: error E0307: 'x' is not an event (it is a const)
+        on before x {
+        ^~~~~~~~~~~
+test/main.writ:12:24: error E0301: event 'Hit' has no field 'amont' (fields: target, amount)
+        on after Hit when [ev.amont > 1] {
+                           ^~~~~~~~
+test/main.writ:16:18: error E0307: a priority is a fixed whole number from -1000 to 1000 (lower runs first; default 0)
+        on after Hit[roll(d4)] {
+                     ^~~~~~~~
+test/main.writ:20:24: error E0303: expected a bool, found a number
+        on after Hit when [ev.amount] {
+                           ^~~~~~~~~
+test/main.writ:24:5: error E0308: 'on turn_start' is gone: the game declares its turn events, e.g. 'Turn_Started :: event(entity: Entity)', and a status listens with 'on after Turn_Started when [ev.entity == owner]'
+        on before turn_start {
+        ^~~~~~~~~~~~~~~~~~~~

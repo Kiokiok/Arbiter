@@ -1,0 +1,3 @@
+mod/module.writ:2:9: error E0201: module 'nowhere' not found (a dependency)
+    depends nowhere
+            ^~~~~~~

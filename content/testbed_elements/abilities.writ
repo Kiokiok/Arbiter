@@ -1,0 +1,30 @@
+// One hit of each element, and a hammer for shattering.
+Ember_Bolt :: ability {
+    target  = single(range = 8)
+    filter  = target != caster
+    resolve { infuse(target, caster, 20, elem.ember) }
+}
+
+Tide_Wave :: ability {
+    target  = single(range = 8)
+    filter  = target != caster
+    resolve { infuse(target, caster, 20, elem.tide) }
+}
+
+Rime_Shard :: ability {
+    target  = single(range = 8)
+    filter  = target != caster
+    resolve { infuse(target, caster, 20, elem.rime) }
+}
+
+Surge_Arc :: ability {
+    target  = single(range = 8)
+    filter  = target != caster
+    resolve { infuse(target, caster, 20, elem.surge) }
+}
+
+Hammer :: ability {
+    target  = single(range = 2)
+    filter  = target != caster
+    resolve { infuse(target, caster, 20, elem.physical) }
+}

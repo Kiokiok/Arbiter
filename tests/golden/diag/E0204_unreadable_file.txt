@@ -1,0 +1,1 @@
+test/gone.writ: error E0204: cannot read 'test/gone.writ'

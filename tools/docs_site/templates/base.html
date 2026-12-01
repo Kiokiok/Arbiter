@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ title }} · {{ site_name }}{% endblock %}</title>
+<meta name="description" content="{{ site_name }} ({{ site_tagline }}) documentation: {{ label }}.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/pygments.css">
+<script src="static/docs.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<a href="#top" class="to-top" id="to-top" aria-label="Back to top" title="Back to top">
+	<!-- Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc. -->
+	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><path d="M297.4 169.4C309.9 156.9 330.2 156.9 342.7 169.4L534.7 361.4C547.2 373.9 547.2 394.2 534.7 406.7C522.2 419.2 501.9 419.2 489.4 406.7L320 237.3L150.6 406.6C138.1 419.1 117.8 419.1 105.3 406.6C92.8 394.1 92.8 373.8 105.3 361.3L297.3 169.3z"/></svg>
+</a>
+<div class="page">
+	<header class="hero" id="top">
+		<p class="kicker"><span class="fx-stamp">{{ site_name }}</span> <span class="tagline">{{ site_tagline }}</span></p>
+		<h1>{{ title }}</h1>
+	</header>
+	<nav class="site-nav card" aria-label="Documentation pages">
+		<ul>
+		{% for item in nav %}
+			<li><a class="nav-link{% if item.href == current %} is-current{% endif %}" draggable="false" href="{{ item.href }}"{% if item.href == current %} aria-current="page"{% endif %}>{{ item.icon | safe }}<span>{{ item.label }}</span></a></li>
+		{% endfor %}
+		</ul>
+	</nav>
+{% block body %}{% endblock %}
+	<footer class="site-footer">
+		<p>{{ site_name }} documentation · generated from <code>{{ source }}</code></p>
+	</footer>
+</div>
+</body>
+</html>

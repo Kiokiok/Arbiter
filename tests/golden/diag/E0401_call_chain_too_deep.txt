@@ -1,0 +1,18 @@
+test/main.writ:191:1: error E0401: calls are nested too deeply (65 levels, at most 64)
+    E64 :: effect(t: Entity) {
+    ^~~
+test/main.writ:194:1: error E0401: calls are nested too deeply (66 levels, at most 64)
+    E65 :: effect(t: Entity) {
+    ^~~
+test/main.writ:197:1: error E0401: calls are nested too deeply (67 levels, at most 64)
+    E66 :: effect(t: Entity) {
+    ^~~
+test/main.writ:200:1: error E0401: calls are nested too deeply (68 levels, at most 64)
+    E67 :: effect(t: Entity) {
+    ^~~
+test/main.writ:203:1: error E0401: calls are nested too deeply (69 levels, at most 64)
+    E68 :: effect(t: Entity) {
+    ^~~
+test/main.writ:206:1: error E0401: calls are nested too deeply (70 levels, at most 64)
+    E69 :: effect(t: Entity) {
+    ^~~

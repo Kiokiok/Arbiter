@@ -1,0 +1,3 @@
+test/main.writ:4:9: error E0101: 'cost { }' belongs to a reaction ('react ...'), as its first line
+            cost { hp = 1 }
+            ^~~~

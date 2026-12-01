@@ -1,0 +1,15 @@
+test/main.writ:1:40: error E0312: a pipeline's result must not be random (no dice or 'range'): it is recomputed whenever it is read
+    Stat :: pipeline { flat: sum, result = base + d6 }
+                                           ^~~~~~~~~
+test/main.writ:3:46: error E0312: a derived attribute must not be random (no dice or 'range'): it is recomputed whenever it is read
+    a :: attribute { pipeline = Plain, derived = range(1, 6) }
+                                                 ^~~~~~~~~~~
+test/main.writ:4:43: error E0312: an attribute's base must be a fixed number: it cannot roll dice or use 'range'
+    b :: attribute { pipeline = Plain, base = d20 + 0 }
+                                              ^~~~~~~
+test/main.writ:5:23: error E0312: a resource's max must not be random (no dice or 'range'): it is recomputed whenever it is read
+    r :: resource { max = roll(1d4) }
+                          ^~~~~~~~~
+test/main.writ:7:34: error E0312: a template value must be a fixed number: it cannot roll dice or use 'range'
+    t :: template { attributes { c = range(1, 3) } }
+                                     ^~~~~~~~~~~

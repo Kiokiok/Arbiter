@@ -1,0 +1,3 @@
+test/main.writ:3:9: error E0315: 'i' cannot be assigned: it is a loop variable
+            i = 5
+            ^

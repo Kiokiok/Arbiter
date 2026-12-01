@@ -1,0 +1,31 @@
+// Abilities spend momentum instead of actions.
+
+// Hit one foe up close: a strong hit lands clean, a weak hit costs the striker too.
+Strike :: ability {
+    cost    { momentum = 1 }
+    target  = single(range = 2)
+    filter  = target != caster
+    resolve {
+        Move<caster, target>() {
+        #Strong:
+            take_harm(target, 3)
+        #Weak:
+            take_harm(target, 2)
+            take_harm(caster, 1)
+        }
+    }
+}
+
+// Steady everyone around a point: one stress off each, the caster included.
+Rally :: ability {
+    cost    { momentum = 2 }
+    target  = Sphere(radius = 3, range = 6)
+    resolve {
+        for t in targets {
+            if t.stress > 0 {
+                modify(t.stress, -1)
+            }
+            cue(t, fx.rally)
+        }
+    }
+}

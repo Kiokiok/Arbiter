@@ -1,0 +1,301 @@
+test/main.writ:32768:1: error E0402: too many distinct constants (more than 65536)
+    C32767 :: formula d20 + 32767 + 32767.5
+    ^~~~~~
+test/main.writ:32769:1: error E0402: too many distinct constants (more than 65536)
+    C32768 :: formula d20 + 32768 + 32768.5
+    ^~~~~~
+test/main.writ:32770:1: error E0402: too many distinct constants (more than 65536)
+    C32769 :: formula d20 + 32769 + 32769.5
+    ^~~~~~
+test/main.writ:32771:1: error E0402: too many distinct constants (more than 65536)
+    C32770 :: formula d20 + 32770 + 32770.5
+    ^~~~~~
+test/main.writ:32772:1: error E0402: too many distinct constants (more than 65536)
+    C32771 :: formula d20 + 32771 + 32771.5
+    ^~~~~~
+test/main.writ:32773:1: error E0402: too many distinct constants (more than 65536)
+    C32772 :: formula d20 + 32772 + 32772.5
+    ^~~~~~
+test/main.writ:32774:1: error E0402: too many distinct constants (more than 65536)
+    C32773 :: formula d20 + 32773 + 32773.5
+    ^~~~~~
+test/main.writ:32775:1: error E0402: too many distinct constants (more than 65536)
+    C32774 :: formula d20 + 32774 + 32774.5
+    ^~~~~~
+test/main.writ:32776:1: error E0402: too many distinct constants (more than 65536)
+    C32775 :: formula d20 + 32775 + 32775.5
+    ^~~~~~
+test/main.writ:32777:1: error E0402: too many distinct constants (more than 65536)
+    C32776 :: formula d20 + 32776 + 32776.5
+    ^~~~~~
+test/main.writ:32778:1: error E0402: too many distinct constants (more than 65536)
+    C32777 :: formula d20 + 32777 + 32777.5
+    ^~~~~~
+test/main.writ:32779:1: error E0402: too many distinct constants (more than 65536)
+    C32778 :: formula d20 + 32778 + 32778.5
+    ^~~~~~
+test/main.writ:32780:1: error E0402: too many distinct constants (more than 65536)
+    C32779 :: formula d20 + 32779 + 32779.5
+    ^~~~~~
+test/main.writ:32781:1: error E0402: too many distinct constants (more than 65536)
+    C32780 :: formula d20 + 32780 + 32780.5
+    ^~~~~~
+test/main.writ:32782:1: error E0402: too many distinct constants (more than 65536)
+    C32781 :: formula d20 + 32781 + 32781.5
+    ^~~~~~
+test/main.writ:32783:1: error E0402: too many distinct constants (more than 65536)
+    C32782 :: formula d20 + 32782 + 32782.5
+    ^~~~~~
+test/main.writ:32784:1: error E0402: too many distinct constants (more than 65536)
+    C32783 :: formula d20 + 32783 + 32783.5
+    ^~~~~~
+test/main.writ:32785:1: error E0402: too many distinct constants (more than 65536)
+    C32784 :: formula d20 + 32784 + 32784.5
+    ^~~~~~
+test/main.writ:32786:1: error E0402: too many distinct constants (more than 65536)
+    C32785 :: formula d20 + 32785 + 32785.5
+    ^~~~~~
+test/main.writ:32787:1: error E0402: too many distinct constants (more than 65536)
+    C32786 :: formula d20 + 32786 + 32786.5
+    ^~~~~~
+test/main.writ:32788:1: error E0402: too many distinct constants (more than 65536)
+    C32787 :: formula d20 + 32787 + 32787.5
+    ^~~~~~
+test/main.writ:32789:1: error E0402: too many distinct constants (more than 65536)
+    C32788 :: formula d20 + 32788 + 32788.5
+    ^~~~~~
+test/main.writ:32790:1: error E0402: too many distinct constants (more than 65536)
+    C32789 :: formula d20 + 32789 + 32789.5
+    ^~~~~~
+test/main.writ:32791:1: error E0402: too many distinct constants (more than 65536)
+    C32790 :: formula d20 + 32790 + 32790.5
+    ^~~~~~
+test/main.writ:32792:1: error E0402: too many distinct constants (more than 65536)
+    C32791 :: formula d20 + 32791 + 32791.5
+    ^~~~~~
+test/main.writ:32793:1: error E0402: too many distinct constants (more than 65536)
+    C32792 :: formula d20 + 32792 + 32792.5
+    ^~~~~~
+test/main.writ:32794:1: error E0402: too many distinct constants (more than 65536)
+    C32793 :: formula d20 + 32793 + 32793.5
+    ^~~~~~
+test/main.writ:32795:1: error E0402: too many distinct constants (more than 65536)
+    C32794 :: formula d20 + 32794 + 32794.5
+    ^~~~~~
+test/main.writ:32796:1: error E0402: too many distinct constants (more than 65536)
+    C32795 :: formula d20 + 32795 + 32795.5
+    ^~~~~~
+test/main.writ:32797:1: error E0402: too many distinct constants (more than 65536)
+    C32796 :: formula d20 + 32796 + 32796.5
+    ^~~~~~
+test/main.writ:32798:1: error E0402: too many distinct constants (more than 65536)
+    C32797 :: formula d20 + 32797 + 32797.5
+    ^~~~~~
+test/main.writ:32799:1: error E0402: too many distinct constants (more than 65536)
+    C32798 :: formula d20 + 32798 + 32798.5
+    ^~~~~~
+test/main.writ:32800:1: error E0402: too many distinct constants (more than 65536)
+    C32799 :: formula d20 + 32799 + 32799.5
+    ^~~~~~
+test/main.writ:32801:1: error E0402: too many distinct constants (more than 65536)
+    C32800 :: formula d20 + 32800 + 32800.5
+    ^~~~~~
+test/main.writ:32802:1: error E0402: too many distinct constants (more than 65536)
+    C32801 :: formula d20 + 32801 + 32801.5
+    ^~~~~~
+test/main.writ:32803:1: error E0402: too many distinct constants (more than 65536)
+    C32802 :: formula d20 + 32802 + 32802.5
+    ^~~~~~
+test/main.writ:32804:1: error E0402: too many distinct constants (more than 65536)
+    C32803 :: formula d20 + 32803 + 32803.5
+    ^~~~~~
+test/main.writ:32805:1: error E0402: too many distinct constants (more than 65536)
+    C32804 :: formula d20 + 32804 + 32804.5
+    ^~~~~~
+test/main.writ:32806:1: error E0402: too many distinct constants (more than 65536)
+    C32805 :: formula d20 + 32805 + 32805.5
+    ^~~~~~
+test/main.writ:32807:1: error E0402: too many distinct constants (more than 65536)
+    C32806 :: formula d20 + 32806 + 32806.5
+    ^~~~~~
+test/main.writ:32808:1: error E0402: too many distinct constants (more than 65536)
+    C32807 :: formula d20 + 32807 + 32807.5
+    ^~~~~~
+test/main.writ:32809:1: error E0402: too many distinct constants (more than 65536)
+    C32808 :: formula d20 + 32808 + 32808.5
+    ^~~~~~
+test/main.writ:32810:1: error E0402: too many distinct constants (more than 65536)
+    C32809 :: formula d20 + 32809 + 32809.5
+    ^~~~~~
+test/main.writ:32811:1: error E0402: too many distinct constants (more than 65536)
+    C32810 :: formula d20 + 32810 + 32810.5
+    ^~~~~~
+test/main.writ:32812:1: error E0402: too many distinct constants (more than 65536)
+    C32811 :: formula d20 + 32811 + 32811.5
+    ^~~~~~
+test/main.writ:32813:1: error E0402: too many distinct constants (more than 65536)
+    C32812 :: formula d20 + 32812 + 32812.5
+    ^~~~~~
+test/main.writ:32814:1: error E0402: too many distinct constants (more than 65536)
+    C32813 :: formula d20 + 32813 + 32813.5
+    ^~~~~~
+test/main.writ:32815:1: error E0402: too many distinct constants (more than 65536)
+    C32814 :: formula d20 + 32814 + 32814.5
+    ^~~~~~
+test/main.writ:32816:1: error E0402: too many distinct constants (more than 65536)
+    C32815 :: formula d20 + 32815 + 32815.5
+    ^~~~~~
+test/main.writ:32817:1: error E0402: too many distinct constants (more than 65536)
+    C32816 :: formula d20 + 32816 + 32816.5
+    ^~~~~~
+test/main.writ:32818:1: error E0402: too many distinct constants (more than 65536)
+    C32817 :: formula d20 + 32817 + 32817.5
+    ^~~~~~
+test/main.writ:32819:1: error E0402: too many distinct constants (more than 65536)
+    C32818 :: formula d20 + 32818 + 32818.5
+    ^~~~~~
+test/main.writ:32820:1: error E0402: too many distinct constants (more than 65536)
+    C32819 :: formula d20 + 32819 + 32819.5
+    ^~~~~~
+test/main.writ:32821:1: error E0402: too many distinct constants (more than 65536)
+    C32820 :: formula d20 + 32820 + 32820.5
+    ^~~~~~
+test/main.writ:32822:1: error E0402: too many distinct constants (more than 65536)
+    C32821 :: formula d20 + 32821 + 32821.5
+    ^~~~~~
+test/main.writ:32823:1: error E0402: too many distinct constants (more than 65536)
+    C32822 :: formula d20 + 32822 + 32822.5
+    ^~~~~~
+test/main.writ:32824:1: error E0402: too many distinct constants (more than 65536)
+    C32823 :: formula d20 + 32823 + 32823.5
+    ^~~~~~
+test/main.writ:32825:1: error E0402: too many distinct constants (more than 65536)
+    C32824 :: formula d20 + 32824 + 32824.5
+    ^~~~~~
+test/main.writ:32826:1: error E0402: too many distinct constants (more than 65536)
+    C32825 :: formula d20 + 32825 + 32825.5
+    ^~~~~~
+test/main.writ:32827:1: error E0402: too many distinct constants (more than 65536)
+    C32826 :: formula d20 + 32826 + 32826.5
+    ^~~~~~
+test/main.writ:32828:1: error E0402: too many distinct constants (more than 65536)
+    C32827 :: formula d20 + 32827 + 32827.5
+    ^~~~~~
+test/main.writ:32829:1: error E0402: too many distinct constants (more than 65536)
+    C32828 :: formula d20 + 32828 + 32828.5
+    ^~~~~~
+test/main.writ:32830:1: error E0402: too many distinct constants (more than 65536)
+    C32829 :: formula d20 + 32829 + 32829.5
+    ^~~~~~
+test/main.writ:32831:1: error E0402: too many distinct constants (more than 65536)
+    C32830 :: formula d20 + 32830 + 32830.5
+    ^~~~~~
+test/main.writ:32832:1: error E0402: too many distinct constants (more than 65536)
+    C32831 :: formula d20 + 32831 + 32831.5
+    ^~~~~~
+test/main.writ:32833:1: error E0402: too many distinct constants (more than 65536)
+    C32832 :: formula d20 + 32832 + 32832.5
+    ^~~~~~
+test/main.writ:32834:1: error E0402: too many distinct constants (more than 65536)
+    C32833 :: formula d20 + 32833 + 32833.5
+    ^~~~~~
+test/main.writ:32835:1: error E0402: too many distinct constants (more than 65536)
+    C32834 :: formula d20 + 32834 + 32834.5
+    ^~~~~~
+test/main.writ:32836:1: error E0402: too many distinct constants (more than 65536)
+    C32835 :: formula d20 + 32835 + 32835.5
+    ^~~~~~
+test/main.writ:32837:1: error E0402: too many distinct constants (more than 65536)
+    C32836 :: formula d20 + 32836 + 32836.5
+    ^~~~~~
+test/main.writ:32838:1: error E0402: too many distinct constants (more than 65536)
+    C32837 :: formula d20 + 32837 + 32837.5
+    ^~~~~~
+test/main.writ:32839:1: error E0402: too many distinct constants (more than 65536)
+    C32838 :: formula d20 + 32838 + 32838.5
+    ^~~~~~
+test/main.writ:32840:1: error E0402: too many distinct constants (more than 65536)
+    C32839 :: formula d20 + 32839 + 32839.5
+    ^~~~~~
+test/main.writ:32841:1: error E0402: too many distinct constants (more than 65536)
+    C32840 :: formula d20 + 32840 + 32840.5
+    ^~~~~~
+test/main.writ:32842:1: error E0402: too many distinct constants (more than 65536)
+    C32841 :: formula d20 + 32841 + 32841.5
+    ^~~~~~
+test/main.writ:32843:1: error E0402: too many distinct constants (more than 65536)
+    C32842 :: formula d20 + 32842 + 32842.5
+    ^~~~~~
+test/main.writ:32844:1: error E0402: too many distinct constants (more than 65536)
+    C32843 :: formula d20 + 32843 + 32843.5
+    ^~~~~~
+test/main.writ:32845:1: error E0402: too many distinct constants (more than 65536)
+    C32844 :: formula d20 + 32844 + 32844.5
+    ^~~~~~
+test/main.writ:32846:1: error E0402: too many distinct constants (more than 65536)
+    C32845 :: formula d20 + 32845 + 32845.5
+    ^~~~~~
+test/main.writ:32847:1: error E0402: too many distinct constants (more than 65536)
+    C32846 :: formula d20 + 32846 + 32846.5
+    ^~~~~~
+test/main.writ:32848:1: error E0402: too many distinct constants (more than 65536)
+    C32847 :: formula d20 + 32847 + 32847.5
+    ^~~~~~
+test/main.writ:32849:1: error E0402: too many distinct constants (more than 65536)
+    C32848 :: formula d20 + 32848 + 32848.5
+    ^~~~~~
+test/main.writ:32850:1: error E0402: too many distinct constants (more than 65536)
+    C32849 :: formula d20 + 32849 + 32849.5
+    ^~~~~~
+test/main.writ:32851:1: error E0402: too many distinct constants (more than 65536)
+    C32850 :: formula d20 + 32850 + 32850.5
+    ^~~~~~
+test/main.writ:32852:1: error E0402: too many distinct constants (more than 65536)
+    C32851 :: formula d20 + 32851 + 32851.5
+    ^~~~~~
+test/main.writ:32853:1: error E0402: too many distinct constants (more than 65536)
+    C32852 :: formula d20 + 32852 + 32852.5
+    ^~~~~~
+test/main.writ:32854:1: error E0402: too many distinct constants (more than 65536)
+    C32853 :: formula d20 + 32853 + 32853.5
+    ^~~~~~
+test/main.writ:32855:1: error E0402: too many distinct constants (more than 65536)
+    C32854 :: formula d20 + 32854 + 32854.5
+    ^~~~~~
+test/main.writ:32856:1: error E0402: too many distinct constants (more than 65536)
+    C32855 :: formula d20 + 32855 + 32855.5
+    ^~~~~~
+test/main.writ:32857:1: error E0402: too many distinct constants (more than 65536)
+    C32856 :: formula d20 + 32856 + 32856.5
+    ^~~~~~
+test/main.writ:32858:1: error E0402: too many distinct constants (more than 65536)
+    C32857 :: formula d20 + 32857 + 32857.5
+    ^~~~~~
+test/main.writ:32859:1: error E0402: too many distinct constants (more than 65536)
+    C32858 :: formula d20 + 32858 + 32858.5
+    ^~~~~~
+test/main.writ:32860:1: error E0402: too many distinct constants (more than 65536)
+    C32859 :: formula d20 + 32859 + 32859.5
+    ^~~~~~
+test/main.writ:32861:1: error E0402: too many distinct constants (more than 65536)
+    C32860 :: formula d20 + 32860 + 32860.5
+    ^~~~~~
+test/main.writ:32862:1: error E0402: too many distinct constants (more than 65536)
+    C32861 :: formula d20 + 32861 + 32861.5
+    ^~~~~~
+test/main.writ:32863:1: error E0402: too many distinct constants (more than 65536)
+    C32862 :: formula d20 + 32862 + 32862.5
+    ^~~~~~
+test/main.writ:32864:1: error E0402: too many distinct constants (more than 65536)
+    C32863 :: formula d20 + 32863 + 32863.5
+    ^~~~~~
+test/main.writ:32865:1: error E0402: too many distinct constants (more than 65536)
+    C32864 :: formula d20 + 32864 + 32864.5
+    ^~~~~~
+test/main.writ:32866:1: error E0402: too many distinct constants (more than 65536)
+    C32865 :: formula d20 + 32865 + 32865.5
+    ^~~~~~
+test/main.writ:32867:1: error E0402: too many distinct constants (more than 65536)
+    C32866 :: formula d20 + 32866 + 32866.5
+    ^~~~~~
+error E0402: too many diagnostics (more than 100); fix these first

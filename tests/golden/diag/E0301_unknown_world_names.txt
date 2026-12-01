@@ -1,0 +1,15 @@
+test/main.writ:3:29: error E0301: unknown pipeline 'Stats'; did you mean 'Stat'?
+    a :: attribute { pipeline = Stats }
+                                ^~~~~
+test/main.writ:4:45: error E0301: unknown attribute 'strenght'; did you mean 'strength'?
+    b :: attribute { pipeline = Stat, derived = self.strenght }
+                                                ^~~~~~~~~~~~~
+test/main.writ:6:24: error E0301: unknown tag 'damage.ice'
+    t :: template { tags { damage.ice }, attributes { strenght = 1 }, resources { mana = 2 } }
+                           ^~~~~~~~~~
+test/main.writ:6:51: error E0301: unknown attribute 'strenght'
+    t :: template { tags { damage.ice }, attributes { strenght = 1 }, resources { mana = 2 } }
+                                                      ^~~~~~~~
+test/main.writ:6:79: error E0301: unknown resource 'mana'
+    t :: template { tags { damage.ice }, attributes { strenght = 1 }, resources { mana = 2 } }
+                                                                                  ^~~~

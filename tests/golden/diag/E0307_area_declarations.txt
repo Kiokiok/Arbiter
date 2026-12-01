@@ -1,0 +1,15 @@
+test/main.writ:1:13: error E0205: 'range' is a target's own setting: name this value differently
+    Bad :: area(range, x: Entity, x)
+                ^~~~~
+test/main.writ:1:20: error E0303: an area's values are numbers: 'x' is an entity
+    Bad :: area(range, x: Entity, x)
+                       ^
+test/main.writ:1:31: error E0309: 'x' is given twice
+    Bad :: area(range, x: Entity, x)
+                                  ^
+test/main.writ:2:1: error E0403: area 'Many' has 9 values (at most 8)
+    Many :: area(a, b, c, d, e, f, g, h, i)
+    ^~~~
+test/main.writ:10:5: error E0306: 'Fine' is an area: it is an ability's target, e.g. 'target = Fine(...)'
+        Fine(1)
+        ^~~~~~~

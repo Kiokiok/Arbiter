@@ -1,0 +1,19 @@
+#9 resource e1.1 testbed_d20::action 1 -> 0
+#10 resource e1.1 testbed_d20::spell_slot[1] 2 -> 1
+#11 ability e1.1 testbed_d20::Magic_Missile -> e2.1
+#12   resource e2.1 testbed_d20::hp 7 -> 5
+#13   event arbiter::Ability_Used (After)
+#14     reaction accepted e2.1 testbed_d20::Hellish_Rebuke
+#15     resource e2.1 testbed_d20::reaction 1 -> 0
+#16     resource e2.1 testbed_d20::spell_slot[1] 2 -> 1
+#17     ability e2.1 testbed_d20::Rebuke_Strike -> e1.1
+#18       event arbiter::Ability_Used (Before)
+#19         reaction accepted e1.1 testbed_d20::Counterspell
+#20         resource e1.1 testbed_d20::reaction 1 -> 0
+#21         resource e1.1 testbed_d20::spell_slot[3] 1 -> 0
+#22         arbiter::Ability_Used cancelled (testbed_d20::Counterspell)
+#23       end
+#24       ability cancelled e2.1 testbed_d20::Rebuke_Strike
+#25     end
+#26   end
+#27 end

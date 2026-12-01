@@ -1,0 +1,6 @@
+test/main.writ:1:28: error E0309: field 'target' is declared twice
+    A :: event(target: Entity, target: Number)
+                               ^~~~~~
+test/main.writ:2:12: error E0307: 'cancelled' is built into every event
+    C :: event(cancelled: Bool)
+               ^~~~~~~~~

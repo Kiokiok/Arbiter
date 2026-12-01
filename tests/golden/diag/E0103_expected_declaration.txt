@@ -1,0 +1,15 @@
+test/main.writ:1:6: error E0103: expected a declaration kind (const, formula, effect, ability, check, status, passive, event, pipeline, attribute, resource, tag, cue, area, clock, template), found '1'
+    A :: 1
+         ^
+test/main.writ:3:1: error E0103: expected a declaration such as 'Name :: const ...' or 'Name :: attribute ...', found '42'
+    42
+    ^~
+test/main.writ:5:1: error E0103: 'module' is only allowed at the start of module.writ
+    module test
+    ^~~~~~
+test/main.writ:7:14: error E0101: expected the end of the line, found 'C'
+    B :: const 1 C :: const 2
+                 ^
+test/main.writ:8:15: error E0103: 'turn_rules' is gone: the game runs its turns (roll initiative with a check through roll_check, keep the order with set_order, and emit your own turn events)
+    Initiative :: turn_rules { initiative = 1 }
+                  ^~~~~~~~~~

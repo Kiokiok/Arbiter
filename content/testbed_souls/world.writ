@@ -1,0 +1,42 @@
+// A real-time action game in the souls-like style: no turns, the game advances `Game_Time` in
+// seconds every frame. Every action costs stamina; reading the enemy and timing matter more
+// than dice.
+Game_Time :: clock
+
+Stat :: pipeline {
+    flat: sum
+    result = base + flat
+}
+
+max_health  :: attribute { pipeline = Stat, base = 100, min = 1 }
+max_stamina :: attribute { pipeline = Stat, base = 100, min = 1 }
+max_poise   :: attribute { pipeline = Stat, base = 30, min = 1 }
+strength    :: attribute { pipeline = Stat, base = 10, min = 1 }
+
+// How much bleed fills the meter.
+Bleed_Cap :: const 100
+
+health  :: resource { max = self.max_health }
+stamina :: resource { max = self.max_stamina }
+poise   :: resource { max = self.max_poise }    // broken at 0: staggered
+bleed   :: resource { max = Bleed_Cap }         // builds up; full, it bursts
+flasks  :: resource { max = 3 }                 // healing flasks, refilled when resting
+
+side  :: tag { player, enemy }
+state :: tag { invulnerable, staggered, parrying, winded }
+fx    :: cue { hit, bleed_burst, parried, stagger, heal }
+
+player :: template {
+    tags      { side.player }
+    resources { bleed = 0 }
+    statuses  { Stamina_Regen, Poise_Regen, Bleed_Decay, Rest }
+    abilities { Light_Attack, Heavy_Attack, Dodge_Roll, Parry, Drink_Flask }
+}
+
+hollow :: template {
+    tags       { side.enemy }
+    attributes { max_health = 80, max_poise = 20 }
+    resources  { bleed = 0 }
+    statuses   { Stamina_Regen, Poise_Regen, Bleed_Decay }
+    abilities  { Light_Attack, Bleeding_Slash }
+}

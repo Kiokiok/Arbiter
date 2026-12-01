@@ -1,0 +1,12 @@
+test/main.writ:4:27: error E0301: unknown attribute 'armr'; did you mean 'armor'?
+    A :: status { modifiers { armr.flat = 1 } }
+                              ^~~~~~~~~
+test/main.writ:5:27: error E0301: pipeline 'Stat' of 'armor' has no bucket 'bonus'
+    B :: status { modifiers { armor.bonus = 1 } }
+                              ^~~~~~~~~~~
+test/main.writ:6:22: error E0301: unknown tag 'state.stunned'
+    C :: status { tags { state.stunned } }
+                         ^~~~~~~~~~~~~
+test/main.writ:7:28: error E0301: unknown status 'Missing'
+    t :: template { statuses { Missing } }
+                               ^~~~~~~

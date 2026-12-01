@@ -1,0 +1,51 @@
+// Modifiers add up: +2 and -1 make +1.
+Stat :: pipeline {
+    flat: sum
+    result = base + flat
+}
+
+might      :: attribute { pipeline = Stat, base = 10, min = 1, max = 20 }
+agility    :: attribute { pipeline = Stat, base = 10, min = 1, max = 20 }
+max_health :: attribute { pipeline = Stat, base = 10, min = 1 }
+
+// Not set directly: computed from agility, and still raised by modifiers.
+defense    :: attribute { pipeline = Stat, derived = Base_Defense + self.agility / 2 }
+
+health   :: resource { max = self.max_health }   // follows the attribute
+action   :: resource { max = 1 }                 // one action per turn
+reaction :: resource { max = 1 }                 // one reaction per round (step 12)
+
+side   :: tag { heroes, monsters }      // who is on whose side is content too
+state  :: tag { down, burning }
+damage :: tag { blunt, fire }
+
+// Around a place, `radius` away (in the game's distance).
+Blast :: area(radius)
+
+knight :: template {
+    tags       { side.heroes }
+    attributes { might = 14, agility = 8, max_health = 22 }
+    statuses   { Action_Economy, Thick_Hide }
+    abilities  { Strike, Guard }
+}
+
+mage :: template {
+    tags       { side.heroes }
+    attributes { might = 8, agility = 12, max_health = 14 }
+    statuses   { Action_Economy, Dodge }
+    abilities  { Strike, Firebolt, Fire_Burst }
+}
+
+scout :: template {
+    tags       { side.heroes }
+    attributes { agility = 16, max_health = 16 }
+    statuses   { Action_Economy, Dodge }
+    abilities  { Strike, Guard }
+}
+
+goblin :: template {
+    tags       { side.monsters }
+    attributes { might = 8, agility = 14, max_health = 8 }
+    statuses   { Action_Economy, Thick_Hide }
+    abilities  { Strike }
+}

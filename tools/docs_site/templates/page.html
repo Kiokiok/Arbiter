@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% macro toc_list(items, depth) %}
+<ul class="toc-level-{{ depth }}">
+{% for item in items %}
+	<li><a href="#{{ item.id }}">{{ item.name | safe }}</a>{% if item.children %}{{ toc_list(item.children, depth + 1) }}{% endif %}</li>
+{% endfor %}
+</ul>
+{% endmacro %}
+
+{% block body %}
+	<div class="layout">
+		{% if toc %}
+		<aside class="sidebar card">
+			<details class="toc" open>
+				<summary>Contents</summary>
+				<nav aria-label="On this page">
+				{{ toc_list(toc, 1) }}
+				</nav>
+			</details>
+		</aside>
+		{% endif %}
+		<main id="content" class="content">
+{{ content | safe }}
+		</main>
+	</div>
+{% endblock %}

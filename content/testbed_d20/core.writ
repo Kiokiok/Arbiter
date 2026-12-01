@@ -1,0 +1,43 @@
+// Fixed numbers of the rule set.
+Crit_Threshold :: const 20
+Base_Armor     :: const 10
+Proficiency    :: const 2
+Strength_Bonus :: const 3
+Attack_Bonus   :: const Proficiency + Strength_Bonus
+Hit_Die        :: const 1d8           // a Dice value: rolled wherever a number is needed
+Average_Hp     :: const 8 / 2 + 1     // the fixed alternative to rolling Hit_Die
+
+// The d20 roll against a target number. Advantage and disadvantage cancel out (any of each);
+// a natural 20 is a critical, a natural 1 a fumble. `armor_bonus` raises the defender's armor
+// against this one attack (Shield). Nothing here is built into the library: another rule set
+// writes its own checks.
+Attack_Roll :: check<attacker, defender>(base_bonus) [advantage, disadvantage, bonus, armor_bonus] -> (natural, total, margin) {
+    natural := advantage > 0 && disadvantage == 0 ? max(d20, d20) : disadvantage > 0 && advantage == 0 ? min(d20, d20) : d20
+    total   := natural + base_bonus + bonus
+    margin  := total - defender.armor - armor_bonus
+    #Crit   [natural == Crit_Threshold]
+    #Fumble [natural == 1]
+    #Hit    [margin >= 0]
+    #Miss
+}
+
+// A saving throw: the saver's d20 plus its dexterity modifier against a DC (Fireball). `bonus`
+// is for listeners (a cloak of protection, Bless's cousin Resistance...).
+Saving_Throw :: check<saver>(dc) [bonus] -> (total) {
+    total := d20 + saver.dex_mod + bonus
+    #Success [total >= dc]
+    #Failure
+}
+
+// The DC of the party's spells: 8 + proficiency + a spellcasting modifier of 3.
+Spell_Save_DC :: const 8 + Proficiency + 3
+
+// A spellcasting ability check, e.g. Counterspell against a spell above level 3.
+Ability_Check :: check<caster>(dc) [bonus] -> (total) {
+    total := d20 + Proficiency + bonus
+    #Success [total >= dc]
+    #Failure
+}
+
+// Hit points gained per level: the die or its average, whichever is better.
+Level_Up_Hp :: formula max(Hit_Die, Average_Hp)

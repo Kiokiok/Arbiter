@@ -1,0 +1,6 @@
+test/main.writ:2:12: error E0306: 'max' is a builtin procedure: call it, e.g. 'max(...)'
+    A :: const max
+               ^~~
+test/main.writ:3:14: error E0306: 'Base' is a const, not a procedure: use it without parentheses
+    B :: formula Base(2)
+                 ^~~~~~~

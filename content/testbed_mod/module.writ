@@ -1,0 +1,6 @@
+module testbed_mod
+depends testbed_d20
+
+// A mock mod of the d20 testbed: it overrides Fire Bolt, extends Burning and the goblin, and
+// adds a passive. Every name of testbed_d20 is written in full, `testbed_d20::Burning`;
+// attributes and resources after `.` and `$` may stay plain (`target.hp`).

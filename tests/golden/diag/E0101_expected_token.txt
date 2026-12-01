@@ -1,0 +1,12 @@
+test/main.writ:1:18: error E0101: expected ')' after '2'
+    A :: const (1 + 2
+                     ^
+test/main.writ:2:20: error E0101: expected ')' after '2'
+    B :: const max(1, 2
+                       ^
+test/main.writ:3:20: error E0101: expected ':' after '1'
+    C :: const true ? 1
+                       ^
+test/main.writ:5:14: error E0101: expected the end of the line, found '2'
+    E :: const 1 2
+                 ^

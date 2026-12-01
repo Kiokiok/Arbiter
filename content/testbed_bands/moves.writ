@@ -1,0 +1,14 @@
+// Outcome bands of a 2d6 move: 10+ strong hit, 7-9 weak hit, 6- miss.
+Strong_Hit :: const 10
+Weak_Hit   :: const 7
+Edge       :: const 1
+
+Move_Roll   :: formula roll(2d6) + Edge
+Strong      :: formula Move_Roll >= Strong_Hit
+Not_A_Miss  :: formula Move_Roll >= Weak_Hit
+
+// Stress replaces hit points: harm fills a track of six boxes.
+Stress_Max  :: const 6
+Harm        :: formula roll(1d3)
+Severe_Harm :: formula clamp(Harm + 2, 0, Stress_Max)
+Recovery    :: formula -min(roll(1d6), Stress_Max) / 2

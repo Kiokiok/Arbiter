@@ -1,0 +1,13 @@
+#6 resource e1.1 testbed_d20::action 1 -> 0
+#7 ability e1.1 testbed_d20::Attack -> e2.1
+#8   check testbed_d20::Attack_Roll e1.1 vs e2.1
+#9     d20 7
+#10     reaction declined e2.1 testbed_d20::Shield
+#11     result natural = 7
+#12     result total = 12
+#13     result margin = 0
+#14     outcome Hit
+#15   end
+#16   resource e2.1 testbed_d20::hp 7 -> 0
+#17   tag+ e2.1 testbed_d20::state.prone
+#18 end

@@ -1,0 +1,45 @@
+// Harm becomes stress, scaled by protection; a full track leaves the hero shaken.
+// Before-listeners may lessen the harm or cancel it.
+Harmed :: event(hero: Entity) [harm]
+
+take_harm :: effect(hero: Entity, harm: Number) {
+    emit Harmed(hero) [harm] {
+        modify(hero.stress, ev.harm * hero.stress_factor)
+        if hero.stress >= Stress_Max && !has_tag(hero, condition.shaken) {
+            add_tag(hero, condition.shaken)
+        }
+    }
+}
+
+// A move: 2d6 plus the hero's edge decides the band. Strong hit 10+, weak hit 7-9, miss.
+Move :: check<hero, foe?> [bonus] -> (r) {
+    r := 2d6 + hero.edge + bonus
+    #Strong [r >= Strong_Hit]
+    #Weak   [r >= Weak_Hit]
+    #Miss
+}
+
+face_danger :: effect(hero: Entity) {
+    Move<hero>() {
+    #Strong:
+        modify(hero.momentum, 2)
+    #Weak:
+        modify(hero.momentum, 1)
+        take_harm(hero, 1)
+    #Miss:
+        take_harm(hero, 2)
+    }
+}
+
+// Recovery spends momentum to clear stress, one box at a time.
+recover :: effect(hero: Entity, boxes: Number) {
+    for i in 0 ..< boxes {
+        if hero.momentum > 0 && hero.stress > 0 {
+            modify(hero.momentum, -1)
+            modify(hero.stress, -1)
+        }
+    }
+    if hero.stress < Stress_Max && has_tag(hero, condition.shaken) {
+        remove_tag(hero, condition.shaken)
+    }
+}

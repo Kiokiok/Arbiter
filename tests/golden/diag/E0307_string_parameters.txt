@@ -1,0 +1,6 @@
+test/main.writ:1:27: error E0307: effects and abilities cannot take strings: only native procedures do (pass a literal or a const at each call)
+    e :: effect(x: Entity, s: String) { }
+                              ^~~~~~
+test/main.writ:2:16: error E0307: events have no String fields: strings only go to native procedures
+    Ev :: event(s: String)
+                   ^~~~~~

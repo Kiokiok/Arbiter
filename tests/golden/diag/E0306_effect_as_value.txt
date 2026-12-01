@@ -1,0 +1,3 @@
+test/main.writ:2:14: error E0306: 'Hit' is an effect: call it as a statement, e.g. 'Hit(...)'
+    A :: formula Hit + 1
+                 ^~~

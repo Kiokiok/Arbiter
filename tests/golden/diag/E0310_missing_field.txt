@@ -1,0 +1,6 @@
+test/main.writ:1:1: error E0310: pipeline 'Stat' has no 'result = ...'
+    Stat :: pipeline { flat: sum }
+    ^~~~
+test/main.writ:2:1: error E0310: attribute 'hp' has no pipeline: add 'pipeline = <Name>'
+    hp :: attribute { base = 10 }
+    ^~

@@ -1,0 +1,6 @@
+test/main.writ:5:5: error E0314: effect 'Ping' calls itself: Ping -> Pong -> Ping (effects and abilities cannot be recursive)
+        Ping(t)
+        ^~~~~~~
+test/main.writ:8:5: error E0314: effect 'Self_Call' calls itself: Self_Call -> Self_Call (effects and abilities cannot be recursive)
+        Self_Call(t)
+        ^~~~~~~~~~~~

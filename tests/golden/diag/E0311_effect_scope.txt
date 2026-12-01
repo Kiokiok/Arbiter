@@ -1,0 +1,6 @@
+test/main.writ:6:5: error E0311: 'Hit' is an effect: only effects can call effects
+        Hit(self)
+        ^~~~~~~~~
+test/main.writ:13:43: error E0311: 'has_tag' cannot be used in attribute, resource or pipeline expressions: they would not be recomputed when tags or statuses change
+    str :: attribute { pipeline = Stat, max = has_tag(self, state.prone) ? 1 : 2 }
+                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~

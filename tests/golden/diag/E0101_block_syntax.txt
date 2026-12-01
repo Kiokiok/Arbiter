@@ -1,0 +1,18 @@
+test/main.writ:2:34: error E0101: expected ',', a line break or '}', found 'base'
+    A :: attribute { pipeline = Stat base = 1 }
+                                     ^~~~
+test/main.writ:3:23: error E0101: expected a name after ':', found ','
+    B :: pipeline { flat: , result = base }
+                          ^
+test/main.writ:4:18: error E0101: expected a whole number in the family range, found ']'
+    C :: resource[1..] { max = 1 }
+                     ^
+test/main.writ:5:33: error E0101: expected a name after '.'
+    D :: template { tags { creature.
+                                    ^
+test/main.writ:6:33: error E0101: expected '}' to close the block
+    E :: attribute { pipeline = Stat
+                                    ^
+test/main.writ:7:16: error E0307: a resource family needs 1 to 64 members, e.g. [1..9]
+    big :: resource[1..100] { max = 1 }
+                   ^~~~~~~~

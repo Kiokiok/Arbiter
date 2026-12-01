@@ -1,0 +1,15 @@
+test/main.writ:8:18: error E0303: expected a list of entities, found a number
+            for t in 3 {
+                     ^
+test/main.writ:10:18: error E0303: expected a list of entities, found an entity
+            n := len(caster)
+                     ^~~~~~
+test/main.writ:11:9: error E0315: 'caster' cannot be assigned: it is the ability's caster
+            caster = target
+            ^~~~~~
+test/main.writ:15:18: error E0307: 'max' takes its arguments in order: named arguments ('a = ...') are only for ability targets
+        y := max(a = 1, 2)
+                     ^
+test/main.writ:16:5: error E0304: 'cue' takes (entity, cue) or (entity, cue, value), found 1 argument
+        cue(x)
+        ^~~~~~

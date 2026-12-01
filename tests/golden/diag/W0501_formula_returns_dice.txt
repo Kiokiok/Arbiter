@@ -1,0 +1,12 @@
+test/main.writ:3:16: warning W0501: formula 'D20' returns the dice 'd20' without rolling them; write 'roll(d20)' to roll, or use 'const' to name a dice pool
+    D20 :: formula d20
+                   ^~~
+test/main.writ:4:16: warning W0501: formula 'Two' returns the dice '2d6' without rolling them; write 'roll(2d6)' to roll, or use 'const' to name a dice pool
+    Two :: formula 2d6
+                   ^~~
+test/main.writ:5:18: warning W0501: formula 'Named' returns the dice 'Hit_Die' without rolling them; write 'roll(Hit_Die)' to roll, or use 'const' to name a dice pool
+    Named :: formula Hit_Die
+                     ^~~~~~~
+test/main.writ:6:19: warning W0501: formula 'Paren' returns the dice 'd20' without rolling them; write 'roll(d20)' to roll, or use 'const' to name a dice pool
+    Paren :: formula (d20)
+                      ^~~

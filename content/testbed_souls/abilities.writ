@@ -1,0 +1,62 @@
+// Quick and cheap: little poise damage.
+Light_Attack :: ability {
+    cost    { stamina = 15 }
+    target  = single(range = 2)
+    filter  = target != caster
+    resolve {
+        exert(caster)
+        hit(target, caster, 10 + floor($strength / 2), 8)
+    }
+}
+
+// Slow and costly, but it breaks poise.
+Heavy_Attack :: ability {
+    cost    { stamina = 30 }
+    target  = single(range = 2)
+    filter  = target != caster
+    resolve {
+        exert(caster)
+        hit(target, caster, 18 + $strength, 20)
+    }
+}
+
+// A serrated blade: light damage, a lot of bleed buildup.
+Bleeding_Slash :: ability {
+    cost    { stamina = 20 }
+    target  = single(range = 2)
+    filter  = target != caster
+    resolve {
+        exert(caster)
+        hit(target, caster, 6, 5)
+        build_bleed(target, caster, 35)
+    }
+}
+
+// Roll through the attack: 0.4 s of invulnerability.
+Dodge_Roll :: ability {
+    cost    { stamina = 20 }
+    target  = self
+    resolve {
+        exert(caster)
+        apply_status(caster, Rolling, caster)
+    }
+}
+
+// A quarter of a second to read the blow right.
+Parry :: ability {
+    cost    { stamina = 10 }
+    target  = self
+    resolve {
+        exert(caster)
+        apply_status(caster, Parrying, caster)
+    }
+}
+
+Drink_Flask :: ability {
+    cost    { flasks = 1 }
+    target  = self
+    resolve {
+        apply_status(caster, Flask_Heal, caster)
+        cue(caster, fx.heal)
+    }
+}

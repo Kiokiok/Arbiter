@@ -1,0 +1,27 @@
+test/main.writ:1:20: error E0307: unknown type 'Dice' (expected Number, Entity, Bool, Tag, Status, Resource or Ability)
+    B :: event(amount: Dice)
+                       ^~~~
+test/main.writ:3:30: error E0101: the priority goes in brackets after the event name, e.g. 'on before Status_Applied[-10]'
+        on before Status_Applied priority 5 {
+                                 ^~~~~~~~
+test/main.writ:6:12: error E0101: event fields: 'Hit :: event(target: Entity) [amount]' (in parentheses: given; in brackets: adjustable by before-listeners)
+    D :: event { x: Number }
+               ^
+test/main.writ:7:14: error E0101: expected ')', found '='
+    E :: event(x = 1)
+                 ^
+test/main.writ:10:13: error E0101: event arguments go in parentheses, e.g. 'emit Hit(target, 3)'
+        emit Hit{target = t, amount = 1}
+                ^
+test/main.writ:13:30: error E0101: positional arguments come before named ones ('field = value')
+        emit Hit(t) [amount = 1, 2]
+                                 ^
+test/main.writ:16:23: error E0101: a 'when' condition goes in brackets, e.g. 'when [ev.target == owner]'
+        on after Hit when ev.target == owner {
+                          ^~
+test/main.writ:21:16: error E0101: '$' is followed by an attribute or resource name, e.g. '$hp' (the owner's hp)
+            modify($ hp, 1)
+                   ^
+test/main.writ:24:14: error E0101: expected the end of the line, found 'in'
+    Old :: event in (target: Entity) [amount]
+                 ^~

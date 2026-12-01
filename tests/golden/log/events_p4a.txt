@@ -1,0 +1,261 @@
+#0 spawn e1.1 testbed_d20::fighter
+#1 status+ e1.1 testbed_d20::Action_Economy stacks 1
+#2 status+ e1.1 testbed_d20::Parry stacks 1
+#3 spawn e2.1 testbed_d20::salamander
+#4 status+ e2.1 testbed_d20::Action_Economy stacks 1
+#5 status+ e2.1 testbed_d20::Fire_Resistance stacks 1
+#6 spawn e3.1 testbed_d20::goblin
+#7 status+ e3.1 testbed_d20::Action_Economy stacks 1
+#8 resource e1.1 testbed_d20::action 1 -> 0
+#9 resource e1.1 testbed_d20::spell_slot[1] 2 -> 1
+#10 ability e1.1 testbed_d20::Shield_Of_Faith -> e3.1
+#11   status+ e1.1 testbed_d20::Concentrating stacks 1
+#12   status+ e3.1 testbed_d20::Shielded_By_Faith stacks 1 left 10
+#13   modifier+ e3.1 testbed_d20::armor.bonus 2 (testbed_d20::Shielded_By_Faith)
+#14 end
+#15 status+ e2.1 testbed_d20::Burning stacks 1 left 3
+#16 check testbed_d20::Initiative e1.1
+#17   d20 16
+#18   result total = 17
+#19   outcome Rolled
+#20 end
+#21 check testbed_d20::Initiative e2.1
+#22   d20 2
+#23   result total = 2
+#24   outcome Rolled
+#25 end
+#26 check testbed_d20::Initiative e3.1
+#27   d20 9
+#28   result total = 11
+#29   outcome Rolled
+#30 end
+#31 event testbed_d20::Turn_Started (After)
+#32   resource e1.1 testbed_d20::action 0 -> 1
+#33 end
+#34 resource e3.1 testbed_d20::action 1 -> 0
+#35 ability e3.1 testbed_d20::Attack -> e1.1
+#36   check testbed_d20::Attack_Roll e3.1 vs e1.1
+#37     d20 18
+#38     result natural = 18
+#39     result total = 23
+#40     result margin = 12
+#41     outcome Hit
+#42   end
+#43   event testbed_d20::Damaged (Before)
+#44     resource e1.1 testbed_d20::reaction 1 -> 0
+#45     testbed_d20::Damaged.amount 5.8 -> 2.8 (testbed_d20::Parry)
+#46   end
+#47   resource e1.1 testbed_d20::hp 28 -> 25
+#48   event testbed_d20::Damaged (After)
+#49     modifier- e3.1 testbed_d20::armor.bonus 2 (testbed_d20::Shielded_By_Faith)
+#50     status- e3.1 testbed_d20::Shielded_By_Faith
+#51     status- e1.1 testbed_d20::Concentrating
+#52   end
+#53 end
+#54 event testbed_d20::Turn_Started (After)
+#55   event testbed_d20::Damaged (Before)
+#56     testbed_d20::Damaged.amount 2 -> 1 (testbed_d20::Fire_Resistance)
+#57   end
+#58   resource e2.1 testbed_d20::hp 20 -> 19
+#59 end
+#60 resource e2.1 testbed_d20::action 1 -> 0
+#61 ability e2.1 testbed_d20::Attack -> e1.1
+#62   check testbed_d20::Attack_Roll e2.1 vs e1.1
+#63     d20 20
+#64     result natural = 20
+#65     result total = 25
+#66     result margin = 14
+#67     outcome Crit
+#68   end
+#69   resource e1.1 testbed_d20::hp 25 -> 11
+#70 end
+#71 event testbed_d20::Turn_Started (After)
+#72   resource e1.1 testbed_d20::reaction 0 -> 1
+#73 end
+#74 event testbed_d20::Turn_Started (After)
+#75   resource e3.1 testbed_d20::action 0 -> 1
+#76 end
+#77 resource e3.1 testbed_d20::action 1 -> 0
+#78 ability e3.1 testbed_d20::Attack -> e1.1
+#79   check testbed_d20::Attack_Roll e3.1 vs e1.1
+#80     d20 8
+#81     result natural = 8
+#82     result total = 13
+#83     result margin = 2
+#84     outcome Hit
+#85   end
+#86   event testbed_d20::Damaged (Before)
+#87     resource e1.1 testbed_d20::reaction 1 -> 0
+#88     testbed_d20::Damaged.amount 4.8 -> 1.8 (testbed_d20::Parry)
+#89   end
+#90   resource e1.1 testbed_d20::hp 11 -> 9
+#91 end
+#92 event testbed_d20::Turn_Started (After)
+#93   resource e2.1 testbed_d20::action 0 -> 1
+#94   event testbed_d20::Damaged (Before)
+#95     testbed_d20::Damaged.amount 1 -> 0 (testbed_d20::Fire_Resistance)
+#96   end
+#97 end
+#98 resource e2.1 testbed_d20::action 1 -> 0
+#99 ability e2.1 testbed_d20::Attack -> e1.1
+#100   check testbed_d20::Attack_Roll e2.1 vs e1.1
+#101     d20 7
+#102     result natural = 7
+#103     result total = 12
+#104     result margin = 1
+#105     outcome Hit
+#106   end
+#107   resource e1.1 testbed_d20::hp 9 -> 3
+#108 end
+#109 event testbed_d20::Turn_Started (After)
+#110   resource e1.1 testbed_d20::reaction 0 -> 1
+#111 end
+#112 event testbed_d20::Turn_Started (After)
+#113   resource e3.1 testbed_d20::action 0 -> 1
+#114 end
+#115 resource e3.1 testbed_d20::action 1 -> 0
+#116 ability e3.1 testbed_d20::Attack -> e1.1
+#117   check testbed_d20::Attack_Roll e3.1 vs e1.1
+#118     d20 9
+#119     result natural = 9
+#120     result total = 14
+#121     result margin = 3
+#122     outcome Hit
+#123   end
+#124   event testbed_d20::Damaged (Before)
+#125     resource e1.1 testbed_d20::reaction 1 -> 0
+#126     testbed_d20::Damaged.amount 4.8 -> 1.8 (testbed_d20::Parry)
+#127   end
+#128   resource e1.1 testbed_d20::hp 3 -> 1
+#129 end
+#130 event testbed_d20::Turn_Started (After)
+#131   resource e2.1 testbed_d20::action 0 -> 1
+#132   event testbed_d20::Damaged (Before)
+#133     testbed_d20::Damaged.amount 1 -> 0 (testbed_d20::Fire_Resistance)
+#134   end
+#135 end
+#136 resource e2.1 testbed_d20::action 1 -> 0
+#137 ability e2.1 testbed_d20::Attack -> e1.1
+#138   check testbed_d20::Attack_Roll e2.1 vs e1.1
+#139     d20 14
+#140     result natural = 14
+#141     result total = 19
+#142     result margin = 8
+#143     outcome Hit
+#144   end
+#145   resource e1.1 testbed_d20::hp 1 -> 0
+#146   tag+ e1.1 testbed_d20::state.prone
+#147 end
+#148 event testbed_d20::Turn_Ended (After)
+#149   expired e2.1 testbed_d20::Burning
+#150 end
+#151 event testbed_d20::Turn_Started (After)
+#152   resource e1.1 testbed_d20::reaction 0 -> 1
+#153 end
+#154 event testbed_d20::Turn_Started (After)
+#155   resource e3.1 testbed_d20::action 0 -> 1
+#156 end
+#157 event testbed_d20::Turn_Started (After)
+#158   resource e2.1 testbed_d20::action 0 -> 1
+#159 end
+#160 spawn e4.1 testbed_bands::veteran
+#161 status+ e4.1 testbed_bands::Iron_Will stacks 1
+#162 status+ e4.1 testbed_bands::Vengeful stacks 1
+#163 check testbed_bands::Move e4.1
+#164   d6 2
+#165   d6 3
+#166   result r = 6
+#167   outcome Miss
+#168 end
+#169 event testbed_bands::Harmed (Before)
+#170   testbed_bands::Harmed.harm 2 -> 1 (testbed_bands::Iron_Will)
+#171 end
+#172 resource e4.1 testbed_bands::stress 0 -> 1
+#173 event testbed_bands::Harmed (After)
+#174   resource e4.1 testbed_bands::momentum 0 -> 1
+#175 end
+#176 check testbed_bands::Move e4.1
+#177   d6 2
+#178   d6 3
+#179   result r = 6
+#180   outcome Miss
+#181 end
+#182 event testbed_bands::Harmed (Before)
+#183   testbed_bands::Harmed.harm 2 -> 1 (testbed_bands::Iron_Will)
+#184 end
+#185 resource e4.1 testbed_bands::stress 1 -> 2
+#186 event testbed_bands::Harmed (After)
+#187   resource e4.1 testbed_bands::momentum 1 -> 2
+#188 end
+#189 check testbed_bands::Move e4.1
+#190   d6 6
+#191   d6 4
+#192   result r = 11
+#193   outcome Strong
+#194 end
+#195 resource e4.1 testbed_bands::momentum 2 -> 4
+#196 check testbed_bands::Move e4.1
+#197   d6 1
+#198   d6 1
+#199   result r = 3
+#200   outcome Miss
+#201 end
+#202 event testbed_bands::Harmed (Before)
+#203   testbed_bands::Harmed.harm 2 -> 1 (testbed_bands::Iron_Will)
+#204 end
+#205 resource e4.1 testbed_bands::stress 2 -> 3
+#206 event testbed_bands::Harmed (After)
+#207   resource e4.1 testbed_bands::momentum 4 -> 5
+#208 end
+#209 check testbed_bands::Move e4.1
+#210   d6 6
+#211   d6 4
+#212   result r = 11
+#213   outcome Strong
+#214 end
+#215 resource e4.1 testbed_bands::momentum 5 -> 7
+#216 check testbed_bands::Move e4.1
+#217   d6 2
+#218   d6 1
+#219   result r = 4
+#220   outcome Miss
+#221 end
+#222 event testbed_bands::Harmed (Before)
+#223   testbed_bands::Harmed.harm 2 -> 1 (testbed_bands::Iron_Will)
+#224 end
+#225 resource e4.1 testbed_bands::stress 3 -> 4
+#226 event testbed_bands::Harmed (After)
+#227   resource e4.1 testbed_bands::momentum 7 -> 8
+#228 end
+#229 check testbed_bands::Move e4.1
+#230   d6 1
+#231   d6 5
+#232   result r = 7
+#233   outcome Weak
+#234 end
+#235 resource e4.1 testbed_bands::momentum 8 -> 9
+#236 resource e4.1 testbed_bands::stress 4 -> 5
+#237 event testbed_bands::Harmed (After)
+#238   resource e4.1 testbed_bands::momentum 9 -> 10
+#239 end
+#240 check testbed_bands::Move e4.1
+#241   d6 6
+#242   d6 1
+#243   result r = 8
+#244   outcome Weak
+#245 end
+#246 resource e4.1 testbed_bands::stress 5 -> 6
+#247 tag+ e4.1 testbed_bands::condition.shaken
+#248 check testbed_bands::Move e4.1
+#249   d6 2
+#250   d6 4
+#251   result r = 7
+#252   outcome Weak
+#253 end
+#254 resource e4.1 testbed_bands::stress 6 -> 7
+#255 check testbed_bands::Move e4.1
+#256   d6 6
+#257   d6 3
+#258   result r = 10
+#259   outcome Strong
+#260 end

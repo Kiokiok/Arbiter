@@ -1,0 +1,15 @@
+test/main.writ:3:5: error E0307: the outcome lines end a check: statements come before them
+        y := 1
+        ^~~~~~
+test/main.writ:6:6: error E0307: outcome '#Yes' needs a condition, '[...]' (only the last one has none)
+        #Yes
+         ^~~
+test/main.writ:7:6: error E0307: the last outcome ('#No') has no condition: it is what happens otherwise
+        #No [true]
+         ^~
+test/main.writ:11:9: error E0307: the outcome lines belong at the end of a check, not inside a block
+            #Inner
+            ^~~~~~
+test/main.writ:15:21: error E0307: adjustable values are Numbers ('bad')
+    E :: check<x> [bad: Tag] {
+                        ^~~

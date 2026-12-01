@@ -1,0 +1,107 @@
+// Stacking rules: flat bonuses add up, percentages add up, an override wins.
+Stat :: pipeline {
+    flat:    sum
+    percent: sum
+    set:     last
+    result = has(set) ? set : (base + flat) * (100 + percent) / 100
+}
+
+// 5e-style non-stacking: only the best bonus and the worst penalty count.
+Best_Bonus :: pipeline {
+    bonus:   max
+    penalty: min
+    result = base + bonus + penalty
+}
+
+/* -- ATTRIBUTES -- */
+
+strength     :: attribute { pipeline = Stat, base = 10, min = 1, max = 30 }
+dexterity    :: attribute { pipeline = Stat, base = 10, min = 1, max = 30 }
+dex_mod      :: attribute { pipeline = Stat, derived = (self.dexterity - 10) / 2 }   // rounds down: 9 → -1
+constitution :: attribute { pipeline = Stat, base = 10, min = 1, max = 30 }
+con_mod      :: attribute { pipeline = Stat, derived = (self.constitution - 10) / 2 }
+armor        :: attribute { pipeline = Best_Bonus, derived = Base_Armor + self.dex_mod }
+max_hp       :: attribute { pipeline = Stat, base = 10, min = 1 }
+level        :: attribute { pipeline = Stat, base = 1, min = 1, max = 20 }
+speed        :: attribute { pipeline = Stat, base = 9, precision = .Fractional }      // meters per turn
+
+/* -- RESOURCES -- */
+
+hp           :: resource { max = self.max_hp }
+action       :: resource { max = 1 }
+bonus_action :: resource { max = 1 }
+reaction     :: resource { max = 1 }
+luck         :: resource { max = 3 }   // Lucky: rerolls
+// Two slots of each spell level a character can cast: level n unlocks at character level 2n - 1.
+spell_slot   :: resource[1..9] { max = self.level >= index * 2 - 1 ? 2 : 0 }
+
+/* -- TAGS -- */
+
+creature :: tag { humanoid, goblinoid, undead }
+size     :: tag { small, medium, large }
+state    :: tag { prone, burning, concentrating, poisoned }
+senses   :: tag { darkvision }
+damage   :: tag { physical, fire, cold, force, piercing }
+spell    :: tag { evocation, abjuration }
+
+// Sides are content: the library has no notion of allies and enemies.
+faction  :: tag { party, goblins }
+
+// Read only by the game's AI (ai { role = ... }).
+
+ai_role  :: tag { damage, control, defense, heal }
+
+/* -- CUES -- */
+
+// Presentation cues for the game (VFX, audio, UI): not tags, nothing in the rules reads them.
+fx :: cue {
+    damage, heal, missile, shield
+    fire { hit, loop }
+}
+
+/* -- AREAS -- */
+
+// Area shapes for free movement in meters. The game says who is inside: its query_area gets
+// the area, the caster, the place chosen and these values.
+Sphere :: area(radius)        // around the place
+Cone   :: area(length, angle) // from the caster towards the place; angle in degrees
+Line   :: area(length, width) // from the caster towards the place
+
+/* -- TEMPLATES -- */
+
+goblin :: template {
+    tags       { creature.goblinoid, size.small, faction.goblins }
+    attributes { strength = 8, dexterity = 14, max_hp = 7 }
+    statuses   { Action_Economy }
+    abilities  { Attack }
+}
+
+troll :: template {
+    tags       { creature.humanoid, size.large }
+    attributes { strength = 18, max_hp = 30, level = 5 }
+    statuses   { Action_Economy, Regeneration, Darkvision }
+    abilities  { Attack }
+}
+
+// Fire-resistant: halves fire damage before it lands (a before-listener).
+salamander :: template {
+    tags       { size.medium }
+    attributes { constitution = 14, max_hp = 20 }
+    statuses   { Action_Economy, Fire_Resistance }
+    abilities  { Attack, Fire_Bolt }
+}
+
+fighter :: template {
+    tags       { creature.humanoid, size.medium, faction.party }
+    attributes { strength = 16, dexterity = 12, max_hp = 28, level = 3 }
+    resources  { spell_slot[2] = 1 }
+    statuses   { Action_Economy, Parry }
+    abilities  { Attack, Second_Wind, Flurry_Of_Blows }
+}
+
+wizard :: template {
+    tags       { creature.humanoid, size.medium, faction.party }
+    attributes { dexterity = 14, max_hp = 18, level = 5 }
+    statuses   { Action_Economy }
+    abilities  { Attack, Fire_Bolt, Magic_Missile, Burning_Hands, Fireball, Shield_Of_Faith }
+}

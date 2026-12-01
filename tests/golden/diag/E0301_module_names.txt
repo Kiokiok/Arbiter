@@ -1,0 +1,15 @@
+mod/main.writ:1:12: error E0301: unknown name 'Bonus'; did you mean 'base::Bonus'?
+    A :: const Bonus + 1
+               ^~~~~
+mod/main.writ:2:12: error E0301: unknown name 'base::Bonuss'; did you mean 'base::Bonus'?
+    B :: const base::Bonuss
+               ^~~~~~~~~~~~
+mod/main.writ:3:12: error E0301: unknown name 'other::X': 'other' is not a dependency of module 'mod' (add 'depends other' to its module.writ)
+    C :: const other::X
+               ^~~~~~~~
+mod/main.writ:5:22: error E0301: unknown tag 'mood.calm'; did you mean 'base::mood.calm'?
+    s :: status { tags { mood.calm, base::mood.angry }, modifiers { hp.flat = 1, base::hp.flat = 1 } }
+                         ^~~~~~~~~
+mod/main.writ:6:42: error E0301: unknown name 'Hexed'; did you mean 'base::Hexed'?
+    E :: effect(t: Entity) { apply_status(t, Hexed, t) }
+                                             ^~~~~

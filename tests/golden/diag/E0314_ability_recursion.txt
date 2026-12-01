@@ -1,0 +1,3 @@
+test/main.writ:4:9: error E0314: ability 'Echo' calls itself: Echo -> Echo (effects and abilities cannot be recursive)
+            Echo<caster>()
+            ^~~~~~~~~~~~~~

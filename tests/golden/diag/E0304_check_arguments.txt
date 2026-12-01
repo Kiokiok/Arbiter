@@ -1,0 +1,18 @@
+test/main.writ:13:10: error E0304: 'Roll' takes 1 argument, found 0
+        c := Roll<a>()
+             ^~~~~~~~~
+test/main.writ:14:10: error E0304: 'Roll' takes 1 argument, found 2
+        d := Roll<a, a>(1, 2)
+             ^~~~~~~~~~~~~~~~
+test/main.writ:15:10: error E0304: 'Solo' has no opponent: 'Solo<x>(...)'
+        f := Solo<a, a>()
+             ^~~~~~~~~~~~
+test/main.writ:16:10: error E0304: 'Duel' needs its b too: 'Duel<a, b>(...)'
+        g := Duel<a>()
+             ^~~~~~~~~
+test/main.writ:17:25: error E0304: 'Roll' has 1 adjustable value (bonus)
+        h := Roll<a>(1) [1, 2]
+                            ^
+test/main.writ:18:21: error E0304: 'Solo' has 0 adjustable values (it has none)
+        i := Solo<a>() [1]
+                        ^

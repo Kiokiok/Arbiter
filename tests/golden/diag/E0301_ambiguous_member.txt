@@ -1,0 +1,3 @@
+mod/main.writ:1:27: error E0301: 'hp' is declared by several dependencies: write a::hp or b::hp
+    S :: status { modifiers { hp.flat = 1 } }
+                              ^~~~~~~

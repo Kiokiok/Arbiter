@@ -1,0 +1,3 @@
+test/main.writ:129:18: error E0401: definitions reference each other too deeply (more than 256 levels)
+    R4871 :: formula R4870 + 1
+                     ^~~~~~~~~

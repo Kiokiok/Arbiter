@@ -1,0 +1,27 @@
+test/main.writ:3:10: error E0301: unknown event 'Hti'
+        emit Hti(target = t) [amount = 1]
+             ^~~
+test/main.writ:6:26: error E0301: event 'Hit' has no field 'kind' (fields: target, amount)
+        emit Hit(target = t, kind = 2) [amount = 1]
+                             ^~~~
+test/main.writ:9:5: error E0310: this emit does not give field 'amount' of 'Hit'
+        emit Hit(target = t)
+        ^~~~~~~~~~~~~~~~~~~~
+test/main.writ:12:26: error E0309: field 'target' is given twice
+        emit Hit(target = t, target = t) [amount = 1]
+                             ^~~~~~
+test/main.writ:15:23: error E0303: expected an entity, found a number
+        emit Hit(target = 1) [amount = t]
+                          ^
+test/main.writ:15:36: error E0303: expected a number, found an entity
+        emit Hit(target = 1) [amount = t]
+                                       ^
+test/main.writ:18:26: error E0307: 'amount' is adjustable by listeners: give it in brackets, '[amount = ...]'
+        emit Hit(target = t, amount = 1)
+                             ^~~~~~
+test/main.writ:21:14: error E0307: 'amount' is adjustable by listeners: give it in brackets, '[amount = ...]'
+        emit Hit(amount = 1) [target = t]
+                 ^~~~~~
+test/main.writ:21:27: error E0307: 'target' is given in parentheses: only adjustable fields go in brackets
+        emit Hit(amount = 1) [target = t]
+                              ^~~~~~

@@ -1,0 +1,38 @@
+// Every character's action and reaction come back at the start of its turn.
+Action_Economy :: passive {
+    on after Turn_Started when [ev.entity == owner] {
+        set($action, 1)
+        set($reaction, 1)
+    }
+}
+
+// Fire damage at the start of each of the owner's turns, for two turns.
+Burning :: status {
+    duration = 2 per Turn_Ended(owner)
+    cue      = fx.burn
+    tags { state.burning }
+    on after Turn_Started when [ev.entity == owner] {
+        deal_damage(owner, source, 2, damage.fire)
+    }
+}
+
+// Harder to hit until the end of the next round.
+Guarded :: status {
+    duration = 2 per Round_Ended
+    modifiers { defense.flat = 2 }
+}
+
+// Thick hide: one less blunt damage from every blow.
+Thick_Hide :: passive {
+    on before Damaged when [ev.target == owner && ev.kind == damage.blunt] {
+        ev.amount = max(ev.amount - 1, 0)
+    }
+}
+
+// Dodge: when about to be hurt, spend the reaction to take half the damage.
+Dodge :: passive {
+    react before Damaged when [ev.target == owner && ev.amount > 0] {
+        cost { reaction = 1 }
+        ev.amount = floor(ev.amount / 2)
+    }
+}

@@ -1,0 +1,107 @@
+// A blow about to land: listeners may soften it, or cancel it (a roll's invulnerability, a parry).
+Hit :: event(target: Entity, attacker: Entity) [amount, poise_damage]
+
+// Resting at a checkpoint: the game emits it when the player rests; flasks come back.
+Rested :: event(entity: Entity)
+
+hit :: effect(target: Entity, attacker: Entity, amount: Number, poise_damage: Number) {
+    emit Hit(target, attacker) [amount, poise_damage] {
+        modify(target.health, -ev.amount)
+        cue(target, fx.hit, ev.amount)
+        modify(target.poise, -ev.poise_damage)
+        if target.poise == 0 && !has_status(target, Staggered) {
+            apply_status(target, Staggered, attacker)
+            cue(target, fx.stagger)
+        }
+    }
+}
+
+// Bleed builds up with each cut; when the meter fills, it bursts for a share of max health.
+build_bleed :: effect(target: Entity, attacker: Entity, amount: Number) {
+    modify(target.bleed, amount)
+    if target.bleed >= Bleed_Cap {
+        set(target.bleed, 0)
+        cue(target, fx.bleed_burst)
+        hit(target, attacker, floor(target.max_health * 15 / 100), 0)
+    }
+}
+
+// Every action spends stamina, and stops it coming back for a moment.
+exert :: effect(e: Entity) {
+    apply_status(e, Winded, e)
+}
+
+// Stamina comes back quickly (30 a second), but not while winded.
+Stamina_Regen :: passive {
+    every 0.1 of Game_Time when [!has_status(owner, Winded)] {
+        modify($stamina, 3)
+    }
+}
+
+// Poise recovers: 10 a second, not while staggered; a stagger that ends leaves it full.
+Poise_Regen :: passive {
+    every 1 of Game_Time when [!has_status(owner, Staggered)] {
+        modify($poise, 10)
+    }
+    on after Status_Removed when [ev.target == owner && ev.status == Staggered] {
+        set($poise, owner.max_poise)
+    }
+}
+
+// An unfilled bleed meter drains on its own.
+Bleed_Decay :: passive {
+    every 0.5 of Game_Time when [$bleed > 0] {
+        modify($bleed, -5)
+    }
+}
+
+// Just exerted: no stamina regeneration for 0.6 s. Acting again restarts it.
+Winded :: status {
+    duration = 0.6 of Game_Time
+    tags { state.winded }
+}
+
+// Poise broken: open to a riposte, and no poise back until it ends.
+Staggered :: status {
+    duration = 1.5 of Game_Time
+    tags { state.staggered }
+    on before Hit when [ev.target == owner] {
+        ev.amount = ev.amount * 2            // a riposte on a staggered foe hits twice as hard
+    }
+}
+
+// The roll's invulnerability frames: hits in this window do not land.
+Rolling :: status {
+    duration = 0.4 of Game_Time
+    tags { state.invulnerable }
+    on before Hit[-100] when [ev.target == owner] {
+        ev.cancelled = true
+    }
+}
+
+// A parry's window: a hit landing in it is deflected, and staggers the attacker.
+Parrying :: status {
+    duration = 0.25 of Game_Time
+    tags { state.parrying }
+    on before Hit[-50] when [ev.target == owner] {
+        ev.cancelled = true
+        cue(owner, fx.parried)
+        apply_status(ev.attacker, Staggered, owner)
+    }
+}
+
+// Resting at a checkpoint: flasks and health back.
+Rest :: passive {
+    on after Rested when [ev.entity == owner] {
+        set($flasks, 3)
+        set($health, owner.max_health)
+    }
+}
+
+// A healing flask: healing over a second and a half, not all at once (drinking is a commitment).
+Flask_Heal :: status {
+    duration = 1.5 of Game_Time
+    every 0.25 of Game_Time {
+        modify($health, owner.max_health * 7 / 100)
+    }
+}

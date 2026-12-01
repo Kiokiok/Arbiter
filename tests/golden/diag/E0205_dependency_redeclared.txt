@@ -1,0 +1,3 @@
+mod/main.writ:1:1: error E0205: 'Bonus' is declared by module 'base': override it ('override base::Bonus :: ...') or choose another name
+    Bonus :: const 3
+    ^~~~~

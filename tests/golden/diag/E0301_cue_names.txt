@@ -1,0 +1,15 @@
+test/main.writ:4:12: error E0301: unknown cue 'fx.fire.hti'
+        cue(x, fx.fire.hti)
+               ^~~~~~~~~~~
+test/main.writ:5:12: error E0303: expected a cue, found a tag
+        cue(x, state.prone)
+               ^~~~~~~~~~~
+test/main.writ:8:21: error E0307: 'cue' names what the game plays while the status lasts, e.g. 'cue = fx.burning' (see 'fx :: cue { ... }')
+    S :: status { cue = state.prone }
+                        ^~~~~~~~~~~
+test/main.writ:9:15: error E0309: cue 'D.a' is declared twice
+    D :: cue { a, a, b = 1 }
+                  ^
+test/main.writ:9:18: error E0307: a cue lists cue names, e.g. 'fx :: cue { hit, fire { cast, loop } }'
+    D :: cue { a, a, b = 1 }
+                     ^

@@ -1,0 +1,30 @@
+test/main.writ:4:12: error E0303: expected a number, found a bool
+        Hit(t, true)
+               ^~~~
+test/main.writ:7:9: error E0303: expected an entity, found a number
+        Hit(5, 1)
+            ^
+test/main.writ:10:12: error E0303: effects do not return a value: use 'return' alone
+        return 3
+               ^
+test/main.writ:14:9: error E0303: expected a number, found a bool
+        x = true
+            ^~~~
+test/main.writ:18:5: error E0303: '+=' needs a number, 'b' is a bool
+        b += 1
+        ^
+test/main.writ:21:8: error E0303: expected a bool, found a number
+        if 1 { }
+           ^
+test/main.writ:24:12: error E0303: a switch needs a number, bool, tag or a check's outcome, found an entity
+        switch t { case 1: }
+               ^
+test/main.writ:27:21: error E0303: case value is a bool, the switch is on a number
+        switch 2 { case true: }
+                        ^~~~
+test/main.writ:31:12: error E0303: expected a number, found a bool
+        return false
+               ^~~~~
+test/main.writ:34:16: error E0303: expected a tag, found a number
+        add_tag(t, 3)
+                   ^

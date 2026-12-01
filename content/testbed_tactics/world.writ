@@ -1,0 +1,48 @@
+// Squad tactics: two teams take turns; each soldier has two action points; shots hit on a
+// percentage that aim, defense and cover decide.
+Stat :: pipeline {
+    flat: sum
+    result = base + flat
+}
+
+aim        :: attribute { pipeline = Stat, base = 65 }   // percent, before defense and cover
+defense    :: attribute { pipeline = Stat, base = 0 }
+crit       :: attribute { pipeline = Stat, base = 10 }   // percent of hits that are critical
+armor      :: attribute { pipeline = Stat, base = 0, min = 0 }
+max_health :: attribute { pipeline = Stat, base = 6, min = 1 }
+
+health :: resource { max = self.max_health }
+ap     :: resource { max = 2 }                  // action points, back at the team's turn
+
+// Cover between a shooter and its target, which the game reads from its board.
+No_Cover   :: const 0                           // in the open, or flanked
+Half_Cover :: const 20
+Full_Cover :: const 40
+
+team  :: tag { squad, hostiles }
+state :: tag { overwatching, marked }
+fx    :: cue { shot, miss, crit, shred }
+
+// Time: teams take turns; the game emits a team's turn, then that soldier's moves.
+Team_Turn :: event(team: Tag)
+Moved     :: event(unit: Entity)
+
+soldier :: template {
+    tags      { team.squad }
+    statuses  { Action_Points }
+    abilities { Fire, Shred_Shot, Overwatch, Mark }
+}
+
+sharpshooter :: template {
+    tags       { team.squad }
+    attributes { aim = 80, crit = 25 }
+    statuses   { Action_Points }
+    abilities  { Fire, Overwatch }
+}
+
+trooper :: template {
+    tags       { team.hostiles }
+    attributes { aim = 60, armor = 1, max_health = 5 }
+    statuses   { Action_Points }
+    abilities  { Fire, Overwatch }
+}

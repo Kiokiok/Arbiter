@@ -1,0 +1,9 @@
+test/main.writ:1:1: error E0305: const 'Hit' is random (it rolls dice or uses 'range'); use 'formula' for values that change on every use
+    Hit :: const d20 + 5
+    ^~~
+test/main.writ:3:1: error E0305: const 'Uses' is random (it rolls dice or uses 'range'); use 'formula' for values that change on every use
+    Uses :: const Dmg * 2
+    ^~~~
+test/main.writ:4:1: error E0305: const 'Pick' is random (it rolls dice or uses 'range'); use 'formula' for values that change on every use
+    Pick :: const range(1, 6)
+    ^~~~

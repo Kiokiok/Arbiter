@@ -1,0 +1,104 @@
+#0 spawn e1.1 testbed_d20::troll
+#1 status+ e1.1 testbed_d20::Action_Economy stacks 1
+#2 status+ e1.1 testbed_d20::Regeneration stacks 1
+#3 status+ e1.1 testbed_d20::Darkvision stacks 1
+#4 spawn e2.1 testbed_d20::goblin
+#5 status+ e2.1 testbed_d20::Action_Economy stacks 1
+#6 spawn e3.1 testbed_d20::fighter
+#7 status+ e3.1 testbed_d20::Action_Economy stacks 1
+#8 status+ e3.1 testbed_d20::Parry stacks 1
+#9 status+ e1.1 testbed_d20::Burning stacks 1 left 3
+#10 status+ e2.1 testbed_d20::Poisoned stacks 1 left 4
+#11 modifier+ e2.1 testbed_d20::strength.flat -1 (testbed_d20::Poisoned)
+#12 status~ e2.1 testbed_d20::Poisoned stacks 2 left 4
+#13 modifier- e2.1 testbed_d20::strength.flat -1 (testbed_d20::Poisoned)
+#14 modifier+ e2.1 testbed_d20::strength.flat -2 (testbed_d20::Poisoned)
+#15 resource e3.1 testbed_d20::action 1 -> 0
+#16 resource e3.1 testbed_d20::spell_slot[1] 2 -> 1
+#17 ability e3.1 testbed_d20::Shield_Of_Faith -> e2.1
+#18   status+ e3.1 testbed_d20::Concentrating stacks 1
+#19   status+ e2.1 testbed_d20::Shielded_By_Faith stacks 1 left 10
+#20   modifier+ e2.1 testbed_d20::armor.bonus 2 (testbed_d20::Shielded_By_Faith)
+#21 end
+#22 check testbed_d20::Initiative e1.1
+#23   d20 9
+#24   result total = 9
+#25   outcome Rolled
+#26 end
+#27 check testbed_d20::Initiative e2.1
+#28   d20 5
+#29   result total = 7
+#30   outcome Rolled
+#31 end
+#32 check testbed_d20::Initiative e3.1
+#33   d20 12
+#34   result total = 13
+#35   outcome Rolled
+#36 end
+#37 event testbed_d20::Turn_Started (After)
+#38   resource e3.1 testbed_d20::action 0 -> 1
+#39 end
+#40 event testbed_d20::Turn_Started (After)
+#41   resource e1.1 testbed_d20::hp 30 -> 26
+#42 end
+#43 event testbed_d20::Turn_Ended (After)
+#44   resource e1.1 testbed_d20::hp 26 -> 29
+#45 end
+#46 event testbed_d20::Turn_Started (After)
+#47   resource e1.1 testbed_d20::hp 29 -> 27
+#48 end
+#49 event testbed_d20::Turn_Ended (After)
+#50   resource e1.1 testbed_d20::hp 27 -> 30
+#51 end
+#52 event testbed_d20::Turn_Started (After)
+#53   resource e1.1 testbed_d20::hp 30 -> 29
+#54 end
+#55 event testbed_d20::Turn_Ended (After)
+#56   resource e1.1 testbed_d20::hp 29 -> 30
+#57   expired e1.1 testbed_d20::Burning
+#58 end
+#59 event testbed_d20::Round_Ended (After)
+#60   modifier- e2.1 testbed_d20::strength.flat -2 (testbed_d20::Poisoned)
+#61   expired e2.1 testbed_d20::Poisoned
+#62 end
+#63 event testbed_d20::Round_Ended (After)
+#64   modifier- e2.1 testbed_d20::armor.bonus 2 (testbed_d20::Shielded_By_Faith)
+#65   expired e2.1 testbed_d20::Shielded_By_Faith
+#66 end
+#67 spawn e4.1 testbed_bands::scout
+#68 status+ e4.1 testbed_bands::Steady stacks 1
+#69 spawn e5.1 testbed_bands::warden
+#70 status+ e4.1 testbed_bands::Bleeding stacks 1 left 3
+#71 status+ e5.1 testbed_bands::Rattled stacks 1 left 2
+#72 modifier+ e5.1 testbed_bands::edge.harm 1 (testbed_bands::Rattled)
+#73 check testbed_bands::Order e4.1
+#74   range 0
+#75   result total = 20
+#76   outcome Rolled
+#77 end
+#78 check testbed_bands::Order e5.1
+#79   range 6
+#80   result total = 6
+#81   outcome Rolled
+#82 end
+#83 event testbed_bands::Turn_Ended (After)
+#84   resource e4.1 testbed_bands::stress 0 -> 1
+#85 end
+#86 event testbed_bands::Turn_Ended (After)
+#87   resource e4.1 testbed_bands::stress 1 -> 0
+#88   resource e4.1 testbed_bands::stress 0 -> 1
+#89 end
+#90 event testbed_bands::Turn_Started (After)
+#91   modifier- e5.1 testbed_bands::edge.harm 1 (testbed_bands::Rattled)
+#92   expired e5.1 testbed_bands::Rattled
+#93 end
+#94 event testbed_bands::Turn_Ended (After)
+#95   resource e4.1 testbed_bands::stress 1 -> 0
+#96   resource e4.1 testbed_bands::stress 0 -> 1
+#97 end
+#98 event testbed_bands::Round_Ended (After)
+#99   expired e4.1 testbed_bands::Bleeding
+#100 end
+#101 event testbed_bands::Turn_Ended (After)
+#102   resource e4.1 testbed_bands::stress 1 -> 0
+#103 end

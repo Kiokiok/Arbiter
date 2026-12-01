@@ -1,0 +1,64 @@
+// Time: the game runs the turns, in the order Order gives, and emits these events.
+Turn_Started :: event(entity: Entity)
+Turn_Ended   :: event(entity: Entity)
+Round_Ended  :: event()
+
+// Initiative: edge first, then a random tie-breaker.
+Order :: check<hero>() -> (total) {
+    total := hero.edge * 10 + range(0, 9)
+    #Rolled
+}
+
+// Rattled heroes lose edge for two turns, counted at the start of their turns.
+Rattled :: status {
+    duration = 2 per Turn_Started(owner)
+    modifiers { edge.harm = 1 }
+}
+
+// Bleeding adds harm at the end of every turn; more bleeding makes it last longer.
+Bleeding :: status {
+    duration = 3 per Round_Ended
+    stacking = .Extend
+    on after Turn_Ended when [ev.entity == owner] {
+        take_harm(owner, 1)
+    }
+}
+
+// A veteran shrugs off the first point of any serious harm...
+Iron_Will :: passive {
+    on before Harmed when [ev.hero == owner && ev.harm >= 2] {
+        ev.harm -= 1
+    }
+}
+
+// ...and turns the harm that lands into momentum.
+Vengeful :: passive {
+    on after Harmed when [ev.hero == owner] {
+        modify($momentum, 1)
+    }
+}
+
+// Brace for it: spend a momentum to take 2 less harm, if the hero wants to (a reaction).
+Brace :: passive {
+    react before Harmed when [ev.hero == owner && ev.harm > 0] {
+        cost { momentum = 1 }
+        ev.harm = max(ev.harm - 2, 0)
+    }
+}
+
+// Push your luck: spend 2 momentum to turn a weak hit into a strong one.
+Daring :: passive {
+    on decided Move when [ev.hero == owner && ev.outcome == #Weak && $momentum >= 2] {
+        modify($momentum, -2)
+        ev.outcome = #Strong
+    }
+}
+
+// Stress decays: a steady hero sheds one stress at the end of each turn.
+Steady :: passive {
+    on after Turn_Ended when [ev.entity == owner] {
+        if $stress > 0 {
+            modify($stress, -1)
+        }
+    }
+}

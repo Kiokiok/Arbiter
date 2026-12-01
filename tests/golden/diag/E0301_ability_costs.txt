@@ -1,0 +1,12 @@
+test/main.writ:6:12: error E0301: unknown resource 'mana'
+        cost { mana = 1, slot = 1, hp[1] = 1, slot[4] = 1 }
+               ^~~~
+test/main.writ:6:22: error E0307: 'slot' is a family: pick a member, e.g. 'slot[1] = 1'
+        cost { mana = 1, slot = 1, hp[1] = 1, slot[4] = 1 }
+                         ^~~~
+test/main.writ:6:32: error E0307: 'hp' is not a resource family
+        cost { mana = 1, slot = 1, hp[1] = 1, slot[4] = 1 }
+                                   ^~
+test/main.writ:6:48: error E0307: 'slot' has members 1 to 3
+        cost { mana = 1, slot = 1, hp[1] = 1, slot[4] = 1 }
+                                                   ^

@@ -1,0 +1,6 @@
+test/main.writ:1:48: error E0309: 'duration' is set twice
+    A :: status { duration = 1 per Status_Applied, duration = 2 per Status_Applied }
+                                                   ^~~~~~~~
+test/main.writ:3:45: error E0309: 'when' is given twice
+        on before Status_Applied[1] when [true] when [false] {
+                                                ^~~~

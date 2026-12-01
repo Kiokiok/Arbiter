@@ -1,0 +1,9 @@
+test/main.writ:1:13: error E0101: a check names who is involved first: 'Attack_Roll :: check<attacker, defender?>(bonus) [advantage]'
+    Old :: check(vs: Number) {
+                ^
+test/main.writ:4:19: error E0101: expected '{', found 'in'
+    Older :: check<x> in (dc) {
+                      ^~
+test/main.writ:9:10: error E0101: a check is called with its participants: 'Roll<caster, target>(...)'
+        c := check Roll(10) by a
+             ^~~~~

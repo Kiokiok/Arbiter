@@ -1,0 +1,27 @@
+test/main.writ:8:10: error E0311: checks run in effects, abilities' resolve and listeners (they change the world and run listeners)
+        c := Roll<self>(10)
+             ^~~~~~~~~~~~~~
+test/main.writ:13:9: error E0311: 'retry' is only available in a check's decided-listener ('on decided Check')
+            retry()
+            ^~~~~~~
+test/main.writ:17:5: error E0307: only checks have a 'decided' phase (use before or after)
+        on decided Hit_Me {
+        ^~~~~~~~~~~~~~~~~
+test/main.writ:22:9: error E0315: 'ev.total' cannot be assigned: listeners change a check's adjustable values (and, when decided, its outcome), not its given values or results
+            ev.total = 3
+            ^~~~~~~~
+test/main.writ:23:9: error E0315: 'ev.dc' cannot be assigned: listeners change a check's adjustable values (and, when decided, its outcome), not its given values or results
+            ev.dc = 1
+            ^~~~~
+test/main.writ:28:9: error E0315: 'ev.bonus' cannot be assigned: after-listeners only react: the check is decided
+            ev.bonus += 1
+            ^~~~~~~~
+test/main.writ:29:9: error E0315: 'ev.outcome' cannot be assigned: after-listeners only react: the check is decided
+            ev.outcome = #Hit
+            ^~~~~~~~~~
+test/main.writ:34:5: error E0307: the outcome lines end a check: statements come before them
+        return
+        ^~~~~~
+test/main.writ:37:10: error E0307: 'Roll' is a check: run it with 'Roll<actor>(...)'
+        emit Roll(a, a, 10, 0, 0, #Hit)
+             ^~~~

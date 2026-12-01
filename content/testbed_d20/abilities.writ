@@ -1,0 +1,191 @@
+// Abilities: a cost, a target, then what happens (resolve). Attacks go through Attack_Roll.
+
+// A melee weapon attack. A critical hit doubles the damage dice.
+Attack :: ability {
+    cost    { action = 1 }
+    target  = single(range = 2)
+    filter  = target != caster && target.hp > 0
+    resolve {
+        Attack_Roll<caster, target>(Attack_Bonus) {
+        #Crit:
+            deal_damage(target, caster, roll(2d8) + Strength_Bonus)
+        #Hit:
+            deal_damage(target, caster, roll(1d8) + Strength_Bonus)
+        }
+    }
+}
+
+// A spell attack on one creature within 18 meters, in sight. A critical hit also sets it on fire.
+Fire_Bolt :: ability {
+    cost    { action = 1 }
+    tags    { spell.evocation }
+    ai      { role = ai_role.damage, threat = 2 }
+    target  = single(range = 18)
+    filter  = target != caster && target.hp > 0
+    resolve {
+        tier := floor($level / 5)
+        Attack_Roll<caster, target>(Proficiency + tier) {
+        #Crit:
+            deal_typed_damage(target, caster, roll(2d10) + tier, damage.fire)
+            apply_status(target, Burning, caster)
+            cue(target, fx.fire.hit)
+        #Hit:
+            deal_typed_damage(target, caster, roll(1d10) + tier, damage.fire)
+            cue(target, fx.fire.hit)
+        }
+    }
+}
+
+// Several quick strikes for a bonus action; each lands on its own (and is reduced separately).
+Flurry_Of_Blows :: ability(hits: Number) {
+    cost    { bonus_action = 1 }
+    target  = single(range = 2)
+    filter  = target != caster
+    resolve {
+        for i in 1 ..= hits {
+            deal_damage(target, caster, 2 + i)
+        }
+    }
+}
+
+// Up to three creatures, one dart each: never misses. An action and a level 1 spell slot.
+Magic_Missile :: ability {
+    cost    { action = 1, spell_slot[1] = 1 }
+    tags    { spell.evocation }
+    level   = 1
+    target  = multi(count = 3, range = 36)
+    filter  = target != caster
+    resolve {
+        for t in targets {
+            deal_typed_damage(t, caster, roll(1d4) + 1, damage.force)
+            cue(t, fx.missile)
+        }
+    }
+}
+
+// Everyone in a 5 meter cone in front of the caster (the game decides who is inside).
+Burning_Hands :: ability {
+    cost    { action = 1, spell_slot[1] = 1 }
+    tags    { spell.evocation }
+    level   = 1
+    target  = Cone(length = 5, angle = 90)
+    filter  = target != caster
+    resolve {
+        for t in targets {
+            deal_typed_damage(t, caster, roll(3d6), damage.fire)
+        }
+    }
+}
+
+// 5e's Fireball: everyone within 6 meters of a place up to 45 meters away, the caster included
+// if it stands there. The fire is rolled once (8d6); each creature makes a Dexterity save for
+// half. Walls shelter: whoever is out of sight of the blast's center is not hit (cover).
+Fireball :: ability {
+    cost    { action = 1, spell_slot[3] = 1 }
+    tags    { spell.evocation }
+    ai      { role = ai_role.damage, threat = 3 }
+    level   = 3
+    target  = Sphere(radius = 6, range = 45, cover = true)
+    resolve {
+        burn := roll(8d6)
+        for t in targets {
+            Saving_Throw<t>(Spell_Save_DC) {
+            #Success:
+                deal_typed_damage(t, caster, floor(burn / 2), damage.fire)
+            #Failure:
+                deal_typed_damage(t, caster, burn, damage.fire)
+            }
+            cue(t, fx.fire.hit)
+        }
+    }
+}
+
+// +2 armor on one creature, for as long as the caster concentrates (starting a new
+// concentration ends the old one, and its shield with it).
+Shield_Of_Faith :: ability {
+    cost    { action = 1, spell_slot[1] = 1 }
+    tags    { spell.abjuration }
+    level   = 1
+    target  = single(range = 18)
+    resolve {
+        apply_status(caster, Concentrating, caster)
+        apply_status(target, Shielded_By_Faith, caster)
+    }
+}
+
+// A bonus action: heal yourself, only when hurt.
+Second_Wind :: ability {
+    cost     { bonus_action = 1 }
+    ai       { role = ai_role.heal }
+    target   = self
+    requires = $hp < $max_hp
+    resolve {
+        heal(caster, roll(1d10) + $level)
+    }
+}
+
+// A level 6 spell: Counterspell needs an ability check to stop it.
+Disintegrate :: ability {
+    cost    { action = 1, spell_slot[6] = 1 }
+    tags    { spell.evocation }
+    level   = 6
+    target  = single(range = 18)
+    filter  = target != caster
+    resolve {
+        deal_typed_damage(target, caster, roll(10d6) + 40, damage.force)
+    }
+}
+
+// Haste's extra move: only while hasted (the status grants it). Movement is the game's.
+Dash :: ability {
+    cost   { bonus_action = 1 }
+    target = self
+    resolve {
+        cue(caster, fx.missile)
+    }
+}
+
+// Hellish Rebuke's strike: fire at whoever hurt the warlock. Only used by the reaction.
+Rebuke_Strike :: ability {
+    tags   { spell.evocation }
+    level  = 1
+    target = single(range = 18)
+    resolve {
+        deal_typed_damage(target, caster, roll(2d10), damage.fire)
+    }
+}
+
+// 5e's Counterspell: a reaction to a spell cast by a creature it can see within 18 meters,
+// whatever the spell targets. The caster keeps paying for the spell. Spells above level 3 need
+// an ability check (DC 10 + the spell's level); the slot is spent either way.
+Counterspell :: passive {
+    react before Ability_Used when [ev.caster != owner && has_tag(ev.ability, spell) &&
+                                    distance(owner, ev.caster) <= 18 && sees(owner, ev.caster)] {
+        cost { reaction = 1, spell_slot[3] = 1 }
+        if ev.level > 3 {
+            Ability_Check<owner>(10 + ev.level) {
+            #Failure:
+                return
+            }
+        }
+        ev.cancelled = true
+    }
+}
+
+// 5e's Shield: when an attack would hit, +5 armor against it. The roll is replayed on the same
+// dice, so the attack may miss after all.
+Shield :: passive {
+    react decided Attack_Roll when [ev.defender == owner && ev.outcome == #Hit] {
+        cost { reaction = 1, spell_slot[1] = 1 }
+        ev.armor_bonus += 5
+    }
+}
+
+// Hellish Rebuke: when someone uses an ability on the warlock, fire back at them. A reaction
+// that uses an ability (which can itself be counterspelled: a reaction to a reaction).
+Hellish_Rebuke :: passive {
+    react after Ability_Used when [ev.target == owner && ev.caster != owner] {
+        cost { reaction = 1, spell_slot[1] = 1 }
+        Rebuke_Strike<owner, ev.caster>()
+    }
+}

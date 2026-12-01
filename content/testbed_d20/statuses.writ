@@ -1,0 +1,167 @@
+// Time. The game runs the turns: it rolls Initiative for each creature, sets the order from it,
+// and emits these events (see the integration guide's turn loop). Out of combat, it advances
+// Game_Time in seconds.
+Turn_Started :: event(entity: Entity)
+Turn_Ended   :: event(entity: Entity)
+Round_Ended  :: event()
+Game_Time    :: clock
+
+// Initiative: a d20 plus dexterity (the game breaks ties, e.g. by spawn order).
+Initiative :: check<creature>() -> (total) {
+    total := d20 + creature.dex_mod
+    #Rolled
+}
+
+// Fire damage at the start of each of the owner's turns, for 3 turns. Re-applying restarts it.
+Burning :: status {
+    duration = 3 per Turn_Ended(owner)
+    cue      = fx.fire.loop              // flames while it lasts
+    tags { state.burning }
+    ai   { harmful = 1, damage_per_turn = 4.5 }
+    on after Turn_Started when [ev.entity == owner] {
+        deal_typed_damage(owner, source, roll(1d4) + 2, damage.fire)   // the burner
+    }
+}
+
+// Out of combat, in real time: smouldering embers burn for 6 seconds, 1d4 fire each second.
+Smouldering :: status {
+    duration = 6 of Game_Time
+    tags { state.burning }
+    every 1 of Game_Time {
+        deal_typed_damage(owner, source, roll(1d4), damage.fire)
+    }
+}
+
+// Stacks up to 3 times; each stack is -1 strength.
+Poisoned :: status {
+    duration   = 4 per Round_Ended
+    stacking   = .Stack
+    max_stacks = 3
+    tags      { state.poisoned }
+    modifiers { strength.flat = -1 * stacks }
+}
+
+// Concentration: casting another concentration spell (Replace) ends the previous one, and
+// everything linked to it. Damage breaks it: always at 0 hp, otherwise on a failed save against
+// max(10, half the damage). (The save becomes a `check` in P5.)
+Concentrating :: status {
+    stacking = .Replace
+    tags { state.concentrating }
+    on after Damaged when [ev.target == owner && ev.amount > 0] {
+        if $hp == 0 || roll(d20) + $con_mod < max(10, floor(ev.amount / 2)) {
+            end_self()
+        }
+    }
+}
+
+// Halves fire damage, rounding down. Priority [-10]: before other damage reductions.
+Fire_Resistance :: passive {
+    on before Damaged[-10] when [ev.target == owner && ev.kind == damage.fire] {
+        ev.amount = floor(ev.amount / 2)
+    }
+}
+
+// Needs its caster to be concentrating, and ends when the caster's concentration does.
+Shielded_By_Faith :: status {
+    duration  = 10 per Round_Ended
+    cue       = fx.shield
+    ends_with = source.Concentrating
+    modifiers { armor.bonus = 2 }
+    ai        { helpful = 1, value = 3 }
+}
+
+// The strongest haste wins: a weaker caster cannot overwrite a stronger one.
+Haste :: status {
+    duration = 3 per Turn_Ended(owner)
+    stacking  = .Replace_If_Stronger
+    instances = .Shared             // the strongest caster wins, whoever it is
+    power    = source.level
+    abilities { Dash }
+    live_modifiers { speed.percent = $level * 10 }
+}
+
+Regeneration :: passive {
+    on after Turn_Ended when [ev.entity == owner] {
+        heal(owner, 3)
+    }
+}
+
+// The action economy: one action, one bonus action and one reaction, all back at the start of
+// each of the owner's turns. Every creature has it (see the templates).
+Action_Economy :: passive {
+    on after Turn_Started when [ev.entity == owner] {
+        set($action, 1)
+        set($bonus_action, 1)
+        set($reaction, 1)
+    }
+}
+
+// Spends the reaction to turn aside up to 3 physical damage. Priority [-20]: before resistances.
+Parry :: passive {
+    on before Damaged[-20] when [ev.target == owner && ev.kind == damage.physical && $reaction > 0] {
+        modify($reaction, -1)
+        ev.amount = max(ev.amount - 3, 0)
+    }
+}
+
+// Physical damage to its owner pricks the attacker back for 2 piercing damage. Piercing is not
+// `physical`, so two thorny creatures do not prick each other forever.
+Thorns :: passive {
+    on after Damaged when [ev.target == owner && ev.kind == damage.physical && ev.attacker != owner] {
+        deal_typed_damage(ev.attacker, owner, 2, damage.piercing)
+    }
+}
+
+Darkvision :: passive {
+    tags { senses.darkvision }
+}
+
+
+// One instance per caster: two clerics' blessings both apply.
+Bless :: status {
+    duration = 3 per Round_Ended
+    modifiers { strength.flat = 1 }
+    on before Attack_Roll when [ev.attacker == owner] {
+        ev.bonus += roll(1d4)
+    }
+}
+
+// Attacking with an ally beside the target: advantage.
+Flanking :: status {
+    duration = 1 per Turn_Ended(owner)
+    on before Attack_Roll when [ev.attacker == owner] {
+        ev.advantage += 1
+    }
+}
+
+// Attacking blind: disadvantage.
+Blinded :: status {
+    duration = 1 per Turn_Ended(owner)
+    on before Attack_Roll when [ev.attacker == owner] {
+        ev.disadvantage += 1
+    }
+}
+
+// After seeing a miss, add 1d6 to the roll (the d20 stays what it was). Used up when it helps.
+Bardic_Inspiration :: status {
+    duration = 10 per Round_Ended
+    on decided Attack_Roll when [ev.attacker == owner && ev.outcome == #Miss] {
+        ev.bonus += roll(1d6)
+        end_self()
+    }
+}
+
+// Spend a luck point to roll a miss again.
+Lucky :: passive {
+    on decided Attack_Roll when [ev.attacker == owner && ev.outcome == #Miss && $luck > 0] {
+        modify($luck, -1)
+        retry()
+    }
+}
+
+// Any hit on a prone target is a critical hit.
+Brutal_Strikes :: passive {
+    on decided Attack_Roll when [ev.attacker == owner && ev.outcome == #Hit && has_tag(ev.defender, state.prone)] {
+        ev.outcome = #Crit
+    }
+}

@@ -1,0 +1,9 @@
+test/main.writ:1:12: error E0004: dice must have 1 to 1000 dice of 1 to 1000000 sides
+    A :: const 0d6
+               ^~~
+test/main.writ:2:12: error E0004: dice must have 1 to 1000 dice of 1 to 1000000 sides
+    B :: const d0
+               ^~
+test/main.writ:3:12: error E0004: dice must have 1 to 1000 dice of 1 to 1000000 sides
+    C :: const 2000d6
+               ^~~~~~

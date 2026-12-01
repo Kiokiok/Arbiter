@@ -1,0 +1,21 @@
+test/main.writ:7:14: error E0307: 'set_base' changes an attribute's base; for a resource use 'set'
+        set_base(t.hp, 1)
+                 ^~~~
+test/main.writ:10:9: error E0307: 'set' changes a resource; for an attribute use 'set_base'
+        set(t.str, 1)
+            ^~~~~
+test/main.writ:13:12: error E0307: 'mod' is derived: it has no base to change
+        modify(t.mod, 1)
+               ^~~~~
+test/main.writ:16:12: error E0307: 'slot' is a family: pick a member with an index, e.g. 'slot[1]'
+        modify(t.slot, 1)
+               ^~~~~~
+test/main.writ:19:19: error E0307: 'slot' has members 1 to 3
+        modify(t.slot[4], 1)
+                      ^
+test/main.writ:22:19: error E0307: a family index must be a fixed number, not a variable
+        modify(t.slot[n], 1)
+                      ^
+test/main.writ:25:12: error E0307: 'modify' needs an attribute or resource of an entity, e.g. 'target.hp'
+        modify(5, 1)
+               ^

@@ -1,0 +1,9 @@
+test/main.writ:5:1: error E0310: ability 'A' needs a target: 'target = self', 'single(range = 18)', ...
+    A :: ability {
+    ^
+test/main.writ:5:1: error E0310: ability 'A' needs 'resolve { ... }': what happens when it is used
+    A :: ability {
+    ^
+test/main.writ:11:14: error E0310: 'Cone' needs 'angle = ...'
+        target = Cone(length = 5)
+                 ^~~~~~~~~~~~~~~~

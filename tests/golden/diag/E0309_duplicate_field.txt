@@ -1,0 +1,21 @@
+test/main.writ:1:31: error E0309: bucket 'flat' is declared twice
+    Stat :: pipeline { flat: sum, flat: max, result = base, result = 1 }
+                                  ^~~~
+test/main.writ:1:57: error E0309: 'result' is set twice
+    Stat :: pipeline { flat: sum, flat: max, result = base, result = 1 }
+                                                            ^~~~~~
+test/main.writ:2:45: error E0309: 'base' is set twice
+    a :: attribute { pipeline = Stat, base = 1, base = 2 }
+                                                ^~~~
+test/main.writ:3:23: error E0309: tag 'damage.fire' is declared twice
+    damage :: tag { fire, fire }
+                          ^~~~
+test/main.writ:4:37: error E0309: tag 'damage.fire' is listed twice
+    t :: template { tags { damage.fire, damage.fire }, attributes { a = 1, a = 2 }, tags { } }
+                                        ^~~~~~~~~~~
+test/main.writ:4:72: error E0309: attribute 'a' is set twice
+    t :: template { tags { damage.fire, damage.fire }, attributes { a = 1, a = 2 }, tags { } }
+                                                                           ^
+test/main.writ:4:81: error E0309: section 'tags' appears twice
+    t :: template { tags { damage.fire, damage.fire }, attributes { a = 1, a = 2 }, tags { } }
+                                                                                    ^~~~

@@ -1,0 +1,9 @@
+test/main.writ:12:5: error E0304: 'Me' targets its caster: 'Me<caster>(...)'
+        Me<a, a>()
+        ^~~~~~~~~~
+test/main.writ:13:5: error E0304: 'You' needs a target too: 'You<caster, target>(...)'
+        You<a>(1)
+        ^~~~~~~~~
+test/main.writ:14:5: error E0304: 'You' takes 1 argument, found 0
+        You<a, a>()
+        ^~~~~~~~~~~

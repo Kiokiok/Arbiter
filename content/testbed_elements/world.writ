@@ -1,0 +1,33 @@
+// Elemental reactions, in real time: hits leave an element on their target as an aura, and a
+// second element meeting that aura reacts with it. Each aura is a status whose listeners say
+// what it does with each other element, so reactions combine without any central table.
+Game_Time :: clock
+
+Stat :: pipeline {
+    flat: sum
+    result = base + flat
+}
+
+max_health :: attribute { pipeline = Stat, base = 200, min = 1 }
+health     :: resource { max = self.max_health }
+
+// The elements a hit can carry; `physical` leaves no aura.
+elem  :: tag { ember, tide, rime, surge, physical }
+aura  :: tag { ember, tide, rime, surge }
+state :: tag { frozen, brittle }
+fx    :: cue { hit, scald, freeze, shatter, overcharge, brittle }
+
+// How long an element lingers on its target.
+Aura_Time :: const 8
+
+// What the damaging reactions add.
+Overcharge_Damage :: const 40
+Shatter_Damage    :: const 60
+
+adept :: template {
+    abilities { Ember_Bolt, Tide_Wave, Rime_Shard, Surge_Arc, Hammer }
+}
+
+target_dummy :: template {
+    attributes { max_health = 1000 }
+}

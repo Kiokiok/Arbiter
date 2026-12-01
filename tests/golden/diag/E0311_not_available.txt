@@ -1,0 +1,21 @@
+test/main.writ:3:14: error E0311: 'self' is only available in attribute and resource expressions
+    F :: formula self.strength
+                 ^~~~
+test/main.writ:4:14: error E0311: 'strength' is an attribute and belongs to an entity: it cannot be read here
+    G :: formula strength + 1
+                 ^~~~~~~~
+test/main.writ:5:48: error E0311: 'strength' is an attribute: read it as 'self.strength'
+    half :: attribute { pipeline = Stat, derived = strength / 2 }
+                                                   ^~~~~~~~
+test/main.writ:6:26: error E0311: 'self' is only available in attribute and resource expressions
+    P :: pipeline { result = self.strength }
+                             ^~~~
+test/main.writ:7:14: error E0311: 'has' is only available in a pipeline's result
+    H :: formula has(x)
+                 ^~~~~~
+test/main.writ:9:41: error E0311: resource 'hp' cannot be read here: attribute and resource expressions only read attributes
+    x :: attribute { pipeline = Stat, max = self.hp }
+                                            ^~~~~~~
+test/main.writ:10:23: error E0311: 'index' is only available in the max of a resource family, e.g. 'slot :: resource[1..9] { max = index }'
+    r :: resource { max = index }
+                          ^~~~~

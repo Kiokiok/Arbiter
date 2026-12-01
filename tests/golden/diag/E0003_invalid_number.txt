@@ -1,0 +1,12 @@
+test/main.writ:1:12: error E0003: invalid number literal '5x'
+    A :: const 5x
+               ^~
+test/main.writ:2:12: error E0003: number literal '1234567890123456789' has too many digits (at most 18)
+    B :: const 1234567890123456789
+               ^~~~~~~~~~~~~~~~~~~
+test/main.writ:3:12: error E0003: invalid number literal '1.5d6'
+    C :: const 1.5d6
+               ^~~~~
+test/main.writ:4:12: error E0003: number literal '999999999999999' is too large
+    D :: const 999999999999999
+               ^~~~~~~~~~~~~~~

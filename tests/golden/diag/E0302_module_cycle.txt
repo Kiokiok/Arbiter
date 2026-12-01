@@ -1,0 +1,3 @@
+y/module.writ:2:9: error E0302: module 'x' depends on itself (through its dependencies)
+    depends x
+            ^

@@ -1,0 +1,27 @@
+test/main.writ:8:14: error E0307: a target is self, single(range = r), multi(count = n, range = r), place(range = r) or an area the content declares (e.g. 'Cone :: area(length, angle)', then 'target = Cone(length = 6, angle = 60)')
+        target = everyone
+                 ^~~~~~~~
+test/main.writ:13:21: error E0307: name the value, e.g. 'range = ...'
+        target = single(18)
+                        ^~
+test/main.writ:23:14: error E0307: 'count' is a whole number from 1 to 64
+        target = multi(count = 0)
+                 ^~~~~~~~~~~~~~~~
+test/main.writ:28:29: error E0307: 'range' cannot be negative
+        target = single(range = -2)
+                                ^~
+test/main.writ:33:31: error E0307: 'measure' is a tag, e.g. 'measure = measure.walk'
+        target = single(measure = 3)
+                                  ^
+test/main.writ:38:29: error E0307: 'sight' is true, false or a tag, e.g. 'sight = vision.effect'
+        target = single(sight = 2)
+                                ^
+test/main.writ:43:51: error E0307: 'cover' is true or false
+        target = Cone(length = 5, angle = 90, cover = 1)
+                                                      ^
+test/main.writ:48:14: error E0310: 'Cone' needs 'length = ...'
+        target = Cone
+                 ^~~~
+test/main.writ:48:14: error E0310: 'Cone' needs 'angle = ...'
+        target = Cone
+                 ^~~~

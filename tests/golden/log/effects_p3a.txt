@@ -1,0 +1,80 @@
+#0 spawn e1.1 testbed_d20::fighter
+#1 status+ e1.1 testbed_d20::Action_Economy stacks 1
+#2 status+ e1.1 testbed_d20::Parry stacks 1
+#3 spawn e2.1 testbed_d20::goblin
+#4 status+ e2.1 testbed_d20::Action_Economy stacks 1
+#5 resource e1.1 testbed_d20::action 1 -> 0
+#6 ability e1.1 testbed_d20::Attack -> e2.1
+#7   check testbed_d20::Attack_Roll e1.1 vs e2.1
+#8     d20 2
+#9     result natural = 2
+#10     result total = 7
+#11     result margin = -5
+#12     outcome Miss
+#13   end
+#14 end
+#15 resource e1.1 testbed_d20::action 0 -> 1
+#16 resource e1.1 testbed_d20::action 1 -> 0
+#17 ability e1.1 testbed_d20::Attack -> e2.1
+#18   check testbed_d20::Attack_Roll e1.1 vs e2.1
+#19     d20 16
+#20     result natural = 16
+#21     result total = 21
+#22     result margin = 9
+#23     outcome Hit
+#24   end
+#25   resource e2.1 testbed_d20::hp 7 -> 5
+#26 end
+#27 resource e1.1 testbed_d20::action 0 -> 1
+#28 resource e1.1 testbed_d20::action 1 -> 0
+#29 ability e1.1 testbed_d20::Attack -> e2.1
+#30   check testbed_d20::Attack_Roll e1.1 vs e2.1
+#31     d20 4
+#32     result natural = 4
+#33     result total = 9
+#34     result margin = -3
+#35     outcome Miss
+#36   end
+#37 end
+#38 resource e1.1 testbed_d20::hp 28 -> 20
+#39 resource e1.1 testbed_d20::bonus_action 1 -> 0
+#40 ability e1.1 testbed_d20::Second_Wind -> e1.1
+#41   resource e1.1 testbed_d20::hp 20 -> 28
+#42 end
+#43 spawn e3.1 testbed_bands::scout
+#44 status+ e3.1 testbed_bands::Steady stacks 1
+#45 check testbed_bands::Move e3.1
+#46   d6 2
+#47   d6 3
+#48   result r = 7
+#49   outcome Weak
+#50 end
+#51 resource e3.1 testbed_bands::momentum 2 -> 3
+#52 resource e3.1 testbed_bands::stress 0 -> 1
+#53 check testbed_bands::Move e3.1
+#54   d6 2
+#55   d6 4
+#56   result r = 8
+#57   outcome Weak
+#58 end
+#59 resource e3.1 testbed_bands::momentum 3 -> 4
+#60 resource e3.1 testbed_bands::stress 1 -> 2
+#61 check testbed_bands::Move e3.1
+#62   d6 1
+#63   d6 5
+#64   result r = 8
+#65   outcome Weak
+#66 end
+#67 resource e3.1 testbed_bands::momentum 4 -> 5
+#68 resource e3.1 testbed_bands::stress 2 -> 3
+#69 check testbed_bands::Move e3.1
+#70   d6 6
+#71   d6 6
+#72   result r = 14
+#73   outcome Strong
+#74 end
+#75 resource e3.1 testbed_bands::momentum 5 -> 7
+#76 resource e3.1 testbed_bands::momentum 7 -> 6
+#77 resource e3.1 testbed_bands::stress 3 -> 2
+#78 resource e3.1 testbed_bands::momentum 6 -> 5
+#79 resource e3.1 testbed_bands::stress 2 -> 1

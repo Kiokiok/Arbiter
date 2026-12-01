@@ -1,0 +1,3 @@
+test/main.writ:3:45: error E0312: a live modifier must not be random: it is recomputed whenever it is read
+    A :: status { live_modifiers { armor.flat = roll(1d4) } }
+                                                ^~~~~~~~~

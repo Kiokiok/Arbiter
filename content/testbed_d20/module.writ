@@ -1,0 +1,4 @@
+module testbed_d20
+
+// A d20-style rule set: attack rolls against armor, advantage, criticals.
+// Phase P1 only has consts and formulas; later phases add attributes, statuses and checks.

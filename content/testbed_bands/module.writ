@@ -1,0 +1,4 @@
+module testbed_bands
+
+// A 2d6 "outcome band" rule set with stress instead of hit points, to prove the kernel has no
+// built-in d20 assumptions. Phase P1 only has consts and formulas.

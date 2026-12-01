@@ -1,0 +1,15 @@
+test/main.writ:1:46: error E0308: unknown pipeline field 'extra' (a pipeline has buckets 'name: kind' and one 'result = ...')
+    Stat :: pipeline { flat: sum, result = base, extra = 1 }
+                                                 ^~~~~
+test/main.writ:2:35: error E0308: unknown attribute field 'maximum' (fields: pipeline, base, derived, min, max, precision, rounding)
+    a :: attribute { pipeline = Stat, maximum = 3 }
+                                      ^~~~~~~
+test/main.writ:3:35: error E0308: unknown attribute field 'colour' (fields: pipeline, base, derived, min, max, precision, rounding)
+    b :: attribute { pipeline = Stat, colour = 3 }
+                                      ^~~~~~
+test/main.writ:4:26: error E0308: unknown resource field 'regen' (fields: max, min)
+    r :: resource { max = 1, regen = 2 }
+                             ^~~~~
+test/main.writ:5:17: error E0308: unknown template section 'stats' (expected tags { ... }, attributes { ... }, resources { ... }, statuses { ... } or abilities { ... })
+    t :: template { stats { } }
+                    ^~~~~

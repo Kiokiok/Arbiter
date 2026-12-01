@@ -1,0 +1,39 @@
+// Tuning values of Skirmish.
+Base_Defense :: const 10
+Hit_Bonus    :: const 2
+
+// Presentation cues for the game: effects, sounds, numbers on screen.
+fx :: cue { hit, burn }
+
+// Damage about to land. Fields in (...) are fixed; fields in [...] may be changed by listeners.
+Damaged :: event(target: Entity, attacker: Entity, kind: Tag) [amount]
+
+deal_damage :: effect(target: Entity, attacker: Entity, amount: Number, kind: Tag) {
+    emit Damaged(target, attacker, kind) [amount] {
+        modify(target.health, -ev.amount)
+        cue(target, fx.hit, ev.amount)
+        if target.health == 0 && !has_tag(target, state.down) {
+            add_tag(target, state.down)
+        }
+    }
+}
+
+// A d20 against the defender's defense. Advantage rolls twice and keeps the best.
+Attack :: check<attacker, defender>(bonus) [advantage] -> (natural, total) {
+    natural := advantage > 0 ? max(d20, d20) : d20
+    total   := natural + bonus
+    #Critical [natural == 20]
+    #Hit      [total >= defender.defense]
+    #Miss
+}
+
+// Time: the game runs the turns and tells the rules when they start and end.
+Turn_Started :: event(entity: Entity)
+Turn_Ended   :: event(entity: Entity)
+Round_Ended  :: event()
+
+// A d20 plus half the agility, rolled by the game when combat starts to order the turns.
+Initiative :: check<character>() -> (total) {
+    total := d20 + character.agility / 2
+    #Rolled
+}

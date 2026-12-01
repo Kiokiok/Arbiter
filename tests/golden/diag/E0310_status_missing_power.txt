@@ -1,0 +1,3 @@
+test/main.writ:1:1: error E0310: status 'A' uses .Replace_If_Stronger: add 'power = ...' to compare instances
+    A :: status { stacking = .Replace_If_Stronger }
+    ^

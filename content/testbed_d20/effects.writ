@@ -1,0 +1,30 @@
+// Damage, after armor's flat reduction. Before-listeners may change the amount (resistances)
+// or cancel it; after-listeners see the damage that landed (concentration) and who dealt it
+// (`attacker`: zero for damage with no one behind it).
+Damaged :: event(target: Entity, attacker: Entity, kind: Tag) [amount]
+
+deal_typed_damage :: effect(target: Entity, attacker: Entity, amount: Number, kind: Tag) {
+    if amount <= 0 {
+        return
+    }
+    emit Damaged(target, attacker, kind) [max(amount - target.armor / 5, 1)] {
+        modify(target.hp, -ev.amount)
+        cue(target, fx.damage, ev.amount)     // damage numbers: the amount that landed
+        if target.hp == 0 && !has_tag(target, state.prone) {
+            add_tag(target, state.prone)
+        }
+    }
+}
+
+// Physical damage; at 0 hp the target falls prone.
+deal_damage :: effect(target: Entity, attacker: Entity, amount: Number) {
+    deal_typed_damage(target, attacker, amount, damage.physical)
+}
+
+heal :: effect(target: Entity, amount: Number) {
+    modify(target.hp, amount)
+    cue(target, fx.heal, amount)
+    if target.hp > 0 && has_tag(target, state.prone) {
+        remove_tag(target, state.prone)
+    }
+}

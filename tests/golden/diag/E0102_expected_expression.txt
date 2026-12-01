@@ -1,0 +1,9 @@
+test/main.writ:1:15: error E0102: expected an expression after '+'
+    A :: const 1 +
+                  ^
+test/main.writ:2:12: error E0102: expected an expression, found '*'
+    B :: const * 2
+               ^
+test/main.writ:3:13: error E0102: expected an expression, found ')'
+    C :: const ()
+                ^
