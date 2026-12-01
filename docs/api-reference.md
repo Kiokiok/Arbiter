@@ -180,9 +180,19 @@ if !result.ok { return }
 
 | Proc | |
 |---|---|
-| `load_content(sys, files: File_Provider, modules: []string, diagnostics_allocator, scratch_reserve = COMPILE_RESERVE) -> Compile_Result` | Compiles the modules (their dependencies first) from source and replaces the loaded content. On failure nothing changes. `ok` is false only on errors; warnings may be present. Refused (E0498, nothing changes) while any entity exists, or from inside a callback, a native or a preview. Interactive mode stays on. The compiler's scratch memory is at most `scratch_reserve` bytes (default `ARBITER_COMPILE_RESERVE`, 256 MiB; about 30 bytes per byte of source), released before returning; content that needs more fails with E0404. `sys.budgets.high_water[.Compile_Arena]` is what the largest load needed. |
+| `load_content(sys, files, modules, diagnostics_allocator, scratch_reserve) -> Compile_Result` | Compiles the modules, their dependencies first, and replaces the loaded content. |
 | `compile_result_destroy(r, allocator)` | Frees the diagnostics. |
 | `write_diagnostic(w: io.Writer, d: Diagnostic)` | The canonical message, with the source line and a caret. |
+
+`load_content` changes nothing on failure. `ok` is false only on errors; warnings may be
+present. It is refused (E0498, nothing changes) while any entity exists, or from inside a
+callback, a native or a preview. Interactive mode stays on. `files` is a `File_Provider` and
+`modules` a `[]string`.
+
+The compiler's scratch memory is at most `scratch_reserve` bytes (default
+`COMPILE_RESERVE`, set by `ARBITER_COMPILE_RESERVE`: 256 MiB, about 30 bytes per byte of
+source), released before returning; content that needs more fails with E0404.
+`sys.budgets.high_water[.Compile_Arena]` is what the largest load needed.
 
 `File_Provider` has two procs: `list_files(user, module, allocator) -> ([]string, bool)`, every
 `.writ` file of a module including its `module.writ`, and `read_file(user, path, allocator) ->
