@@ -299,6 +299,76 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 }
 
 .site-nav li { flex: 1 0 auto; }
+
+/* The page menu: always open on wide screens (no summary); a dropdown on phones. */
+.nav-menu > summary { display: none; }
+@media (max-width: 640px) {
+	.site-nav.card { padding: 8px; }
+	.nav-menu > summary {
+		display: flex;
+		align-items: center;
+		gap: 0.45em;
+		padding: 8px 12px;
+		border-radius: 4px;
+		background: var(--accent);
+		color: var(--panel);
+		font-family: var(--font-head);
+		font-weight: 700;
+		cursor: pointer;
+		list-style: none;
+		user-select: none;
+	}
+	.nav-menu > summary::-webkit-details-marker { display: none; }
+	.nav-menu > summary .nav-icon { width: 1.1em; height: 1.1em; fill: currentColor; }
+	.nav-menu > summary::after {
+		content: "";
+		margin-left: auto;
+		width: 0.5em;
+		height: 0.5em;
+		border-right: 2px solid currentColor;
+		border-bottom: 2px solid currentColor;
+		transform: translateY(-0.15em) rotate(45deg);
+		transition: transform 0.15s;
+	}
+	.nav-menu[open] > summary::after { transform: translateY(0.1em) rotate(-135deg); }
+	.nav-menu[open] > summary { margin-bottom: 8px; }
+	.site-nav ul { flex-direction: column; overflow-x: visible; gap: 6px; }
+	.site-nav li { flex: none; }
+	.site-nav .nav-link { text-align: left; padding: 8px 12px; }
+	.site-nav li:has(> .is-current) { display: none; } /* already shown in the summary */
+
+	/* Scrolled past the header: the menu floats, top left, as a round icon button (docs.js
+	   sets .is-floating and keeps the card's height so the page does not jump). */
+	.site-nav:has(> .is-floating) { position: relative; z-index: 50; } /* above the later cards */
+	.nav-menu.is-floating {
+		position: fixed;
+		top: clamp(14px, 3vw, 28px);
+		left: clamp(14px, 3vw, 28px);
+		z-index: 50;
+	}
+	.nav-menu.is-floating > summary {
+		width: 48px;
+		height: 48px;
+		padding: 0;
+		justify-content: center;
+		border-radius: 50%;
+		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+	}
+	.nav-menu.is-floating > summary span,
+	.nav-menu.is-floating > summary::after { display: none; }
+	.nav-menu.is-floating > summary .nav-icon { width: 1.3em; height: 1.3em; }
+	.nav-menu.is-floating[open] > summary { margin-bottom: 8px; }
+	.nav-menu.is-floating > ul {
+		width: min(280px, calc(100vw - 28px));
+		padding: 8px;
+		border-radius: 6px;
+		border-top: 4px solid var(--accent);
+		background: var(--panel);
+		box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+	}
+	.nav-menu.is-floating .nav-link.is-current { display: block; }
+	.nav-menu.is-floating li:has(> .is-current) { display: list-item; } /* no label on the button */
+}
 .nav-link .nav-icon {
 	width: 1.1em;
 	height: 1.1em;

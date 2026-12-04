@@ -43,6 +43,40 @@
 		update();
 	}
 
+	// Page menu: always open on wide screens, a closed dropdown on phones.
+	const navMenu = document.querySelector(".nav-menu");
+	if (navMenu) {
+		const phone = window.matchMedia("(max-width: 640px)");
+		const sync = () => { navMenu.open = !phone.matches; };
+		sync();
+		phone.addEventListener("change", sync);
+		navMenu.querySelector("summary").addEventListener("click", e => {
+			if (!phone.matches) e.preventDefault();
+		});
+
+		// On phones, once the header card is scrolled past, the menu floats as an icon button.
+		const card = navMenu.closest(".site-nav");
+		let floating = false;
+		const setFloating = on => {
+			if (on === floating) return;
+			floating = on;
+			card.style.minHeight = on ? `${card.offsetHeight}px` : "";
+			navMenu.classList.toggle("is-floating", on);
+			navMenu.open = false;
+		};
+		new IntersectionObserver(([entry]) => {
+			setFloating(phone.matches && !entry.isIntersecting && entry.boundingClientRect.top < 0);
+		}).observe(card);
+		phone.addEventListener("change", () => { if (!phone.matches) setFloating(false); sync(); });
+		// a floating menu closes on a tap elsewhere or Escape
+		document.addEventListener("click", e => {
+			if (floating && navMenu.open && !navMenu.contains(e.target)) navMenu.open = false;
+		});
+		document.addEventListener("keydown", e => {
+			if (floating && navMenu.open && e.key === "Escape") navMenu.open = false;
+		});
+	}
+
 	// Back to top: shown once scrolled down; scrolls to the top and clears the #section hash.
 	const toTop = document.getElementById("to-top");
 	if (toTop) {
