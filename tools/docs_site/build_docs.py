@@ -6,6 +6,7 @@ One HTML page per markdown file (PAGES), rendered with templates/page.html; stat
 next to them. The output only depends on the sources: building twice gives identical files.
 """
 import argparse
+import hashlib
 import html
 import re
 import shutil
@@ -431,7 +432,13 @@ class DocTree(Treeprocessor):
         for parent in list(root.iter()):
             for i, child in enumerate(list(parent)):
                 if child.tag == "table":
-                    wrap = etree.Element("div", {"class": "table-wrap"})
+                    # On phones each row stacks into a block, each cell labelled by its header.
+                    heads = ["".join(th.itertext()).strip() for th in child.iter("th")]
+                    for tr in child.iter("tr"):
+                        for k, td in enumerate(tr.findall("td")):
+                            if k < len(heads) and heads[k]:
+                                td.set("data-label", heads[k])
+                    wrap = etree.Element("div", {"class": "table-wrap stack"})
                     parent.remove(child)
                     parent.insert(i, wrap)
                     wrap.append(child)
@@ -510,6 +517,13 @@ def build(docs: Path, out: Path) -> None:
     (out / "static" / "pygments.css").write_text(
         HtmlFormatter(style=WoodSparkStyle).get_style_defs(".highlight"), encoding="utf-8", newline="\n")
 
+    # Static files are linked with a hash of their content (static/style.css?v=...), so a browser
+    # holding an older copy fetches the new one as soon as a page links it.
+    def asset(path: str) -> str:
+        digest = hashlib.sha256((out / path).read_bytes()).hexdigest()[:10]
+        return f"{path}?v={digest}"
+    env.globals["asset"] = asset
+
     nav = [{"href": href, "label": label, "icon": icon_svg(icon)} for href, label, icon in NAV]
     for src, dst, _ in PAGES:  # first pass: every page's headings, for links between pages
         md = make_markdown()
@@ -539,6 +553,8 @@ def build(docs: Path, out: Path) -> None:
             source_url=repo_url(source, "blob"),
             repo_readme=f"{REPO_URL}#readme",
             repo_icon=icon_svg("github-brands-solid-full"),
+            caret_down=icon_svg("caret-down-solid-full"),
+            caret_up=icon_svg("caret-up-solid-full"),
             page_dir=page_dir,
             page_dir_url=repo_url(page_dir),
         )

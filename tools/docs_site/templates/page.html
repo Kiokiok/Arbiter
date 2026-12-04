@@ -13,7 +13,7 @@
 		{% if toc %}
 		<aside class="sidebar card">
 			<details class="toc" open>
-				<summary>Contents</summary>
+				<summary><span>Contents</span><span class="toc-caret toc-caret-down">{{ caret_down | safe }}</span><span class="toc-caret toc-caret-up">{{ caret_up | safe }}</span></summary>
 				<nav aria-label="On this page">
 				{{ toc_list(toc, 1) }}
 				</nav>

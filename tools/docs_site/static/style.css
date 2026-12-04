@@ -481,6 +481,9 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 	display: inline-block;
 }
 .toc summary::-webkit-details-marker { display: none; }
+/* Open/closed caret, only where the contents collapse (narrow screens) */
+.toc-caret { display: none; }
+.toc-caret .nav-icon { width: 1em; height: 1em; margin-left: 0.4em; vertical-align: -0.12em; fill: currentColor; }
 
 .toc ul { list-style: none; margin: 0; padding: 0; }
 .toc li { margin: 0; }
@@ -688,9 +691,30 @@ td:first-child code { white-space: nowrap; }
 	.sidebar { position: static; max-height: none; }
 	.toc { max-height: 60vh; }
 	.toc:not([open]) summary { margin-bottom: 0; }
+	.toc:not([open]) .toc-caret-down, .toc[open] .toc-caret-up { display: inline; }
 }
 
 @media (max-width: 640px) {
+	:root { --pad: 14px; }
+	.page { padding: 20px 10px 32px; }
+	.doc-section ul, .doc-section ol { padding-left: 1.1em; }
+
+	/* Doc tables: each row becomes a block, the first cell its title and the others labelled
+	   by their column header (data-label), so code keeps its width instead of wrapping. */
+	.table-wrap.stack { overflow: visible; }
+	.stack table, .stack tbody, .stack tr, .stack td { display: block; width: auto; }
+	.stack thead { display: none; }
+	.stack tr { padding: 8px 10px; }
+	.stack td { padding: 2px 0; }
+	.stack td:empty { display: none; }
+	.stack td:first-child { font-size: 1rem; margin-bottom: 2px; }
+	.stack td[data-label]:not(:first-child)::before {
+		content: attr(data-label);
+		display: block;
+		font-family: var(--font-head);
+		font-size: 0.8rem;
+		color: var(--text-dim);
+	}
 	body { font-size: 17px; }
 	.card-title { font-size: 1.45rem; }
 	.codeblock pre { font-size: 0.92rem; padding: 12px 14px; }
