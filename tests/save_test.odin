@@ -1,5 +1,7 @@
 package arbiter_tests
 
+import "core:mem"
+import "core:reflect"
 import "core:slice"
 import "core:strings"
 import "core:testing"
@@ -222,12 +224,20 @@ test_load_with_changed_content :: proc(t: ^testing.T) {
 
 	changed, _ := strings.replace(SAVE_SOURCE, "Hexed   :: status", "Cursed  :: status", 1, context.temp_allocator)
 	changed, _ = strings.replace(changed, "knight :: template", "squire :: template", 1, context.temp_allocator)
+	// A new modifier, evaluated during the load from the owner's attributes.
+	changed, _ = strings.replace(changed, "strength.flat = 1 }", "strength.flat = 1, armor.flat = owner.strength }", 1, context.temp_allocator)
+	changed = strings.concatenate({changed, "armor :: attribute { pipeline = Stat, base = 10 }\n"}, context.temp_allocator)
 	b := new_system()
 	defer free_system(b)
 	if !load_source(t, b, changed) {
 		return
 	}
 	testing.expect(t, !arb.save_content_matches(b, data))
+	// The slot the save's entity takes was used: its cached strength must not be read.
+	old := spawn_ok(t, b)
+	testing.expect_value(t, old, k)
+	arb.set_base(b, old, attr(t, b, "test::strength"), arb.num(99))
+	testing.expect_value(t, arb.get_int(b, old, attr(t, b, "test::strength")), 99)
 	testing.expect_value(t, arb.load_world(b, data), arb.Error.None)
 	text := log_text(b, saved_at)
 	testing.expectf(t, strings.count(text, "warning: deserialize") == 2, "log: %s", text) // the template, Hexed
@@ -235,6 +245,7 @@ test_load_with_changed_content :: proc(t: ^testing.T) {
 	testing.expect_value(t, arb.entity_template(b, k), 0)
 	testing.expect(t, arb.has_status(b, k, status(t, b, "test::Blessed")))
 	testing.expect_value(t, arb.get_int(b, k, attr(t, b, "test::strength")), 15) // 14 + Blessed
+	testing.expect_value(t, arb.get_int(b, k, attr(t, b, "test::armor")), 25) // 10 + the strength of 15
 }
 
 @(private="file")
@@ -279,4 +290,162 @@ test_save_refusals :: proc(t: ^testing.T) {
 	// A save is not a streaming record.
 	_, derr := arb.deserialize_entity(sys, data)
 	testing.expect_value(t, derr, arb.Error.Invalid_Argument)
+}
+
+// What a load leaves as it was: memory nothing reads until it is written again. Everything else
+// in System must be the same whatever world was replaced (a new field: reset it in reset_world).
+@(private="file", rodata)
+LEFT_BY_LOAD := [?]string{
+	"entities", "statuses", "modifiers", "listeners", // slots past used_len, free slots
+	"mod_attr_links", "mod_status_links", "status_owner_links", "status_source_links",
+	"status_anchor_links", "listener_event_links", "listener_status_links",
+	"attr_base", "attr_cached", "attr_dirty", "attr_mods", "tag_table", "tag_bits", // rows of unused slots
+	"resources", "grants", "grant_count",
+	"vm", "preview", "log", "clocks", // buffers; their counters are checked below
+	"action_buf", "status_buf", "event_queue", "dispatch_buf", "pending_destroy", "target_buf", "cues", "tape",
+}
+
+// Loading over a world that was played is loading into a new System.
+@(test)
+test_load_into_used_world :: proc(t: ^testing.T) {
+	sys := new_system(21)
+	defer free_system(sys)
+	if !load_testbeds(t, sys) {
+		return
+	}
+	loop: Turn_Loop
+	sys.callbacks = turn_loop_world(&loop)
+	s := d20_scene(t, sys, &loop)
+	for _ in 0 ..< 3 {
+		play_turn(sys, &loop)
+	}
+	data := slice.clone(save(t, sys), context.temp_allocator)
+	saved_loop := loop
+	callbacks := sys.callbacks
+
+	arb.init(sys, callbacks) // a new System at the same address: its pointers compare too
+	sys.budgets.policy = .Return
+	if !load_testbeds(t, sys) {
+		return
+	}
+	defs := sys.defs
+	testing.expect_value(t, arb.load_world(sys, data), arb.Error.None)
+	fresh := slice.clone(mem.byte_slice(sys, size_of(arb.System)), context.temp_allocator)
+	hash := arb.world_hash(sys)
+	Played :: struct {
+		log:   string,
+		spawn: arb.Entity,
+		hash:  u64,
+	}
+	play :: proc(sys: ^arb.System, loop: ^Turn_Loop) -> (p: Played) {
+		start := arb.log_cursor(sys)
+		for _ in 0 ..< 12 {
+			play_turn(sys, loop)
+		}
+		p.log = log_text(sys, start)
+		p.spawn, _ = arb.spawn(sys)
+		p.hash = arb.world_hash(sys)
+		return
+	}
+	first := play(sys, &loop)
+
+	// More of everything, then the same save again.
+	burning := status(t, sys, "testbed_d20::Burning")
+	game_time, _ := arb.lookup_clock(sys, "testbed_d20::Game_Time")
+	goblin := templ(t, sys, "testbed_d20::goblin")
+	for i in 0 ..< 20 {
+		e := spawn_ok(t, sys, goblin)
+		apply_ok(t, sys, e, burning, s.wizard)
+		if i % 3 == 0 {
+			arb.destroy_entity(sys, e)
+		}
+	}
+	arb.advance_clock(sys, game_time, arb.num(3))
+	arb.preview_begin(sys)
+	arb.remove_status(sys, s.troll, burning)
+	arb.preview_end(sys)
+	testing.expect(t, arb.world_hash(sys) != hash)
+
+	testing.expect_value(t, arb.load_world(sys, data), arb.Error.None)
+	now := mem.byte_slice(sys, size_of(arb.System))
+	for f in reflect.struct_fields_zipped(arb.System) {
+		if !slice.contains(LEFT_BY_LOAD[:], f.name) {
+			lo, hi := int(f.offset), int(f.offset) + f.type.size
+			testing.expectf(t, slice.equal(fresh[lo:hi], now[lo:hi]), "%s depends on the replaced world", f.name)
+		}
+	}
+	was := (^arb.System)(raw_data(fresh))
+	testing.expect_value(t, sys.vm.top, was.vm.top)
+	testing.expect_value(t, sys.vm.stats, was.vm.stats)
+	testing.expect_value(t, sys.log.open_count, 0)
+	testing.expect_value(t, sys.preview.journal_top, 0)
+	testing.expect_value(t, sys.preview.image_top, 0)
+	testing.expect(t, sys.defs == defs)
+	testing.expect_value(t, arb.world_hash(sys), hash)
+
+	loop = saved_loop
+	again := play(sys, &loop)
+	testing.expect(t, len(first.log) > 200)
+	testing.expectf(t, again.log == first.log, "logs differ:\n--- new\n%s--- used\n%s", first.log, again.log)
+	testing.expect_value(t, again.spawn, first.spawn)
+	testing.expect_value(t, again.hash, first.hash)
+}
+
+@(private="file")
+CROWD_SOURCE :: `
+Stat :: pipeline { flat: sum, result = base + flat }
+strength :: attribute { pipeline = Stat, base = 10 }
+hp    :: resource { max = 100 }
+state :: tag { angry }
+Ping  :: event(target: Entity)
+Watch :: status { tags { state.angry }, modifiers { strength.flat = 5 }, on after Ping { modify(owner.hp, -1) } }
+Hurt  :: status { on after Ping when [ev.target == owner] { modify(owner.hp, -10) } }
+`
+
+// A small save over a crowd: nothing of the crowd is left, in the slots spawned next either, and
+// a log cursor from before the load reads none of its records.
+@(test)
+test_load_smaller_world :: proc(t: ^testing.T) {
+	hashes: [2]u64
+	data: []byte
+	for used, run in ([2]bool{false, true}) {
+		sys := new_system(3)
+		defer free_system(sys)
+		if !load_source(t, sys, CROWD_SOURCE) {
+			return
+		}
+		watch, hurt := status(t, sys, "test::Watch"), status(t, sys, "test::Hurt")
+		hp := res(t, sys, "test::hp")
+		ping, _ := arb.lookup_event(sys, "test::Ping")
+		cursor := arb.log_cursor(sys)
+		if used {
+			for _ in 0 ..< 30 {
+				e := spawn_ok(t, sys)
+				apply_ok(t, sys, e, watch, e)
+				apply_ok(t, sys, e, hurt, e)
+			}
+			arb.emit_event(sys, ping, arb.arg_entity(spawn_ok(t, sys)))
+		} else {
+			apply_ok(t, sys, spawn_ok(t, sys), watch)
+			data = slice.clone(save(t, sys), context.temp_allocator)
+		}
+		testing.expect_value(t, arb.load_world(sys, data), arb.Error.None)
+		testing.expect_value(t, arb.entity_count(sys), 1)
+		testing.expect_value(t, arb.listener_count(sys), 1)
+		records: [64]arb.Log_Record
+		n, lost := arb.log_read(sys, &cursor, records[:])
+		testing.expect_value(t, n, 0)
+		testing.expect(t, lost > 0)
+
+		e: arb.Entity
+		for _ in 0 ..< 5 {
+			e = spawn_ok(t, sys)
+		}
+		arb.emit_event(sys, ping, arb.arg_entity(e))
+		testing.expect_value(t, arb.resource_get(sys, e, hp), arb.num(100))
+		n, lost = arb.log_read(sys, &cursor, records[:])
+		testing.expect(t, n > 0 && lost == 0)
+		hashes[run] = arb.world_hash(sys)
+	}
+	testing.expect_value(t, hashes[1], hashes[0])
 }

@@ -573,8 +573,12 @@ read_entity :: proc(sys: ^System, r: ^Byte_Reader, imp: ^Deserialized, save: ^Sa
 		}
 		sys.tag_table[idx] = {}
 		sys.tag_bits[idx] = {}
+		sys.grants[idx] = {}
 		sys.grant_count[idx] = 0
 		sys.resources[idx] = {}
+		for a in 1 ..< n { // modifiers evaluated below may read them
+			set_dirty(sys, idx, Attribute_Id(a))
+		}
 	}
 	dropped :: proc(sys: ^System, e: Entity, kind: Def_Kind, id: u64) {
 		log_push(sys, {kind = .Definition_Dropped, entity = e, aux = u16(kind), old = cast(i64)id})

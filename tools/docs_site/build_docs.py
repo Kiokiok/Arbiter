@@ -167,6 +167,8 @@ BENCH_INFO = {
     "serialize_round_trip": "Serializes an entity with 5 statuses, unloads it and reads it back, in a populated world.",
     "save_world_2k": "Saves a world of 2,000 entities (half of them burning, 8 in combat) to a buffer.",
     "load_world_2k": "Loads that save back: rebuilds the entities, statuses, listeners and caches.",
+    "save_world_8": "Saves a small fight (8 entities, half of them burning) to a buffer.",
+    "load_world_8": "Loads that save back: what trying a move and going back costs a search.",
     "compile_5k_formulas": "Compiles 5,000 generated formulas from source: the compiler's speed on expressions.",
     "compile_5k_mixed": "Compiles a generated content set of about 5,000 mixed definitions: the load-time figure (target 1 s).",
 }

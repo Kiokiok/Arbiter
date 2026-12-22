@@ -201,7 +201,10 @@ run_benchmarks :: proc(results: ^[dynamic]Result, filter: string, exact: bool) {
 		bench_serialization(results, filter, exact)
 	}
 	if matches("save_world_2k", filter, exact) || matches("load_world_2k", filter, exact) {
-		bench_save(results, filter, exact)
+		bench_save(results, filter, exact, 2000, {"save_world_2k", "load_world_2k"})
+	}
+	if matches("save_world_8", filter, exact) || matches("load_world_8", filter, exact) {
+		bench_save(results, filter, exact, 8, {"save_world_8", "load_world_8"})
 	}
 	if matches("compile_5k_formulas", filter, exact) {
 		bench_compile(results)
@@ -211,10 +214,11 @@ run_benchmarks :: proc(results: ^[dynamic]Result, filter: string, exact: bool) {
 	}
 }
 
-// Save and load of a full world: the d20 testbed, 2,000 goblins (its passives, half of them
-// burning from one source), in combat. Load includes its check of the whole save, the world's
-// reset and the rebuild of every entity.
-bench_save :: proc(results: ^[dynamic]Result, filter: string, exact: bool) {
+// Save and load of a world: the d20 testbed, `count` goblins (its passives, half of them burning
+// from one source), 8 of them in combat. Load includes its check of the whole save, the world's
+// reset and the rebuild of every entity. With 8 goblins it shows what a load costs whatever the
+// world's size (a search that loads a save per candidate move).
+bench_save :: proc(results: ^[dynamic]Result, filter: string, exact: bool, count: int, names: [2]string) {
 	sys := new(arb.System, context.allocator)
 	defer free(sys, context.allocator)
 	arb.init(sys, seed = 1)
@@ -225,7 +229,7 @@ bench_save :: proc(results: ^[dynamic]Result, filter: string, exact: bool) {
 	goblin, _ := arb.lookup_template(sys, "testbed_d20::goblin")
 	burning, _ := arb.lookup_status(sys, "testbed_d20::Burning")
 	combatants: [8]arb.Entity
-	for i in 0 ..< 2000 {
+	for i in 0 ..< count {
 		e, _ := arb.spawn(sys, goblin)
 		if i < len(combatants) {
 			combatants[i] = e
@@ -245,8 +249,8 @@ bench_save :: proc(results: ^[dynamic]Result, filter: string, exact: bool) {
 	r := Save_Run{sys = sys, buf = make([]byte, arb.save_size(sys), context.allocator)}
 	defer delete(r.buf, context.allocator)
 	r.size, _ = arb.save_world(sys, r.buf)
-	detail := fmt.tprintf("2,000 goblins (half burning), 8 in combat: %d KiB", r.size / 1024)
-	if matches("save_world_2k", filter, exact) {
+	detail := fmt.tprintf("%d goblins (half burning), 8 in combat: %d bytes", count, r.size)
+	if matches(names[0], filter, exact) {
 		ns := measure(proc(user: rawptr, n: int) {
 			r := (^Save_Run)(user)
 			for _ in 0 ..< n {
@@ -254,9 +258,9 @@ bench_save :: proc(results: ^[dynamic]Result, filter: string, exact: bool) {
 				sink += u64(size)
 			}
 		}, &r, min_runs = 4)
-		add_result(results, "save_world_2k", ns, detail)
+		add_result(results, names[0], ns, detail)
 	}
-	if matches("load_world_2k", filter, exact) {
+	if matches(names[1], filter, exact) {
 		ns := measure(proc(user: rawptr, n: int) {
 			r := (^Save_Run)(user)
 			for _ in 0 ..< n {
@@ -264,7 +268,7 @@ bench_save :: proc(results: ^[dynamic]Result, filter: string, exact: bool) {
 				sink += u64(err)
 			}
 		}, &r, min_runs = 4)
-		add_result(results, "load_world_2k", ns, detail)
+		add_result(results, names[1], ns, detail)
 	}
 }
 

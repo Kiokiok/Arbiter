@@ -1013,11 +1013,12 @@ err = arb.load_world(sys, buf[:n])               // replaces the world, keeps th
 - **Changed content:** definitions no longer loaded are dropped with a `Definition_Dropped`
   record each; an entity whose template is gone is kept, without one (`entity_template` is 0).
   The warnings follow the saved log counter: read them from the cursor the game had when it
-  saved.
+  saved. Records from before the load are gone: an older cursor counts them as `lost`.
 - **Silent:** loading logs nothing else and raises no cues; the game rebuilds its presentation
   from the world it loaded (`query_statuses`, ...).
 - **Size and speed:** about 440 bytes per entity with a status (plus the pools' layout); 2,000
-  entities save in about 1 ms and load in about 4 ms.
+  entities save in about 1 ms and load in about 2 ms; 8 entities save in about 3 µs and load in
+  about 9 µs. Neither depends on the budgets.
 
 ## A complete example
 

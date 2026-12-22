@@ -78,10 +78,11 @@ log_cursor :: proc(sys: ^System) -> Log_Cursor {
 }
 
 // Copies records from `cursor` into `out` and advances the cursor. `lost` counts records that
-// were overwritten before they were read (the reader fell behind by more than LOG_CAPACITY).
+// were overwritten before they were read (the reader fell behind by more than LOG_CAPACITY), or
+// logged before a load (a save does not hold them).
 log_read :: proc(sys: ^System, cursor: ^Log_Cursor, out: []Log_Record) -> (n: int, lost: u64) {
 	next := sys.log.next
-	oldest := next - min(next, LOG_CAPACITY)
+	oldest := max(next - min(next, LOG_CAPACITY), sys.log_first)
 	if u64(cursor^) < oldest {
 		lost = oldest - u64(cursor^)
 		cursor^ = Log_Cursor(oldest)

@@ -173,6 +173,8 @@ System :: struct {
 	// Loaded content. `defs` points into `def_arena`; nil until `load_content` succeeds.
 	defs:      ^Defs,
 	def_arena: virtual.Arena,
+
+	log_first: u64, // the oldest log record of this world: a load leaves the replaced world's in the ring
 }
 
 // Resets `sys` completely. `sys` must be zeroed memory (e.g. from `new`) or a system

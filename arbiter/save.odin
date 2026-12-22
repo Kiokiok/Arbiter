@@ -228,7 +228,7 @@ write_pool :: proc(w: ^Byte_Writer, m: ^$M/hm.Static_Handle_Map($N, $T, $H)) {
 	}
 }
 
-// Reads a pool's layout: with `apply`, into `m` (zeroed); otherwise only checked, noting where
+// Reads a pool's layout: with `apply`, into `m` (emptied by `reset_world`); otherwise only checked, noting where
 // its generations are for the records' checks.
 @(private="file")
 read_pool :: proc(r: ^Byte_Reader, sp: ^Save_Pools, p: int, m: ^$M/hm.Static_Handle_Map($N, $T, $H), apply: bool) -> bool {
@@ -244,7 +244,8 @@ read_pool :: proc(r: ^Byte_Reader, sp: ^Save_Pools, p: int, m: ^$M/hm.Static_Han
 			return false
 		}
 		if apply {
-			m.items[i].handle.gen = auto_cast gen // a free slot until a record claims it
+			m.items[i].handle.idx = 0 // a free slot until a record claims it
+			m.items[i].handle.gen = auto_cast gen
 		}
 	}
 	n_free := take(r, u32)
@@ -267,6 +268,7 @@ read_pool :: proc(r: ^Byte_Reader, sp: ^Save_Pools, p: int, m: ^$M/hm.Static_Han
 		prev = i
 	}
 	if apply {
+		m.unused_items[prev] = 0 // the list's end (slot 0 when it is empty)
 		m.used_len = used
 		m.unused_len = n_free
 	}
@@ -319,6 +321,7 @@ read_save :: proc(sys: ^System, data: []byte, sp: ^Save_Pools, apply: bool) -> b
 	}
 	if apply { // before the records: warnings they log follow the saved log
 		sys.log.next = log_next
+		sys.log_first = log_next
 		sys.cue_next = cue_next
 		sys.cue_read = cue_next
 	}
@@ -400,34 +403,75 @@ read_save :: proc(sys: ^System, data: []byte, sp: ^Save_Pools, apply: bool) -> b
 	return true
 }
 
-// Empties the world (everything `init` resets) and keeps what belongs to the game: the loaded
-// content, natives, callbacks, the interactive worker, the budgets' policy.
+/*
+Empties the world (everything `init` resets) and keeps what belongs to the game: the loaded
+content, natives, callbacks, the interactive worker, the budgets' policy, the instruction budget.
+
+Only counters and list heads: zeroing all of `System` costs far more than loading a small save.
+What stays behind is never read: pool slots past `used_len`, entity rows (`spawn` and
+`read_entity` reset theirs), links of unlinked items, scratch above its top. A new `System`
+field with state goes here too (test_load_into_used_world compares them).
+*/
 @(private="file")
 reset_world :: proc(sys: ^System) {
-	callbacks := sys.callbacks
-	natives := sys.natives
-	n_natives := sys.n_natives
-	native_names := sys.native_names
-	native_names_len := sys.native_names_len
-	resolver := sys.resolver
-	policy := sys.budgets.policy
-	instruction_budget := sys.instruction_budget
-	defs := sys.defs
-	def_arena := sys.def_arena
+	reset_pool(&sys.entities)
+	reset_pool(&sys.statuses)
+	reset_pool(&sys.modifiers)
+	reset_pool(&sys.listeners)
+	sys.entity_count = 0
+	sys.status_count = 0
+	sys.modifier_count = 0
+	sys.listener_count = 0
+	sys.event_lists = {}
 
-	mem.zero_item(sys)
-
-	sys.callbacks = callbacks
-	sys.natives = natives
-	sys.n_natives = n_natives
-	sys.native_names = native_names
-	sys.native_names_len = native_names_len
-	sys.resolver = resolver
-	sys.budgets.policy = policy
-	sys.instruction_budget = instruction_budget
-	sys.defs = defs
-	sys.def_arena = def_arena
+	sys.vm.top = 0
+	sys.vm.stats = {}
 	mem.arena_init(&sys.action_arena, sys.action_buf[:])
+
+	p := &sys.preview
+	p.journal_top, p.image_top, p.log_top, p.cue_top = 0, 0, 0, 0
+	p.log_lost, p.open_count = 0, 0
+	p.n_intents, p.n_reactions, p.n_leaf_outcomes = 0, 0, 0
+	p.truncated = false
+	sys.preview_depth = 0
+	sys.dice = .Random
+
+	sys.log.next, sys.log_first, sys.log.open_count = 0, 0, 0
+	sys.cue_next, sys.cue_read = 0, 0
+	sys.cue_ctx = {}
+
+	sys.action = {}
+	sys.status_top = 0
+	sys.queue_len = 0
+	sys.dispatch_top = 0
+	sys.pending_count = 0
+	sys.target_top = 0
+	sys.tape_top = 0
+	sys.lost_instance = {}
+	sys.in_callback = false
+	sys.native_depth = 0
+	sys.on_worker = false
+	sys.suspended = false
+	sys.check_run = nil
+	sys.deciding = nil
+	sys.check_depth = 0
+
+	for &c in sys.clocks {
+		c.now = {}
+		c.n = 0
+	}
+	sys.timer_seq = 0
+	sys.next_seq = 0
+	sys.next_use = 0
+	sys.rng = {}
+	sys.budgets = {policy = sys.budgets.policy}
+}
+
+@(private="file")
+reset_pool :: proc(m: ^$M/hm.Static_Handle_Map($N, $T, $H)) {
+	m.used_len = 0
+	m.unused_len = 0
+	m.next_unused = 0
 }
 
 // The clocks of a save; a clock the content no longer declares is dropped with its timers.
